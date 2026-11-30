@@ -1,0 +1,11 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://Shared/assets/Foods/Go/bread/Eating bread.png" id="1_fm4rm"]
+
+[resource]
+resource_name = "GO - Bread"
+atlas = ExtResource("1_fm4rm")
+region = Rect2(28, 25, 72, 78)
+filter_clip = true
+metadata/food_id = "bread"
+metadata/nutrition_category = "go"

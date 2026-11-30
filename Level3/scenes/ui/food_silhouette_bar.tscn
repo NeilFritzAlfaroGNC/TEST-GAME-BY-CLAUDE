@@ -1,0 +1,24 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://Level3/scripts/ui/food_silhouette_bar.gd" id="controller"]
+[ext_resource type="Shader" path="res://Level3/assets/shaders/food_nutrition_silhouette.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://data/Level3/nutrition_silhouettes/glow/apple.tres" id="preview_food"]
+
+[sub_resource type="ShaderMaterial" id="silhouette"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+[node name="FoodSilhouetteBar" type="Control"]
+custom_minimum_size = Vector2(32,40)
+offset_right = 32.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("controller")
+food_texture = ExtResource("preview_food")
+bar_color = Color(0.52549,0.95686,0.33725,1)
+[node name="Silhouette" type="TextureRect" parent="."]
+material = SubResource("silhouette")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5

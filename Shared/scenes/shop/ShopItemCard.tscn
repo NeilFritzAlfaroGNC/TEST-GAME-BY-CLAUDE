@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://b30dw51mkibpv"]
+
+[ext_resource type="Texture2D" uid="uid://bx451x42im7us" path="res://Shared/assets/Token/frame_000.png" id="1_oh6de"]
+[ext_resource type="Texture2D" uid="uid://diycybbxypgm2" path="res://Shared/assets/Token/frame_001.png" id="2_x7jin"]
+[ext_resource type="Texture2D" uid="uid://d1g4jxho88awq" path="res://Shared/assets/Token/frame_002.png" id="3_r33a8"]
+[ext_resource type="Texture2D" uid="uid://1cugof5btnl5" path="res://Shared/assets/Token/frame_003.png" id="4_cacbi"]
+[ext_resource type="Texture2D" uid="uid://buj4p0pxr37uu" path="res://Shared/assets/Token/frame_004.png" id="5_j0rcf"]
+[ext_resource type="Texture2D" uid="uid://cn4yunriwyqi1" path="res://Shared/assets/Token/frame_005.png" id="6_gydn8"]
+[ext_resource type="Texture2D" uid="uid://mwvisqoex72g" path="res://Shared/assets/Token/frame_006.png" id="7_m4ew7"]
+[ext_resource type="Texture2D" uid="uid://4u658l3c1eev" path="res://Shared/assets/Token/frame_007.png" id="8_djg28"]
+[ext_resource type="Texture2D" uid="uid://cfpsbr33c6tx2" path="res://Shared/assets/Token/frame_008.png" id="9_raqb1"]
+
+[sub_resource type="StyleBoxFlat" id="LocalDressCardBox"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.91, 0.73, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.82, 0.05, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="SpriteFrames" id="CoinFrames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_oh6de")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_x7jin")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r33a8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cacbi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_j0rcf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gydn8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_m4ew7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_djg28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_raqb1")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 10.0
+}]
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="ShopItemCard" type="Panel" unique_id=1046785013]
+clip_contents = true
+offset_right = 104.666664
+offset_bottom = 91.0
+theme_override_styles/panel = SubResource("LocalDressCardBox")
+
+[node name="Margin" type="Control" parent="." unique_id=960273865]
+anchors_preset = 0
+offset_right = 104.666664
+offset_bottom = 91.0
+mouse_filter = 2
+
+[node name="Content" type="Control" parent="Margin" unique_id=1033961596]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 94.666664
+offset_bottom = 86.0
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Margin/Content" unique_id=598708906]
+clip_contents = true
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Question" type="Label" parent="Margin/Content/Art" unique_id=978822741]
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 28
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Margin/Content" unique_id=74896689]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_top = 30.0
+offset_right = 84.666664
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 10
+text = "Outfit"
+horizontal_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="Footer" type="Control" parent="Margin/Content" unique_id=1851776645]
+anchors_preset = 0
+offset_top = 59.0
+offset_right = 84.666664
+offset_bottom = 81.0
+mouse_filter = 2
+
+[node name="PriceCoin" type="Control" parent="Margin/Content/Footer" unique_id=2140077672]
+custom_minimum_size = Vector2(40, 40)
+anchors_preset = 0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 44.0
+scale = Vector2(0.35, 0.35)
+mouse_filter = 2
+
+[node name="Animation" type="AnimatedSprite2D" parent="Margin/Content/Footer/PriceCoin" unique_id=48639758]
+texture_filter = 1
+position = Vector2(20, 20)
+scale = Vector2(0.27, 0.27)
+sprite_frames = SubResource("CoinFrames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Price" type="Label" parent="Margin/Content/Footer" unique_id=153013262]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 0.0
+offset_right = 46.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 11
+text = "500"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Action" type="Button" parent="Margin/Content/Footer" unique_id=1508705487]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 51.666664
+offset_top = 0.0
+offset_right = 85.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 12
+text = "Buy"

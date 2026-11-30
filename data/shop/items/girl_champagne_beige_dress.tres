@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="StudentShopItem" format=3 uid="uid://cclgmuhgyj0nb"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/ui/sprite_layer.tscn" id="3_etjgo"]
+[ext_resource type="Texture2D" uid="uid://ctqkdwlllxpth" path="res://Shared/assets/Shop/Girl/Champagne Beige Dress/pixellab-A-sleeveless-champagne-beige-p-1794976792236.png" id="art"]
+[ext_resource type="PackedScene" uid="uid://b7rjo5al5x3yl" path="res://Shared/scenes/Equipped Dress/Girl/Champagne Beige Dress Equipped/champagne_beige_dress_equipped.tscn" id="equipped"]
+[ext_resource type="Script" uid="uid://dgniyco8bs4c1" path="res://Shared/scripts/shop/shop_item.gd" id="script"]
+
+[sub_resource type="AtlasTexture" id="Icon"]
+atlas = ExtResource("art")
+region = Rect2(81, 1, 189, 190)
+
+[resource]
+script = ExtResource("script")
+id = &"girl_champagne_beige_dress"
+display_name = "Champagne Beige Dress"
+description = "Champagne Beige Dress for the girl student."
+price = 500
+icon = SubResource("Icon")
+compatible_students = Array[StringName]([&"student_female"])
+use_icon_as_preview = false
+equipped_scene = ExtResource("equipped")
+animation_name = &"front"
+preview_mode = 1

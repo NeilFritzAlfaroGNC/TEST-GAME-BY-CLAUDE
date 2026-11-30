@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://q5u11xnxbu1v"
+path="res://.godot/imported/Chicken k-output.mp3-5c798aabf116fc2eb1229df4e15cdedd.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Chicken k-output.mp3"
+dest_files=["res://.godot/imported/Chicken k-output.mp3-5c798aabf116fc2eb1229df4e15cdedd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

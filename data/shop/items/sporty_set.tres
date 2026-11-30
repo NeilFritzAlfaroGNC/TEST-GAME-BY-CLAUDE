@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StudentShopItem" load_steps=2 format=3]
+[ext_resource type="Script" path="res://Shared/scripts/shop/shop_item.gd" id="script"]
+[resource]
+script = ExtResource("script")
+available_in_shop = false
+id = &"sporty_set"
+display_name = "Sporty Set"
+description = "A comfortable outfit for active students."
+price = 200
+initially_owned = false

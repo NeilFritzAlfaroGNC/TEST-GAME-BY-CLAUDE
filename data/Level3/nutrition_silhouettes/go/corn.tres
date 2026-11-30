@@ -1,0 +1,11 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://Shared/assets/Foods/Go/corn/Eating corn.png" id="1_yu6md"]
+
+[resource]
+resource_name = "GO - Corn"
+atlas = ExtResource("1_yu6md")
+region = Rect2(29, 24, 78, 86)
+filter_clip = true
+metadata/food_id = "corn"
+metadata/nutrition_category = "go"

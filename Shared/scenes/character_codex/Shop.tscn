@@ -1,0 +1,1298 @@
+[gd_scene format=3 uid="uid://dgi7gn6f683sm"]
+
+[ext_resource type="Script" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="NavigationFeedback"]
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Back_to_Map1.png" id="NavTextureBack"]
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Profile.png" id="NavTextureProfile"]
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Codex1.png" id="NavTextureCodex"]
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Shop.png" id="NavTextureShop"]
+
+[ext_resource type="Texture2D" uid="uid://bx451x42im7us" path="res://Shared/assets/Token/frame_000.png" id="3_56c1j"]
+[ext_resource type="Texture2D" uid="uid://diycybbxypgm2" path="res://Shared/assets/Token/frame_001.png" id="4_i1hnd"]
+[ext_resource type="Texture2D" uid="uid://d1g4jxho88awq" path="res://Shared/assets/Token/frame_002.png" id="5_cq1mr"]
+[ext_resource type="Texture2D" uid="uid://1cugof5btnl5" path="res://Shared/assets/Token/frame_003.png" id="6_k7qdd"]
+[ext_resource type="Texture2D" uid="uid://buj4p0pxr37uu" path="res://Shared/assets/Token/frame_004.png" id="7_5mtg3"]
+[ext_resource type="Texture2D" uid="uid://cn4yunriwyqi1" path="res://Shared/assets/Token/frame_005.png" id="8_ifg86"]
+[ext_resource type="Texture2D" uid="uid://mwvisqoex72g" path="res://Shared/assets/Token/frame_006.png" id="9_hpc60"]
+[ext_resource type="Texture2D" uid="uid://4u658l3c1eev" path="res://Shared/assets/Token/frame_007.png" id="10_brguf"]
+[ext_resource type="Texture2D" uid="uid://cdhri1r4ivte3" path="res://Shared/assets/Codex/CREATE~2.PNG" id="11_1brbk"]
+[ext_resource type="Texture2D" uid="uid://cfpsbr33c6tx2" path="res://Shared/assets/Token/frame_008.png" id="11_84ir2"]
+[ext_resource type="Texture2D" uid="uid://cph6slrqkj18" path="res://Shared/assets/Codex/FRAMEC~1.PNG" id="12_j58rl"]
+[ext_resource type="Texture2D" uid="uid://bjk2jwrmgulwq" path="res://Shared/assets/Character Background/file_00000000e78c821197725c919b20c3da.png" id="CharacterBackgroundArt"]
+[ext_resource type="Texture2D" uid="uid://ctqkdwlllxpth" path="res://Shared/assets/Shop/Girl/Champagne Beige Dress/pixellab-A-sleeveless-champagne-beige-p-1794976792236.png" id="DressArt0"]
+[ext_resource type="Texture2D" uid="uid://uqbd364o5mgq" path="res://Shared/assets/Shop/Girl/Floral Summer Dress/pixellab-A-beautiful-pink-floral-summer-1794978153770.png" id="DressArt1"]
+[ext_resource type="Texture2D" uid="uid://bnpeyl8lcm45" path="res://Shared/assets/Shop/Girl/Red Rose Dress/pixellab-A-retro-16-bit-pixel-art-fashi-1794978994854.png" id="DressArt2"]
+[ext_resource type="Texture2D" uid="uid://dtdu1edirlr3x" path="res://Shared/assets/Shop/Boy/Smart Casual Dress/pixellab-A-stylish-smart-casual-outfit--1794979132905.png" id="DressArt3"]
+[ext_resource type="Texture2D" uid="uid://riy2oai3akol" path="res://Shared/assets/Shop/Boy/Bright Lime Dress/pixellab-A-bright-lime-green-short-slee-1794979234895.png" id="DressArt4"]
+[ext_resource type="Texture2D" uid="uid://c4xx1lv23tg0t" path="res://Shared/assets/Shop/Boy/Elegant Black Dress/pixellab-An-elegant-formal-black-three--1794979381221.png" id="DressArt5"]
+[ext_resource type="Script" uid="uid://bk1npqp5cd5mm" path="res://Shared/scripts/ui/editable_scene_scroll.gd" id="EditableScroll"]
+[ext_resource type="Theme" uid="uid://bjcg2cosadjdj" path="res://data/ui/shared_menu_theme.tres" id="SharedMenuTheme"]
+[ext_resource type="Script" uid="uid://dvfndpslkgdm8" path="res://Shared/scripts/shop/student_shop.gd" id="shop_controller"]
+
+[sub_resource type="AtlasTexture" id="NavArtBack"]
+atlas = ExtResource("NavTextureBack")
+region = Rect2(3, 5, 101, 27)
+
+[sub_resource type="AtlasTexture" id="NavArtProfile"]
+atlas = ExtResource("NavTextureProfile")
+region = Rect2(3, 3, 97, 28)
+
+[sub_resource type="AtlasTexture" id="NavArtCodex"]
+atlas = ExtResource("NavTextureCodex")
+region = Rect2(3, 2, 97, 29)
+
+[sub_resource type="AtlasTexture" id="NavArtShop"]
+atlas = ExtResource("NavTextureShop")
+region = Rect2(5, 3, 93, 28)
+
+[sub_resource type="SpriteFrames" id="CoinFrames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_56c1j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_i1hnd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_cq1mr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_k7qdd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_5mtg3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ifg86")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_hpc60")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_brguf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_84ir2")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="StudentBoxCrop"]
+atlas = ExtResource("12_j58rl")
+region = Rect2(14, 10, 145, 173)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StudentBoxStyle"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = SubResource("StudentBoxCrop")
+texture_margin_left = 24.0
+texture_margin_top = 26.0
+texture_margin_right = 24.0
+texture_margin_bottom = 26.0
+
+[sub_resource type="SpriteFrames" id="ShopPreviewFrames"]
+
+[sub_resource type="AtlasTexture" id="MarketBoxCrop"]
+atlas = ExtResource("11_1brbk")
+region = Rect2(38, 13, 268, 167)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="MarketBoxStyle"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = SubResource("MarketBoxCrop")
+texture_margin_left = 24.0
+texture_margin_top = 26.0
+texture_margin_right = 24.0
+texture_margin_bottom = 26.0
+
+[sub_resource type="StyleBoxFlat" id="WardrobeHeadingBox"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.91, 0.73, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.74, 0.56, 0.31, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="LocalDressCardBox"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.91, 0.73, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.82, 0.05, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="AtlasTexture" id="DressIcon0"]
+atlas = ExtResource("DressArt0")
+region = Rect2(81, 1, 189, 190)
+
+[sub_resource type="AtlasTexture" id="DressIcon1"]
+atlas = ExtResource("DressArt1")
+region = Rect2(134, 5, 80, 186)
+
+[sub_resource type="AtlasTexture" id="DressIcon2"]
+atlas = ExtResource("DressArt2")
+region = Rect2(135, 5, 104, 183)
+
+[sub_resource type="AtlasTexture" id="DressIcon3"]
+atlas = ExtResource("DressArt3")
+region = Rect2(140, 13, 94, 176)
+
+[sub_resource type="AtlasTexture" id="DressIcon4"]
+atlas = ExtResource("DressArt4")
+region = Rect2(96, 9, 161, 176)
+
+[sub_resource type="AtlasTexture" id="DressIcon5"]
+atlas = ExtResource("DressArt5")
+region = Rect2(140, 8, 96, 179)
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="Shop" type="Control" unique_id=527189395]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("SharedMenuTheme")
+script = ExtResource("shop_controller")
+standalone_navigation = true
+preview_bounds = Vector2(126, 153)
+
+[node name="Background" type="TextureRect" parent="." unique_id=1910723932]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("CharacterBackgroundArt")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Header" type="Control" parent="." unique_id=1948621282]
+anchors_preset = 0
+offset_right = 956.0
+offset_bottom = 52.0
+mouse_filter = 2
+
+[node name="Brand" type="Label" parent="Header" unique_id=103901587]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 33.0
+offset_right = 180.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(1, 0.99, 0.92, 1)
+theme_override_font_sizes/font_size = 16
+text = "FOOD HEROES"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Header" unique_id=1616780907]
+layout_mode = 0
+offset_left = 146.0
+offset_top = 6.0
+offset_right = 782.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 0.99, 0.92, 1)
+theme_override_font_sizes/font_size = 22
+text = "STUDENT SHOP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Wallet" type="Panel" parent="Header" unique_id=168751364]
+layout_mode = 0
+offset_left = 790.0
+offset_top = 10.0
+offset_right = 944.0
+offset_bottom = 48.0
+
+[node name="Coins" type="Label" parent="Header/Wallet" unique_id=22745654]
+layout_mode = 0
+offset_left = 38.0
+offset_right = 154.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinIcon" type="Control" parent="Header/Wallet" unique_id=39788877]
+custom_minimum_size = Vector2(40, 40)
+anchors_preset = 0
+offset_left = 2.0
+offset_top = -1.0
+offset_right = 42.0
+offset_bottom = 39.0
+mouse_filter = 2
+
+[node name="Animation" type="AnimatedSprite2D" parent="Header/Wallet/CoinIcon" unique_id=1783850775]
+texture_filter = 1
+position = Vector2(20, 20)
+scale = Vector2(0.27, 0.27)
+sprite_frames = SubResource("CoinFrames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Shop" type="Control" parent="." unique_id=786729758]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="StudentPanel" type="Panel" parent="Shop" unique_id=787677846]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 60.0
+offset_right = 236.0
+offset_bottom = 384.0
+theme_override_styles/panel = SubResource("StudentBoxStyle")
+
+[node name="StudentName" type="LineEdit" parent="Shop/StudentPanel" unique_id=841179748]
+z_index = 1
+layout_mode = 0
+offset_left = 60.0
+offset_top = 32.0
+offset_right = 164.0
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 13
+placeholder_text = "Student name"
+alignment = 1
+max_length = 32
+editable = false
+caret_blink = true
+caret_blink_interval = 0.5
+
+[node name="PreviewArea" type="Control" parent="Shop/StudentPanel" unique_id=225361629]
+clip_contents = true
+anchors_preset = 0
+offset_left = 44.0
+offset_top = 61.0
+offset_right = 180.0
+offset_bottom = 224.0
+mouse_filter = 2
+
+[node name="CharacterBackground" type="TextureRect" parent="Shop/StudentPanel/PreviewArea" unique_id=1764764797]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("CharacterBackgroundArt")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Preview" type="AnimatedSprite2D" parent="Shop/StudentPanel/PreviewArea" unique_id=1445001782]
+texture_filter = 1
+position = Vector2(68, 81.5)
+sprite_frames = SubResource("ShopPreviewFrames")
+
+[node name="Question" type="Label" parent="Shop/StudentPanel/PreviewArea" unique_id=2049707454]
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 163.0
+theme_override_colors/font_color = Color(1, 1, 0.94, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.1, 0.04, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 58
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Previous" type="Button" parent="Shop/StudentPanel" unique_id=448195442]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 7.0
+offset_top = 126.5
+offset_right = 39.0
+offset_bottom = 158.5
+text = "‹"
+
+[node name="Next" type="Button" parent="Shop/StudentPanel" unique_id=926406828]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 185.0
+offset_top = 126.5
+offset_right = 217.0
+offset_bottom = 158.5
+text = "›"
+
+[node name="Equip" type="Button" parent="Shop/StudentPanel" unique_id=812139830]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 60.0
+offset_top = 233.0
+offset_right = 164.0
+offset_bottom = 259.0
+theme_override_font_sizes/font_size = 16
+text = "Preview"
+
+[node name="SaveLook" type="Button" parent="Shop/StudentPanel" unique_id=1700054155]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+visible = false
+layout_mode = 0
+offset_left = 60.0
+offset_top = 268.0
+offset_right = 164.0
+offset_bottom = 294.0
+theme_override_font_sizes/font_size = 16
+text = "Save Look"
+
+[node name="MarketPanel" type="Panel" parent="Shop" unique_id=671692104]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 60.0
+offset_right = 944.0
+offset_bottom = 384.0
+theme_override_styles/panel = SubResource("MarketBoxStyle")
+
+[node name="ShopTitle" type="Label" parent="Shop/MarketPanel" unique_id=507077636]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 25.0
+offset_right = 660.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(0.3, 0.18, 0.1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("WardrobeHeadingBox")
+text = "Student Shop"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProfileTabs" type="Control" parent="Shop/MarketPanel" unique_id=448711560]
+visible = false
+propagate_maximum_size = true
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 672.0
+offset_bottom = 58.0
+mouse_filter = 1
+metadata/editable_original_container = "HBoxContainer"
+metadata/editable_baked_size = Vector2(648, 36)
+
+[node name="Wardrobe" type="Button" parent="Shop/MarketPanel/ProfileTabs" unique_id=2033878889]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 3.0
+offset_right = 636.0
+offset_bottom = 31.0
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.3, 0.18, 0.1, 1)
+theme_override_colors/font_focus_color = Color(0.3, 0.18, 0.1, 1)
+theme_override_colors/font_pressed_color = Color(0.3, 0.18, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.3, 0.18, 0.1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.3, 0.18, 0.1, 1)
+theme_override_colors/font_disabled_color = Color(0.3, 0.18, 0.1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("WardrobeHeadingBox")
+theme_override_styles/pressed = SubResource("WardrobeHeadingBox")
+theme_override_styles/hover = SubResource("WardrobeHeadingBox")
+theme_override_styles/hover_pressed = SubResource("WardrobeHeadingBox")
+theme_override_styles/disabled = SubResource("WardrobeHeadingBox")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+text = "Wardrobe"
+
+[node name="GridScroll" type="Control" parent="Shop/MarketPanel" unique_id=420792805]
+clip_contents = true
+anchors_preset = 0
+offset_left = 36.0
+offset_top = 51.0
+offset_right = 430.0
+offset_bottom = 293.0
+mouse_filter = 1
+script = ExtResource("EditableScroll")
+vertical_scroll_mode = 0
+metadata/editable_scroll_horizontal_mode = 0
+metadata/editable_scroll_vertical_mode = 0
+metadata/editable_original_container = "ScrollContainer"
+metadata/editable_baked_size = Vector2(394, 242)
+
+[node name="Grid" type="Control" parent="Shop/MarketPanel/GridScroll" unique_id=220462259]
+anchors_preset = 0
+offset_right = 394.0
+offset_bottom = 242.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DressCard1" type="Panel" parent="Shop/MarketPanel/GridScroll/Grid" unique_id=123447270]
+clip_contents = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 124.666664
+offset_bottom = 111.0
+theme_override_styles/panel = SubResource("LocalDressCardBox")
+
+[node name="Margin" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard1" unique_id=1508490388]
+anchors_preset = 0
+offset_right = 104.666664
+offset_bottom = 91.0
+mouse_filter = 2
+
+[node name="Content" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard1/Margin" unique_id=1724815366]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 94.666664
+offset_bottom = 86.0
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard1/Margin/Content" unique_id=289678537]
+clip_contents = true
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+mouse_filter = 2
+texture = SubResource("DressIcon0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Question" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard1/Margin/Content/Art" unique_id=582515959]
+visible = false
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 28
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard1/Margin/Content" unique_id=1367967308]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_top = 30.0
+offset_right = 84.666664
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 10
+text = "Champagne Beige Dress"
+horizontal_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="Footer" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard1/Margin/Content" unique_id=688211581]
+anchors_preset = 0
+offset_top = 59.0
+offset_right = 84.666664
+offset_bottom = 81.0
+mouse_filter = 2
+
+[node name="PriceCoin" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard1/Margin/Content/Footer" unique_id=592905508]
+custom_minimum_size = Vector2(40, 40)
+anchors_preset = 0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 44.0
+scale = Vector2(0.35, 0.35)
+mouse_filter = 2
+
+[node name="Animation" type="AnimatedSprite2D" parent="Shop/MarketPanel/GridScroll/Grid/DressCard1/Margin/Content/Footer/PriceCoin" unique_id=1512170275]
+texture_filter = 1
+position = Vector2(20, 20)
+scale = Vector2(0.27, 0.27)
+sprite_frames = SubResource("CoinFrames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Price" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard1/Margin/Content/Footer" unique_id=98211854]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 46.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 11
+text = "500"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Action" type="Button" parent="Shop/MarketPanel/GridScroll/Grid/DressCard1/Margin/Content/Footer" unique_id=1002701511]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 51.666664
+offset_right = 85.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 12
+text = "Buy"
+
+[node name="DressCard2" type="Panel" parent="Shop/MarketPanel/GridScroll/Grid" unique_id=362432680]
+clip_contents = true
+layout_mode = 0
+offset_left = 144.66667
+offset_top = 20.0
+offset_right = 249.33333
+offset_bottom = 111.0
+theme_override_styles/panel = SubResource("LocalDressCardBox")
+
+[node name="Margin" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard2" unique_id=1743151568]
+anchors_preset = 0
+offset_right = 104.666664
+offset_bottom = 91.0
+mouse_filter = 2
+
+[node name="Content" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard2/Margin" unique_id=1725385182]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 94.666664
+offset_bottom = 86.0
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard2/Margin/Content" unique_id=850351171]
+clip_contents = true
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+mouse_filter = 2
+texture = SubResource("DressIcon1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Question" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard2/Margin/Content/Art" unique_id=518531912]
+visible = false
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 28
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard2/Margin/Content" unique_id=1627877309]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_top = 30.0
+offset_right = 84.666664
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 10
+text = "Floral Summer Dress"
+horizontal_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="Footer" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard2/Margin/Content" unique_id=550901336]
+anchors_preset = 0
+offset_top = 59.0
+offset_right = 84.666664
+offset_bottom = 81.0
+mouse_filter = 2
+
+[node name="PriceCoin" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard2/Margin/Content/Footer" unique_id=1716225588]
+custom_minimum_size = Vector2(40, 40)
+anchors_preset = 0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 44.0
+scale = Vector2(0.35, 0.35)
+mouse_filter = 2
+
+[node name="Animation" type="AnimatedSprite2D" parent="Shop/MarketPanel/GridScroll/Grid/DressCard2/Margin/Content/Footer/PriceCoin" unique_id=641236109]
+texture_filter = 1
+position = Vector2(20, 20)
+scale = Vector2(0.27, 0.27)
+sprite_frames = SubResource("CoinFrames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Price" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard2/Margin/Content/Footer" unique_id=1735616995]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 46.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 11
+text = "500"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Action" type="Button" parent="Shop/MarketPanel/GridScroll/Grid/DressCard2/Margin/Content/Footer" unique_id=419644053]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 51.666664
+offset_right = 85.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 12
+text = "Buy"
+
+[node name="DressCard3" type="Panel" parent="Shop/MarketPanel/GridScroll/Grid" unique_id=621326685]
+clip_contents = true
+layout_mode = 0
+offset_left = 269.33334
+offset_top = 20.0
+offset_right = 374.0
+offset_bottom = 111.0
+theme_override_styles/panel = SubResource("LocalDressCardBox")
+
+[node name="Margin" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard3" unique_id=1758004329]
+anchors_preset = 0
+offset_right = 104.666664
+offset_bottom = 91.0
+mouse_filter = 2
+
+[node name="Content" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard3/Margin" unique_id=503331786]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 94.666664
+offset_bottom = 86.0
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard3/Margin/Content" unique_id=1512072350]
+clip_contents = true
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+mouse_filter = 2
+texture = SubResource("DressIcon2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Question" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard3/Margin/Content/Art" unique_id=1649687936]
+visible = false
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 28
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard3/Margin/Content" unique_id=1551454733]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_top = 30.0
+offset_right = 84.666664
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 10
+text = "Red Rose Dress"
+horizontal_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="Footer" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard3/Margin/Content" unique_id=1143230257]
+anchors_preset = 0
+offset_top = 59.0
+offset_right = 84.666664
+offset_bottom = 81.0
+mouse_filter = 2
+
+[node name="PriceCoin" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard3/Margin/Content/Footer" unique_id=1526367395]
+custom_minimum_size = Vector2(40, 40)
+anchors_preset = 0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 44.0
+scale = Vector2(0.35, 0.35)
+mouse_filter = 2
+
+[node name="Animation" type="AnimatedSprite2D" parent="Shop/MarketPanel/GridScroll/Grid/DressCard3/Margin/Content/Footer/PriceCoin" unique_id=939931682]
+texture_filter = 1
+position = Vector2(20, 20)
+scale = Vector2(0.27, 0.27)
+sprite_frames = SubResource("CoinFrames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Price" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard3/Margin/Content/Footer" unique_id=198170157]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 46.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 11
+text = "500"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Action" type="Button" parent="Shop/MarketPanel/GridScroll/Grid/DressCard3/Margin/Content/Footer" unique_id=2048199308]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 51.666664
+offset_right = 85.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 12
+text = "Buy"
+
+[node name="DressCard4" type="Panel" parent="Shop/MarketPanel/GridScroll/Grid" unique_id=2065220589]
+clip_contents = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 131.0
+offset_right = 124.666664
+offset_bottom = 222.0
+theme_override_styles/panel = SubResource("LocalDressCardBox")
+
+[node name="Margin" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard4" unique_id=2087536639]
+anchors_preset = 0
+offset_right = 104.666664
+offset_bottom = 91.0
+mouse_filter = 2
+
+[node name="Content" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard4/Margin" unique_id=801842543]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 94.666664
+offset_bottom = 86.0
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard4/Margin/Content" unique_id=1400539169]
+clip_contents = true
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+mouse_filter = 2
+texture = SubResource("DressIcon3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Question" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard4/Margin/Content/Art" unique_id=1458051091]
+visible = false
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 28
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard4/Margin/Content" unique_id=1614553734]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_top = 30.0
+offset_right = 84.666664
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 10
+text = "Smart Casual Outfit"
+horizontal_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="Footer" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard4/Margin/Content" unique_id=873379533]
+anchors_preset = 0
+offset_top = 59.0
+offset_right = 84.666664
+offset_bottom = 81.0
+mouse_filter = 2
+
+[node name="PriceCoin" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard4/Margin/Content/Footer" unique_id=1343346921]
+custom_minimum_size = Vector2(40, 40)
+anchors_preset = 0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 44.0
+scale = Vector2(0.35, 0.35)
+mouse_filter = 2
+
+[node name="Animation" type="AnimatedSprite2D" parent="Shop/MarketPanel/GridScroll/Grid/DressCard4/Margin/Content/Footer/PriceCoin" unique_id=1930245340]
+texture_filter = 1
+position = Vector2(20, 20)
+scale = Vector2(0.27, 0.27)
+sprite_frames = SubResource("CoinFrames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Price" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard4/Margin/Content/Footer" unique_id=1657982511]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 46.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 11
+text = "350"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Action" type="Button" parent="Shop/MarketPanel/GridScroll/Grid/DressCard4/Margin/Content/Footer" unique_id=592197187]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 51.666664
+offset_right = 85.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 12
+text = "Buy"
+
+[node name="DressCard5" type="Panel" parent="Shop/MarketPanel/GridScroll/Grid" unique_id=1112961188]
+clip_contents = true
+layout_mode = 0
+offset_left = 144.66667
+offset_top = 131.0
+offset_right = 249.33333
+offset_bottom = 222.0
+theme_override_styles/panel = SubResource("LocalDressCardBox")
+
+[node name="Margin" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard5" unique_id=1725696177]
+anchors_preset = 0
+offset_right = 104.666664
+offset_bottom = 91.0
+mouse_filter = 2
+
+[node name="Content" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard5/Margin" unique_id=1432000405]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 94.666664
+offset_bottom = 86.0
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard5/Margin/Content" unique_id=331350772]
+clip_contents = true
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+mouse_filter = 2
+texture = SubResource("DressIcon4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Question" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard5/Margin/Content/Art" unique_id=885568099]
+visible = false
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 28
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard5/Margin/Content" unique_id=29544102]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_top = 30.0
+offset_right = 84.666664
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 10
+text = "Bright Lime Outfit"
+horizontal_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="Footer" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard5/Margin/Content" unique_id=1862336816]
+anchors_preset = 0
+offset_top = 59.0
+offset_right = 84.666664
+offset_bottom = 81.0
+mouse_filter = 2
+
+[node name="PriceCoin" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard5/Margin/Content/Footer" unique_id=334753205]
+custom_minimum_size = Vector2(40, 40)
+anchors_preset = 0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 44.0
+scale = Vector2(0.35, 0.35)
+mouse_filter = 2
+
+[node name="Animation" type="AnimatedSprite2D" parent="Shop/MarketPanel/GridScroll/Grid/DressCard5/Margin/Content/Footer/PriceCoin" unique_id=1750196607]
+texture_filter = 1
+position = Vector2(20, 20)
+scale = Vector2(0.27, 0.27)
+sprite_frames = SubResource("CoinFrames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Price" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard5/Margin/Content/Footer" unique_id=1043702024]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 46.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 11
+text = "200"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Action" type="Button" parent="Shop/MarketPanel/GridScroll/Grid/DressCard5/Margin/Content/Footer" unique_id=610489383]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 51.666664
+offset_right = 85.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 12
+text = "Buy"
+
+[node name="DressCard6" type="Panel" parent="Shop/MarketPanel/GridScroll/Grid" unique_id=1252255811]
+clip_contents = true
+layout_mode = 0
+offset_left = 269.33334
+offset_top = 131.0
+offset_right = 374.0
+offset_bottom = 222.0
+theme_override_styles/panel = SubResource("LocalDressCardBox")
+
+[node name="Margin" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard6" unique_id=849742034]
+anchors_preset = 0
+offset_right = 104.666664
+offset_bottom = 91.0
+mouse_filter = 2
+
+[node name="Content" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard6/Margin" unique_id=905205705]
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 94.666664
+offset_bottom = 86.0
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard6/Margin/Content" unique_id=1937205398]
+clip_contents = true
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+mouse_filter = 2
+texture = SubResource("DressIcon5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Question" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard6/Margin/Content/Art" unique_id=897656793]
+visible = false
+layout_mode = 0
+offset_right = 84.666664
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 28
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard6/Margin/Content" unique_id=2020809964]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_top = 30.0
+offset_right = 84.666664
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 10
+text = "Elegant Black Suit"
+horizontal_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="Footer" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard6/Margin/Content" unique_id=685960294]
+anchors_preset = 0
+offset_top = 59.0
+offset_right = 84.666664
+offset_bottom = 81.0
+mouse_filter = 2
+
+[node name="PriceCoin" type="Control" parent="Shop/MarketPanel/GridScroll/Grid/DressCard6/Margin/Content/Footer" unique_id=1935539020]
+custom_minimum_size = Vector2(40, 40)
+anchors_preset = 0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 44.0
+scale = Vector2(0.35, 0.35)
+mouse_filter = 2
+
+[node name="Animation" type="AnimatedSprite2D" parent="Shop/MarketPanel/GridScroll/Grid/DressCard6/Margin/Content/Footer/PriceCoin" unique_id=1993657557]
+texture_filter = 1
+position = Vector2(20, 20)
+scale = Vector2(0.27, 0.27)
+sprite_frames = SubResource("CoinFrames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Price" type="Label" parent="Shop/MarketPanel/GridScroll/Grid/DressCard6/Margin/Content/Footer" unique_id=1991211235]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 46.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 11
+text = "500"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Action" type="Button" parent="Shop/MarketPanel/GridScroll/Grid/DressCard6/Margin/Content/Footer" unique_id=1143645969]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 51.666664
+offset_right = 85.666664
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 12
+text = "Buy"
+
+[node name="Empty" type="Label" parent="Shop/MarketPanel" unique_id=639510640]
+visible = false
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 414.0
+offset_bottom = 260.0
+text = "No accessories available."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Detail" type="Panel" parent="Shop/MarketPanel" unique_id=815560871]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 53.0
+offset_right = 660.0
+offset_bottom = 293.0
+
+[node name="Content" type="Control" parent="Shop/MarketPanel/Detail" unique_id=1559221176]
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 2.5
+offset_right = -8.0
+offset_bottom = -2.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+metadata/editable_original_container = "VBoxContainer"
+metadata/editable_baked_size = Vector2(214, 239)
+
+[node name="Art" type="TextureRect" parent="Shop/MarketPanel/Detail/Content" unique_id=1129604458]
+layout_mode = 0
+offset_right = 214.0
+offset_bottom = 74.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Question" type="Label" parent="Shop/MarketPanel/Detail/Content/Art" unique_id=1269436675]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 38
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Shop/MarketPanel/Detail/Content" unique_id=1926441312]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_top = 78.0
+offset_right = 214.0
+offset_bottom = 135.0
+theme_override_font_sizes/font_size = 15
+text = "Classic Uniform"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="DescriptionScroll" type="Control" parent="Shop/MarketPanel/Detail/Content" unique_id=60079267]
+clip_contents = true
+anchors_preset = 0
+offset_top = 118.0
+offset_right = 214.0
+offset_bottom = 164.0
+size_flags_vertical = 3
+mouse_filter = 1
+script = ExtResource("EditableScroll")
+metadata/editable_scroll_horizontal_mode = 0
+metadata/editable_scroll_vertical_mode = 1
+metadata/editable_original_container = "ScrollContainer"
+metadata/editable_baked_size = Vector2(214, 46)
+
+[node name="Description" type="Label" parent="Shop/MarketPanel/Detail/Content/DescriptionScroll" unique_id=117926694]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_right = 214.0
+offset_bottom = 551.0
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "The everyday school uniform."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Price" type="Label" parent="Shop/MarketPanel/Detail/Content" unique_id=1821248945]
+layout_mode = 0
+offset_top = 168.0
+offset_right = 214.0
+offset_bottom = 202.0
+theme_override_font_sizes/font_size = 17
+text = "Owned"
+horizontal_alignment = 1
+
+[node name="Actions" type="Control" parent="Shop/MarketPanel/Detail/Content" unique_id=1823198612]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_top = 206.0
+offset_right = 214.0
+offset_bottom = 239.0
+mouse_filter = 1
+metadata/editable_original_container = "HBoxContainer"
+metadata/editable_baked_size = Vector2(214, 33)
+
+[node name="Buy" type="Button" parent="Shop/MarketPanel/Detail/Content/Actions" unique_id=51037826]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_right = 214.0
+offset_bottom = 33.0
+size_flags_horizontal = 3
+text = "Buy"
+
+[node name="Equip" type="Button" parent="Shop/MarketPanel/Detail/Content/Actions" unique_id=887688511]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+visible = false
+layout_mode = 0
+offset_top = -5.0
+offset_right = 214.0
+offset_bottom = 28.0
+size_flags_horizontal = 3
+text = "Equip"
+
+[node name="Status" type="Label" parent="." unique_id=1269734464]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 385.0
+offset_right = 944.0
+offset_bottom = 398.0
+theme_override_colors/font_color = Color(1, 0.99, 0.92, 1)
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="." unique_id=1415286748]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 12.0
+offset_top = 400.0
+offset_right = 236.0
+offset_bottom = 434.0
+
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+accessibility_name = "Back to Map"
+mouse_default_cursor_shape = 2
+[node name="Navigation" type="Control" parent="." unique_id=588185332]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_left = 248.0
+offset_top = 400.0
+offset_right = 944.0
+offset_bottom = 436.0
+mouse_filter = 1
+metadata/editable_original_container = "HBoxContainer"
+metadata/editable_baked_size = Vector2(696, 36)
+
+[node name="Profile" type="Button" parent="Navigation" unique_id=1701006450]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_right = 225.0
+offset_bottom = 36.0
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+accessibility_name = "Profile"
+mouse_default_cursor_shape = 2
+[node name="Codex" type="Button" parent="Navigation" unique_id=1205042211]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 235.0
+offset_right = 460.0
+offset_bottom = 36.0
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+accessibility_name = "Codex"
+mouse_default_cursor_shape = 2
+[node name="Shop" type="Button" parent="Navigation" unique_id=593699562]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 470.0
+offset_right = 696.0
+offset_bottom = 36.0
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+button_pressed = true
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+accessibility_name = "Shop"
+mouse_default_cursor_shape = 2
+
+[node name="ButtonImage" type="TextureRect" parent="Back"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NavArtBack")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("NavigationFeedback")
+
+[node name="ButtonImage" type="TextureRect" parent="Navigation/Profile"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NavArtProfile")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("NavigationFeedback")
+
+[node name="ButtonImage" type="TextureRect" parent="Navigation/Codex"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NavArtCodex")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("NavigationFeedback")
+
+[node name="ButtonImage" type="TextureRect" parent="Navigation/Shop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NavArtShop")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("NavigationFeedback")

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://didbcqbnlf4il"]
+
+[node name="VBoxContainer" type="Control" unique_id=220902636]
+propagate_maximum_size = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 280.0
+offset_bottom = 190.0
+mouse_filter = 1
+metadata/editable_original_container = "VBoxContainer"
+metadata/editable_baked_size = Vector2(280, 190)

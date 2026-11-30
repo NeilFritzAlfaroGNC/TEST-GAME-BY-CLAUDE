@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bwd6522js3wxm"]
+
+[ext_resource type="Script" uid="uid://whh3af6bwq6g" path="res://Shared/scripts/ui/dynamic_resolution_controller.gd" id="1_controller"]
+
+[node name="DynamicResolutionController" type="Node" unique_id=43381372]
+script = ExtResource("1_controller")

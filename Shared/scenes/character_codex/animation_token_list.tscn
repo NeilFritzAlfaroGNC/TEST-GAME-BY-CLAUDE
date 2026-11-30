@@ -1,0 +1,14 @@
+[gd_scene format=3]
+[node name="AnimationTokenContent" type="Control"]
+offset_right = 400.0
+offset_bottom = 80.0
+mouse_filter = 1
+[node name="Heading" type="Label" parent="."]
+offset_right = 400.0
+offset_bottom = 24.0
+text = "Animation Tokens"
+[node name="Tokens" type="Control" parent="."]
+offset_top = 32.0
+offset_right = 400.0
+offset_bottom = 80.0
+mouse_filter = 1

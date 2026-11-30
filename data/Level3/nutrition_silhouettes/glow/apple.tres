@@ -1,0 +1,11 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://Shared/assets/Foods/Glow/apple/apple sprite.png" id="1_48yxe"]
+
+[resource]
+resource_name = "GLOW - Apple"
+atlas = ExtResource("1_48yxe")
+region = Rect2(20, 20, 88, 89)
+filter_clip = true
+metadata/food_id = "apple"
+metadata/nutrition_category = "glow"

@@ -1,0 +1,534 @@
+[gd_scene format=3 uid="uid://ckjnfgi4btsea"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/tofu_cafeteria.tscn" id="Food_tofu"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/shrimp_cafeteria.tscn" id="Food_shrimp"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/mungo_bean_cafeteria.tscn" id="Food_mungo_bean"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/crab_cafeteria.tscn" id="Food_crab"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/beefstake_cafeteria.tscn" id="Food_beefstake"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/strawberry_cafeteria.tscn" id="Food_strawberry"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/pineapple_cafeteria.tscn" id="Food_pineapple"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/eggplant_cafeteria.tscn" id="Food_eggplant"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/broccoli_cafeteria.tscn" id="Food_broccoli"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/avocado_cafeteria.tscn" id="Food_avocado"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/taro_root_cafeteria.tscn" id="Food_taro_root"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/sweet_potato_cafeteria.tscn" id="Food_sweet_potato"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/pancake_cafeteria.tscn" id="Food_pancake"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/noodle_cafeteria.tscn" id="Food_noodle"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/biscuit_cafeteria.tscn" id="Food_biscuit"]
+
+[ext_resource type="Script" uid="uid://bhd70gl472uxo" path="res://Level3/scripts/battle/level3_nutrition_rescue_controller.gd" id="1_rescue"]
+[ext_resource type="Texture2D" uid="uid://dx3lu21ametls" path="res://Level3/assets/backgrounds/GNCI Tanjangco Hall.png" id="3_g7yoc"]
+[ext_resource type="Script" uid="uid://bw4j3x0cxy5sl" path="res://Level3/scripts/spawner/food_spawn.gd" id="4_food_spawn"]
+[ext_resource type="PackedScene" uid="uid://c0dn5y4qg2nji" path="res://Level3/scenes/foods/apple_cafeteria.tscn" id="5_apple"]
+[ext_resource type="PackedScene" uid="uid://do43ix6updbc8" path="res://Level3/scenes/healthy child/male/healthy_male_weightlifting_left.tscn" id="5_phqi7"]
+[ext_resource type="PackedScene" uid="uid://bi7pav2evb7oe" path="res://Level3/scenes/foods/bread_cafeteria.tscn" id="6_bread"]
+[ext_resource type="PackedScene" uid="uid://divwltm2dm12t" path="res://Level3/scenes/healthy child/male/healthy_male_weightlifting_right.tscn" id="6_idpkx"]
+[ext_resource type="PackedScene" uid="uid://buo0nxq387gbb" path="res://Level3/scenes/healthy child/female/healthy_female_rope_sideways.tscn" id="8_2sjpu"]
+[ext_resource type="Script" uid="uid://c6s2wqij4nagb" path="res://Level3/scripts/battle/level3_escape_zone.gd" id="9_escape"]
+[ext_resource type="Texture2D" uid="uid://brdpcimj77a6g" path="res://Level3/assets/ConveyerBelt/Frame 2.png" id="11_6g50j"]
+[ext_resource type="Texture2D" uid="uid://34jv13a43s8p" path="res://Level3/assets/ConveyerBelt/Frame 3.png" id="12_05kia"]
+[ext_resource type="Texture2D" uid="uid://gkwtwls0364w" path="res://Level3/assets/ConveyerBelt/Frame 4.png" id="13_qvvi0"]
+[ext_resource type="Texture2D" uid="uid://bd25xvjstik3s" path="res://Level3/assets/ConveyerBelt/Frame 5.png" id="14_xfk1s"]
+[ext_resource type="Texture2D" uid="uid://bjtor7r4yjo5j" path="res://Level3/assets/ConveyerBelt/Frame 6.png" id="15_jij7b"]
+[ext_resource type="Texture2D" uid="uid://hoctcq1o6pvk" path="res://Level3/assets/ConveyerBelt/Frame 7.png" id="16_gy3k0"]
+[ext_resource type="Texture2D" uid="uid://c42t51ypqsow6" path="res://Level3/assets/ConveyerBelt/Frame 8.png" id="17_qfdnb"]
+[ext_resource type="Texture2D" uid="uid://c0i27npoytksu" path="res://Level3/assets/ConveyerBelt/Frame 9.png" id="18_w0fsg"]
+[ext_resource type="Texture2D" uid="uid://c305it485m5xd" path="res://Level3/assets/ConveyerBelt/Frame 10.png" id="19_8npr1"]
+[ext_resource type="Texture2D" uid="uid://cqokm527gkfpg" path="res://Level3/assets/ConveyerBelt/Frame 11.png" id="20_cuoaq"]
+[ext_resource type="Texture2D" uid="uid://cos0utypm7ut1" path="res://Level3/assets/ConveyerBelt/Frame 12.png" id="21_umm52"]
+[ext_resource type="Texture2D" uid="uid://bhj8eadl4xyy4" path="res://Level3/assets/ConveyerBelt/Frame 13.png" id="22_tl2x3"]
+[ext_resource type="Script" uid="uid://da0ai0vpxsl5c" path="res://Level3/scripts/food/food_conveyer.gd" id="23_wse2v"]
+[ext_resource type="PackedScene" uid="uid://dw8q7leawp1xn" path="res://Level3/scenes/foods/chicken_cafeteria.tscn" id="27_05kia"]
+[ext_resource type="Script" uid="uid://bejjjl6ipxcy6" path="res://Level3/scripts/ui/level3_monster_nutrition_ui.gd" id="Edit30_35_controller"]
+[ext_resource type="Script" uid="uid://cyvcdfuy1w32a" path="res://Level3/scripts/ui/food_silhouette_bar.gd" id="Edit30_35_Edit1_1_1_anhem"]
+[ext_resource type="Texture2D" path="res://data/Level3/nutrition_silhouettes/go/bread.tres" id="FoodMask0"]
+[ext_resource type="Texture2D" path="res://data/Level3/nutrition_silhouettes/glow/apple.tres" id="FoodMask1"]
+[ext_resource type="Texture2D" path="res://data/Level3/nutrition_silhouettes/grow/bean.tres" id="FoodMask2"]
+[ext_resource type="Shader" uid="uid://iklr4b0ocsvx" path="res://Level3/assets/shaders/food_nutrition_silhouette.gdshader" id="FoodMaskShader"]
+[ext_resource type="PackedScene" uid="uid://bixl1km854bgm" path="res://Level3/scenes/healthy child/female/healthy_female_rope.tscn" id="healthy_female"]
+[ext_resource type="PackedScene" uid="uid://dlf4cwtycjgpc" path="res://Level3/scenes/healthy child/male/healthy_male_weightlifting.tscn" id="healthy_male"]
+[ext_resource type="Script" uid="uid://cxerdt66se41j" path="res://Level3/scripts/tutorial/level3_tutorial.gd" id="level3_tutorial"]
+[ext_resource type="Script" uid="uid://dpdcmdidu1mpy" path="res://Shared/scripts/ui/battle_pause_controls.gd" id="pause_controller"]
+[ext_resource type="PackedScene" uid="uid://d047csqk1tuy" path="res://Level3/scenes/sick child/sick_female_chid.tscn" id="sick_female"]
+[ext_resource type="PackedScene" uid="uid://ctj314cc5ghiu" path="res://Level3/scenes/sick child/sick_male_child.tscn" id="sick_male"]
+[ext_resource type="Script" uid="uid://jmt73tcvh7qp" path="res://Shared/scripts/ui/codex_token_drops.gd" id="TokenDrops"]
+
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/banana_cafeteria.tscn" id="DifficultyFood1"]
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/bean_cafeteria.tscn" id="DifficultyFood2"]
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/carrot_cafeteria.tscn" id="DifficultyFood4"]
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/corn_cafeteria.tscn" id="DifficultyFood6"]
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/egg_cafeteria.tscn" id="DifficultyFood7"]
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/fish_cafeteria.tscn" id="DifficultyFood8"]
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/mango_cafeteria.tscn" id="DifficultyFood9"]
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/milk_cafeteria.tscn" id="DifficultyFood10"]
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/oats_cafeteria.tscn" id="DifficultyFood11"]
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/papaya_cafeteria.tscn" id="DifficultyFood12"]
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/potato_cafeteria.tscn" id="DifficultyFood13"]
+[ext_resource type="PackedScene" path="res://Level3/scenes/foods/rice_cafeteria.tscn" id="DifficultyFood14"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7vi72"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_6g50j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_05kia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_qvvi0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_xfk1s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_jij7b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_gy3k0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_qfdnb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_w0fsg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_8npr1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_cuoaq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_umm52")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_tl2x3")
+}],
+"loop": 1,
+"name": &"rotation",
+"speed": 20.0
+}]
+
+[sub_resource type="RectangleShape2D" id="EscapeRectangle"]
+size = Vector2(40, 440)
+
+[sub_resource type="RectangleShape2D" id="GroundRectangle"]
+size = Vector2(956, 30)
+
+[sub_resource type="StyleBoxFlat" id="PauseButtonStyle"]
+bg_color = Color(0.09, 0.14, 0.13, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.57, 0.71, 0.65, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="PauseButtonHover"]
+bg_color = Color(0.19, 0.31, 0.25, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.74, 0.88, 0.7, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w0fsg"]
+resource_local_to_scene = true
+shader = ExtResource("FoodMaskShader")
+shader_parameter/source_uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/nutrition_fill = 0.4
+shader_parameter/filled_color = Color(0.96, 0.78, 0.26, 1)
+shader_parameter/empty_color = Color(0.1, 0.14, 0.17, 0.9)
+shader_parameter/outline_color = Color(0.04, 0.07, 0.08, 1)
+shader_parameter/alpha_threshold = 0.15
+shader_parameter/outline_width = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8npr1"]
+resource_local_to_scene = true
+shader = ExtResource("FoodMaskShader")
+shader_parameter/source_uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/nutrition_fill = 0.4
+shader_parameter/filled_color = Color(0.96, 0.78, 0.26, 1)
+shader_parameter/empty_color = Color(0.1, 0.14, 0.17, 0.9)
+shader_parameter/outline_color = Color(0.04, 0.07, 0.08, 1)
+shader_parameter/alpha_threshold = 0.15
+shader_parameter/outline_width = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cuoaq"]
+resource_local_to_scene = true
+shader = ExtResource("FoodMaskShader")
+shader_parameter/source_uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/nutrition_fill = 0.4
+shader_parameter/filled_color = Color(0.96, 0.78, 0.26, 1)
+shader_parameter/empty_color = Color(0.1, 0.14, 0.17, 0.9)
+shader_parameter/outline_color = Color(0.04, 0.07, 0.08, 1)
+shader_parameter/alpha_threshold = 0.15
+shader_parameter/outline_width = 1.5
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="BattleSceneLevel3" type="Control" unique_id=477553572]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_rescue")
+sick_male_scenes = Array[PackedScene]([ExtResource("sick_male")])
+sick_female_scenes = Array[PackedScene]([ExtResource("sick_female")])
+healthy_male_scenes = Array[PackedScene]([ExtResource("healthy_male"), ExtResource("5_phqi7"), ExtResource("6_idpkx")])
+healthy_female_scenes = Array[PackedScene]([ExtResource("healthy_female"), ExtResource("8_2sjpu")])
+easy_maximum_active_sick_children = 3
+easy_food_energy_given = 100.0
+easy_monster_spawn_interval = 10.0
+easy_maximum_escapes = 5
+easy_two_star_escape_limit = 2
+easy_one_star_escape_limit = 4
+easy_nutrition_depletion_rate = 0.5
+normal_food_energy_given = 50.0
+normal_maximum_food_spawn_interval = 2.0
+normal_nutrition_depletion_rate = 0.7
+hard_maximum_active_sick_children = 7
+hard_food_energy_given = 50.0
+hard_maximum_food_spawn_interval = 2.0
+hard_monster_spawn_interval = 7.0
+hard_monsters_to_cure = 10
+hard_maximum_escapes = 5
+hard_three_star_escape_limit = 1
+hard_two_star_escape_limit = 2
+hard_one_star_escape_limit = 4
+hard_monster_movement_speed = 40.0
+hard_nutrition_depletion_rate = 1.0
+
+[node name="CodexTokenDrops" type="CanvasLayer" parent="." unique_id=120438595]
+layer = 30
+script = ExtResource("TokenDrops")
+
+[node name="Background" type="TextureRect" parent="." unique_id=2124599264]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_g7yoc")
+expand_mode = 1
+
+[node name="Conveyer Belt" type="AnimatedSprite2D" parent="." unique_id=218119524]
+position = Vector2(705, 411)
+scale = Vector2(0.14101124, 0.12086778)
+sprite_frames = SubResource("SpriteFrames_7vi72")
+animation = &"rotation"
+autoplay = "rotation"
+frame = 7
+flip_h = true
+script = ExtResource("23_wse2v")
+queue_right_margin = 25.0
+
+[node name="FoodSpawn" type="Marker2D" parent="." unique_id=7442702]
+position = Vector2(468, 412)
+script = ExtResource("4_food_spawn")
+balance_nutrition_categories = true
+max_spawn_time = 3.0
+easy_go_foods = Array[PackedScene]([ExtResource("6_bread"), ExtResource("DifficultyFood6"), ExtResource("DifficultyFood11"), ExtResource("DifficultyFood13"), ExtResource("DifficultyFood14"), ExtResource("Food_biscuit"), ExtResource("Food_noodle"), ExtResource("Food_pancake"), ExtResource("Food_sweet_potato"), ExtResource("Food_taro_root")])
+easy_glow_foods = Array[PackedScene]([ExtResource("5_apple"), ExtResource("DifficultyFood1"), ExtResource("DifficultyFood4"), ExtResource("DifficultyFood9"), ExtResource("DifficultyFood12"), ExtResource("Food_avocado"), ExtResource("Food_broccoli"), ExtResource("Food_eggplant"), ExtResource("Food_pineapple"), ExtResource("Food_strawberry")])
+easy_grow_foods = Array[PackedScene]([ExtResource("DifficultyFood2"), ExtResource("27_05kia"), ExtResource("DifficultyFood7"), ExtResource("DifficultyFood8"), ExtResource("DifficultyFood10"), ExtResource("Food_beefstake"), ExtResource("Food_crab"), ExtResource("Food_mungo_bean"), ExtResource("Food_shrimp"), ExtResource("Food_tofu")])
+normal_go_foods = Array[PackedScene]([ExtResource("6_bread"), ExtResource("DifficultyFood6"), ExtResource("DifficultyFood11"), ExtResource("DifficultyFood13"), ExtResource("DifficultyFood14"), ExtResource("Food_biscuit"), ExtResource("Food_noodle"), ExtResource("Food_pancake"), ExtResource("Food_sweet_potato"), ExtResource("Food_taro_root")])
+normal_glow_foods = Array[PackedScene]([ExtResource("5_apple"), ExtResource("DifficultyFood1"), ExtResource("DifficultyFood4"), ExtResource("DifficultyFood9"), ExtResource("DifficultyFood12"), ExtResource("Food_avocado"), ExtResource("Food_broccoli"), ExtResource("Food_eggplant"), ExtResource("Food_pineapple"), ExtResource("Food_strawberry")])
+normal_grow_foods = Array[PackedScene]([ExtResource("DifficultyFood2"), ExtResource("27_05kia"), ExtResource("DifficultyFood7"), ExtResource("DifficultyFood8"), ExtResource("DifficultyFood10"), ExtResource("Food_beefstake"), ExtResource("Food_crab"), ExtResource("Food_mungo_bean"), ExtResource("Food_shrimp"), ExtResource("Food_tofu")])
+hard_go_foods = Array[PackedScene]([ExtResource("6_bread"), ExtResource("DifficultyFood6"), ExtResource("DifficultyFood11"), ExtResource("DifficultyFood13"), ExtResource("DifficultyFood14"), ExtResource("Food_biscuit"), ExtResource("Food_noodle"), ExtResource("Food_pancake"), ExtResource("Food_sweet_potato"), ExtResource("Food_taro_root")])
+hard_glow_foods = Array[PackedScene]([ExtResource("5_apple"), ExtResource("DifficultyFood1"), ExtResource("DifficultyFood4"), ExtResource("DifficultyFood9"), ExtResource("DifficultyFood12"), ExtResource("Food_avocado"), ExtResource("Food_broccoli"), ExtResource("Food_eggplant"), ExtResource("Food_pineapple"), ExtResource("Food_strawberry")])
+hard_grow_foods = Array[PackedScene]([ExtResource("DifficultyFood2"), ExtResource("27_05kia"), ExtResource("DifficultyFood7"), ExtResource("DifficultyFood8"), ExtResource("DifficultyFood10"), ExtResource("Food_beefstake"), ExtResource("Food_crab"), ExtResource("Food_mungo_bean"), ExtResource("Food_shrimp"), ExtResource("Food_tofu")])
+
+[node name="FoodItems" type="Node2D" parent="." unique_id=530829061]
+
+[node name="MonsterContainer" type="Node2D" parent="." unique_id=2024584262]
+
+[node name="HealthyChildren" type="Node2D" parent="." unique_id=1699214255]
+
+[node name="HealthyChildSpawner" type="Node2D" parent="." unique_id=1057725418]
+
+[node name="SpawnPoint1" type="Marker2D" parent="HealthyChildSpawner" unique_id=846188656]
+position = Vector2(202, 350)
+
+[node name="SpawnPoint2" type="Marker2D" parent="HealthyChildSpawner" unique_id=432076588]
+position = Vector2(93, 344)
+
+[node name="SpawnPoint3" type="Marker2D" parent="HealthyChildSpawner" unique_id=1140492695]
+position = Vector2(749, 350)
+
+[node name="SpawnPoint4" type="Marker2D" parent="HealthyChildSpawner" unique_id=917887951]
+position = Vector2(468, 350)
+
+[node name="SpawnPoint5" type="Marker2D" parent="HealthyChildSpawner" unique_id=392690471]
+position = Vector2(830, 348)
+
+[node name="SickChildSpawner" type="Node2D" parent="." unique_id=1265613282]
+
+[node name="SpawnPoint1" type="Marker2D" parent="SickChildSpawner" unique_id=1088885671]
+position = Vector2(305, 370)
+
+[node name="PatrolEnd" type="Marker2D" parent="SickChildSpawner/SpawnPoint1" unique_id=200814511]
+position = Vector2(-203, -66)
+
+[node name="SpawnPoint2" type="Marker2D" parent="SickChildSpawner" unique_id=925437296]
+position = Vector2(607, 357)
+
+[node name="PatrolEnd" type="Marker2D" parent="SickChildSpawner/SpawnPoint2" unique_id=2016514459]
+position = Vector2(268, -62)
+
+[node name="SpawnPoint3" type="Marker2D" parent="SickChildSpawner" unique_id=325298640]
+position = Vector2(525, 342)
+
+[node name="PatrolEnd" type="Marker2D" parent="SickChildSpawner/SpawnPoint3" unique_id=2069252815]
+position = Vector2(217, -26)
+
+[node name="SpawnPoint4" type="Marker2D" parent="SickChildSpawner" unique_id=826085579]
+position = Vector2(785, 322)
+
+[node name="PatrolEnd" type="Marker2D" parent="SickChildSpawner/SpawnPoint4" unique_id=927435329]
+position = Vector2(-374, 45)
+
+[node name="SpawnPoint5" type="Marker2D" parent="SickChildSpawner" unique_id=414331055]
+position = Vector2(344, 354)
+
+[node name="PatrolEnd" type="Marker2D" parent="SickChildSpawner/SpawnPoint5" unique_id=1719327952]
+position = Vector2(-170, -51)
+
+[node name="EscapeZone" type="Area2D" parent="." unique_id=1221040036]
+position = Vector2(30, 220)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9_escape")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EscapeZone" unique_id=1724814241]
+shape = SubResource("EscapeRectangle")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=127119641]
+position = Vector2(478, 395)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=618135625]
+position = Vector2(0, 2)
+shape = SubResource("GroundRectangle")
+
+[node name="Level3Tutorial" type="Node" parent="." unique_id=1684448388]
+process_mode = 3
+script = ExtResource("level3_tutorial")
+
+[node name="PauseControls" type="CanvasLayer" parent="." unique_id=1486234813]
+process_mode = 1
+layer = 1100
+script = ExtResource("pause_controller")
+tutorial_path = NodePath("../Level3Tutorial")
+finished_property = &"battle_finished"
+
+[node name="PauseButton" type="Button" parent="PauseControls" unique_id=1969118676]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+visible = false
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 100.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("PauseButtonStyle")
+theme_override_styles/pressed = SubResource("PauseButtonHover")
+theme_override_styles/hover = SubResource("PauseButtonHover")
+text = "PAUSE"
+
+[node name="Level3HUD" type="CanvasLayer" parent="." unique_id=186019120]
+
+[node name="Content" type="Control" parent="Level3HUD" unique_id=869875737]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Counter" type="Label" parent="Level3HUD/Content" unique_id=801593464]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 16.0
+offset_right = 466.0
+offset_bottom = 44.0
+text = "Cured: 0 / 5"
+
+[node name="MonsterNutritionUI" type="CanvasLayer" parent="." unique_id=528622140]
+script = ExtResource("Edit30_35_controller")
+
+[node name="SelectedMonsterNutrition" type="Control" parent="MonsterNutritionUI" unique_id=1592081430]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 800.0
+offset_top = 20.0
+offset_right = 800.0
+offset_bottom = 20.0
+mouse_filter = 2
+
+[node name="LiquidBars" type="Control" parent="MonsterNutritionUI/SelectedMonsterNutrition" unique_id=1448859666]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_right = 148.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="VBox" type="Control" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars" unique_id=2028407855]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_right = 44.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars/VBox" unique_id=1968521161]
+layout_mode = 0
+offset_right = 44.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 12
+text = "GO"
+horizontal_alignment = 1
+
+[node name="GOBar" type="Control" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars/VBox" unique_id=475919]
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 21.0
+offset_right = 38.0
+offset_bottom = 61.0
+mouse_filter = 2
+script = ExtResource("Edit30_35_Edit1_1_1_anhem")
+food_texture = ExtResource("FoodMask0")
+bar_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+
+[node name="Silhouette" type="TextureRect" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars/VBox/GOBar" unique_id=1137217161]
+texture_filter = 1
+material = SubResource("ShaderMaterial_w0fsg")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars/VBox" unique_id=550961201]
+layout_mode = 0
+offset_top = 65.0
+offset_right = 44.0
+offset_bottom = 79.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="VBox2" type="Control" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars" unique_id=715499829]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_left = 52.0
+offset_right = 96.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars/VBox2" unique_id=1802285601]
+layout_mode = 0
+offset_right = 44.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 12
+text = "GLOW"
+horizontal_alignment = 1
+
+[node name="GLOWBar" type="Control" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars/VBox2" unique_id=1937148441]
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 21.0
+offset_right = 38.0
+offset_bottom = 61.0
+mouse_filter = 2
+script = ExtResource("Edit30_35_Edit1_1_1_anhem")
+food_texture = ExtResource("FoodMask1")
+bar_color = Color(0.5254902, 0.95686275, 0.3372549, 1)
+
+[node name="Silhouette" type="TextureRect" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars/VBox2/GLOWBar" unique_id=636740626]
+texture_filter = 1
+material = SubResource("ShaderMaterial_8npr1")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars/VBox2" unique_id=2074561340]
+layout_mode = 0
+offset_top = 65.0
+offset_right = 44.0
+offset_bottom = 79.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="VBox3" type="Control" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars" unique_id=1670502434]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_left = 104.0
+offset_right = 148.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars/VBox3" unique_id=816090041]
+layout_mode = 0
+offset_right = 44.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 12
+text = "GROW"
+horizontal_alignment = 1
+
+[node name="GROWBar" type="Control" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars/VBox3" unique_id=838015825]
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 21.0
+offset_right = 38.0
+offset_bottom = 61.0
+mouse_filter = 2
+script = ExtResource("Edit30_35_Edit1_1_1_anhem")
+food_texture = ExtResource("FoodMask2")
+bar_color = Color(0.95686275, 0.4862745, 0.4117647, 1)
+
+[node name="Silhouette" type="TextureRect" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars/VBox3/GROWBar" unique_id=639733992]
+texture_filter = 1
+material = SubResource("ShaderMaterial_cuoaq")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="MonsterNutritionUI/SelectedMonsterNutrition/LiquidBars/VBox3" unique_id=4688064]
+layout_mode = 0
+offset_top = 65.0
+offset_right = 44.0
+offset_bottom = 79.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="StudentShopStudent" load_steps=3 format=3]
+[ext_resource type="Script" path="res://Shared/scripts/shop/shop_student.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://data/Level1/difficulty/female_student_frames.tres" id="frames"]
+[resource]
+script = ExtResource("script")
+id = &"student_female"
+display_name = "Female Student"
+sprite_frames = ExtResource("frames")
+animation_name = &"run"

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://186jgjlqgo47"]
+
+[ext_resource type="Script" path="res://Shared/scripts/character_codex/character_page_redirect.gd" id="redirect"]
+
+[node name="CharacterCodex" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("redirect")
+target_scene = "res://Shared/scenes/character_codex/Shop.tscn"

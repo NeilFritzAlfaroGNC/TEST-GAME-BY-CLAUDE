@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dxv5cnhy8snhs"]
+
+[ext_resource type="Texture2D" uid="uid://3qxpibco1e6h" path="res://Shared/assets/Equiped Dress/Girl/School Uniform/front/south.png" id="f0"]
+[ext_resource type="Texture2D" uid="uid://brr3atvd1vn6m" path="res://Shared/assets/Equiped Dress/Girl/School Uniform/animation/frame_000.png" id="f1"]
+[ext_resource type="Texture2D" uid="uid://bm1oviwj6pt2x" path="res://Shared/assets/Equiped Dress/Girl/School Uniform/animation/frame_001.png" id="f2"]
+[ext_resource type="Texture2D" uid="uid://dv80xikqc63lx" path="res://Shared/assets/Equiped Dress/Girl/School Uniform/animation/frame_002.png" id="f3"]
+[ext_resource type="Texture2D" uid="uid://b7hu6cghqxgrg" path="res://Shared/assets/Equiped Dress/Girl/School Uniform/animation/frame_003.png" id="f4"]
+
+[sub_resource type="AtlasTexture" id="Sized1"]
+atlas = ExtResource("f1")
+region = Rect2(8, 8, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized2"]
+atlas = ExtResource("f2")
+region = Rect2(8, 8, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized3"]
+atlas = ExtResource("f3")
+region = Rect2(8, 8, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized4"]
+atlas = ExtResource("f4")
+region = Rect2(8, 8, 128, 128)
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Sized1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized4")
+}],
+"loop": 0,
+"name": &"animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("f0")
+}],
+"loop": 0,
+"name": &"front",
+"speed": 1.0
+}]
+
+[node name="Girl School Uniform" type="AnimatedSprite2D" unique_id=1112897055]
+texture_filter = 1
+sprite_frames = SubResource("Frames")
+animation = &"front"

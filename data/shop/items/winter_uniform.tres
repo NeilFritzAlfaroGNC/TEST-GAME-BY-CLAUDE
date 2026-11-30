@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StudentShopItem" load_steps=2 format=3]
+[ext_resource type="Script" path="res://Shared/scripts/shop/shop_item.gd" id="script"]
+[resource]
+script = ExtResource("script")
+available_in_shop = false
+id = &"winter_uniform"
+display_name = "School Uniform (Winter)"
+description = "A warm school outfit for cooler days."
+price = 350
+initially_owned = false

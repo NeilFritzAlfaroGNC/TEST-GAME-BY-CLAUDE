@@ -1,0 +1,8 @@
+[gd_scene format=3]
+[sub_resource type="SpriteFrames" id="EmptyLayerFrames"]
+animations = [{"frames": [], "loop": true, "name": &"default", "speed": 5.0}]
+
+[node name="SpriteLayer" type="AnimatedSprite2D"]
+visible = false
+
+sprite_frames = SubResource("EmptyLayerFrames")

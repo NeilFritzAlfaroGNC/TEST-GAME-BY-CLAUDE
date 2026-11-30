@@ -1,0 +1,11 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://Shared/assets/Foods/Go/oats/Eating oat.png" id="1_wb4hf"]
+
+[resource]
+resource_name = "GO - Oats"
+atlas = ExtResource("1_wb4hf")
+region = Rect2(24, 20, 83, 88)
+filter_clip = true
+metadata/food_id = "oats"
+metadata/nutrition_category = "go"

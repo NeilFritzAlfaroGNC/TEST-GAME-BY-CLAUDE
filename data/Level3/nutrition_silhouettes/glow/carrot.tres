@@ -1,0 +1,11 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://Shared/assets/Foods/Glow/carrot/Carrot sprite.png" id="1_eq0d0"]
+
+[resource]
+resource_name = "GLOW - Carrot"
+atlas = ExtResource("1_eq0d0")
+region = Rect2(33, 34, 62, 60)
+filter_clip = true
+metadata/food_id = "carrot"
+metadata/nutrition_category = "glow"

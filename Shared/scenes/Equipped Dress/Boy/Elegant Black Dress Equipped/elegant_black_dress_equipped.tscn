@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://dilhr853e8yg3"]
+
+[ext_resource type="Texture2D" uid="uid://4c56qno2w6m3" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/front/south.png" id="f0"]
+[ext_resource type="Texture2D" uid="uid://caeuik1h7nnay" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/animation/frame_000.png" id="f1"]
+[ext_resource type="Texture2D" uid="uid://dqg6k5ef0t0rt" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/animation/frame_001.png" id="f2"]
+[ext_resource type="Texture2D" uid="uid://cp27jhwdpyfc7" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/animation/frame_002.png" id="f3"]
+[ext_resource type="Texture2D" uid="uid://cflg1ssg6coqh" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/animation/frame_003.png" id="f4"]
+[ext_resource type="Texture2D" uid="uid://cqvee0apnw6ht" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/animation/frame_004.png" id="f5"]
+[ext_resource type="Texture2D" uid="uid://box23ta4bcwor" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/animation/frame_005.png" id="f6"]
+[ext_resource type="Texture2D" uid="uid://dsrbrog8nhcrg" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/animation/frame_006.png" id="f7"]
+[ext_resource type="Texture2D" uid="uid://j4l6jgw1qety" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/animation/frame_007.png" id="f8"]
+[ext_resource type="Texture2D" uid="uid://c4hvdgubjtq83" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/animation/frame_008.png" id="f9"]
+[ext_resource type="Texture2D" uid="uid://pthe6gmhkfir" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/animation/frame_009.png" id="f10"]
+[ext_resource type="Texture2D" uid="uid://bl5hlx5cqf54g" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/animation/frame_010.png" id="f11"]
+[ext_resource type="Texture2D" uid="uid://ddhtd21ohyrbx" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/animation/frame_011.png" id="f12"]
+[ext_resource type="Texture2D" uid="uid://8ogc76woff5c" path="res://Shared/assets/Equiped Dress/Boy/Elegant Black Dress Equipped/animation/frame_012.png" id="f13"]
+
+[sub_resource type="AtlasTexture" id="Sized_f1"]
+atlas = ExtResource("f1")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f2"]
+atlas = ExtResource("f2")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f3"]
+atlas = ExtResource("f3")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f4"]
+atlas = ExtResource("f4")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f5"]
+atlas = ExtResource("f5")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f6"]
+atlas = ExtResource("f6")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f7"]
+atlas = ExtResource("f7")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f8"]
+atlas = ExtResource("f8")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f9"]
+atlas = ExtResource("f9")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f10"]
+atlas = ExtResource("f10")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f11"]
+atlas = ExtResource("f11")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f12"]
+atlas = ExtResource("f12")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f13"]
+atlas = ExtResource("f13")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="SpriteFrames" id="DressFrames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Sized_f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f13")
+}],
+"loop": 0,
+"name": &"animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("f0")
+}],
+"loop": 0,
+"name": &"front",
+"speed": 1.0
+}]
+
+[node name="Elegant Black Dress Equipped" type="AnimatedSprite2D" unique_id=1843111982]
+texture_filter = 1
+sprite_frames = SubResource("DressFrames")
+animation = &"front"

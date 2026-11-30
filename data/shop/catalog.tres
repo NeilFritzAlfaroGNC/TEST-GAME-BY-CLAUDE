@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="StudentShopCatalog" format=3]
+[ext_resource type="Script" path="res://Shared/scripts/shop/shop_catalog.gd" id="script"]
+[ext_resource type="Script" path="res://Shared/scripts/shop/shop_student.gd" id="student_type"]
+[ext_resource type="Script" path="res://Shared/scripts/shop/shop_item.gd" id="item_type"]
+[ext_resource type="Resource" path="res://data/shop/students/student_female.tres" id="student_female"]
+[ext_resource type="Resource" path="res://data/shop/students/student_male.tres" id="student_male"]
+[ext_resource type="Resource" path="res://data/shop/items/classic_uniform.tres" id="classic_uniform"]
+[ext_resource type="Resource" path="res://data/shop/items/winter_uniform.tres" id="winter_uniform"]
+[ext_resource type="Resource" path="res://data/shop/items/sporty_set.tres" id="sporty_set"]
+[ext_resource type="Resource" path="res://data/shop/items/cute_dress.tres" id="cute_dress"]
+[ext_resource type="Resource" path="res://data/shop/items/casual_dress.tres" id="casual_dress"]
+[ext_resource type="Resource" path="res://data/shop/items/food_hero_costume.tres" id="food_hero_costume"]
+[ext_resource type="Resource" path="res://data/shop/items/girl_champagne_beige_dress.tres" id="girl_champagne_beige_dress"]
+[ext_resource type="Resource" path="res://data/shop/items/girl_floral_summer_dress.tres" id="girl_floral_summer_dress"]
+[ext_resource type="Resource" path="res://data/shop/items/girl_red_rose_dress.tres" id="girl_red_rose_dress"]
+[ext_resource type="Resource" path="res://data/shop/items/boy_smart_casual_outfit.tres" id="boy_smart_casual_outfit"]
+[ext_resource type="Resource" path="res://data/shop/items/boy_bright_lime_outfit.tres" id="boy_bright_lime_outfit"]
+[ext_resource type="Resource" path="res://data/shop/items/boy_elegant_black_suit.tres" id="boy_elegant_black_suit"]
+[ext_resource type="Resource" path="res://data/shop/items/girl_school_uniform.tres" id="girl_school_uniform"]
+[ext_resource type="Resource" path="res://data/shop/items/boy_school_uniform.tres" id="boy_school_uniform"]
+[resource]
+script = ExtResource("script")
+starting_coins = 0
+students = Array[ExtResource("student_type")]([ExtResource("student_female"), ExtResource("student_male")])
+items = Array[ExtResource("item_type")]([ExtResource("girl_school_uniform"), ExtResource("boy_school_uniform"), ExtResource("classic_uniform"), ExtResource("winter_uniform"), ExtResource("sporty_set"), ExtResource("cute_dress"), ExtResource("casual_dress"), ExtResource("food_hero_costume"), ExtResource("girl_champagne_beige_dress"), ExtResource("girl_floral_summer_dress"), ExtResource("girl_red_rose_dress"), ExtResource("boy_smart_casual_outfit"), ExtResource("boy_bright_lime_outfit"), ExtResource("boy_elegant_black_suit")])

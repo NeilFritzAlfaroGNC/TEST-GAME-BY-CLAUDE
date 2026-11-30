@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://d0d0yw4483oiw"]
+
+[ext_resource type="Script" uid="uid://cj2f8uyjbt1vx" path="res://Shared/scripts/ui/victory_screen.gd" id="1_gmvrw"]
+[ext_resource type="Script" uid="uid://buh25roo8x0iw" path="res://Shared/scripts/ui/level_stars.gd" id="2_itc5y"]
+[ext_resource type="Texture2D" uid="uid://x3jgggi2kf0b" path="res://Shared/assets/UI/Shop/Victory.png" id="victory_art"]
+
+[ext_resource type="Script" path="res://Shared/scripts/ui/editable_scene_scroll.gd" id="Edit3_12_scroll"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ktt3"]
+bg_color = Color(0.21176471, 0.65882355, 0.32156864, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gmvrw"]
+bg_color = Color(0.14117648, 0.49019608, 0.23137255, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kr8nu"]
+bg_color = Color(0.27058825, 0.7607843, 0.40392157, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jtevl"]
+bg_color = Color(0.20392157, 0.47058824, 0.7882353, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brt1f"]
+bg_color = Color(0.14117648, 0.3529412, 0.6, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbhmu"]
+bg_color = Color(0.27450982, 0.56078434, 0.89411765, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="VictoryScreen" type="Control" unique_id=419475667]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gmvrw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1732990347]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09019608, 0.09019608, 0.16862746, 1)
+
+[node name="CenterContainer" type="Control" parent="ColorRect" unique_id=1913125333]
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+metadata/editable_original_container = "CenterContainer"
+metadata/editable_baked_size = Vector2(956, 440)
+
+[node name="VBoxContainer" type="Control" parent="ColorRect/CenterContainer" unique_id=717879023]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_left = 348.0
+offset_top = 70.0
+offset_right = 608.0
+offset_bottom = 370.0
+mouse_filter = 1
+metadata/editable_original_container = "VBoxContainer"
+metadata/editable_baked_size = Vector2(260, 300)
+
+[node name="VictoryLabel" type="TextureRect" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1182913239]
+layout_mode = 0
+offset_right = 260.0
+offset_bottom = 96.0
+mouse_filter = 2
+texture = ExtResource("victory_art")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LevelStars" type="Control" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=253707697]
+anchors_preset = 0
+offset_top = 124.0
+offset_right = 260.0
+offset_bottom = 124.0
+script = ExtResource("2_itc5y")
+show_current_run = true
+
+[node name="Stars" type="Control" parent="ColorRect/CenterContainer/VBoxContainer/LevelStars" unique_id=151466484]
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.5
+offset_top = -27.0
+offset_right = 74.5
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+metadata/editable_original_container = "HBoxContainer"
+metadata/editable_baked_size = Vector2(149, 54)
+
+[node name="Star1" type="Label" parent="ColorRect/CenterContainer/VBoxContainer/LevelStars/Stars" unique_id=1871931915]
+layout_mode = 0
+offset_right = 47.0
+offset_bottom = 54.0
+theme_override_font_sizes/font_size = 30
+text = "☆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Star2" type="Label" parent="ColorRect/CenterContainer/VBoxContainer/LevelStars/Stars" unique_id=787381805]
+layout_mode = 0
+offset_left = 51.0
+offset_right = 98.0
+offset_bottom = 54.0
+theme_override_font_sizes/font_size = 30
+text = "☆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Star3" type="Label" parent="ColorRect/CenterContainer/VBoxContainer/LevelStars/Stars" unique_id=336690045]
+layout_mode = 0
+offset_left = 102.0
+offset_right = 149.0
+offset_bottom = 54.0
+theme_override_font_sizes/font_size = 30
+text = "☆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TokenRewards" type="Control" parent="ColorRect/CenterContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(440,88)
+offset_right = 440.0
+offset_bottom = 88.0
+clip_contents = true
+script = ExtResource("Edit3_12_scroll")
+vertical_scroll_mode = 1
+[node name="Grid" type="Control" parent="ColorRect/CenterContainer/VBoxContainer/TokenRewards"]
+offset_right = 440.0
+offset_bottom = 88.0
+mouse_filter = 1
+
+[node name="NextLevelButton" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=984680284]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_top = 152.0
+offset_right = 260.0
+offset_bottom = 212.0
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_3ktt3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gmvrw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kr8nu")
+text = "NEXT LEVEL"
+
+[node name="MapButton" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=975779417]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_top = 240.0
+offset_right = 260.0
+offset_bottom = 300.0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_jtevl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_brt1f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lbhmu")
+text = "MAP"
+icon_alignment = 1
+

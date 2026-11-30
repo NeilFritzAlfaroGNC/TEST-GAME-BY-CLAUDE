@@ -1,0 +1,401 @@
+[gd_scene format=3 uid="uid://csjajco3ej070"]
+
+[ext_resource type="Script" uid="uid://dxpjbly3xiouh" path="res://Shared/scripts/Level Map/difficulty_setting.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://btnm17lxxi2j4" path="res://Shared/assets/MainChar/Idle/frame_000.png" id="Idle0"]
+[ext_resource type="Texture2D" uid="uid://ct7ypmeg3vgcm" path="res://Shared/assets/MainChar/Idle/frame_001.png" id="Idle1"]
+[ext_resource type="Texture2D" uid="uid://s8nq3dsy60vt" path="res://Shared/assets/MainChar/Idle/frame_002.png" id="Idle2"]
+[ext_resource type="Texture2D" uid="uid://b3qgvy21q2d3d" path="res://Shared/assets/MainChar/Idle/frame_003.png" id="Idle3"]
+[ext_resource type="Texture2D" uid="uid://d3qr5uqb0ospn" path="res://Shared/assets/MainChar/Idle/frame_004.png" id="Idle4"]
+[ext_resource type="Texture2D" uid="uid://dtn5icl13a1lk" path="res://Shared/assets/MainChar/Idle/frame_005.png" id="Idle5"]
+[ext_resource type="Texture2D" uid="uid://c3hw5ji6fkxci" path="res://Shared/assets/MainChar/Idle/frame_006.png" id="Idle6"]
+[ext_resource type="Texture2D" uid="uid://vqite5078ago" path="res://Shared/assets/MainChar/Idle/frame_007.png" id="Idle7"]
+[ext_resource type="Texture2D" uid="uid://btykkxudfdvqq" path="res://Shared/assets/MainChar/Idle/frame_008.png" id="Idle8"]
+[ext_resource type="Theme" uid="uid://bjcg2cosadjdj" path="res://data/ui/shared_menu_theme.tres" id="SharedMenuTheme"]
+
+[ext_resource type="Texture2D" path="res://Shared/assets/Character Background/file_00000000e78c821197725c919b20c3da.png" id="CharacterBackgroundArt"]
+
+[ext_resource type="Shader" path="res://Shared/assets/UI/rounded_character_background.gdshader" id="RoundedCharacterBackground"]
+
+[sub_resource type="AtlasTexture" id="Preview0"]
+atlas = ExtResource("Idle0")
+region = Rect2(26, 23, 80, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Preview1"]
+atlas = ExtResource("Idle1")
+region = Rect2(26, 23, 80, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Preview2"]
+atlas = ExtResource("Idle2")
+region = Rect2(24, 22, 80, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Preview3"]
+atlas = ExtResource("Idle3")
+region = Rect2(22, 22, 80, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Preview4"]
+atlas = ExtResource("Idle4")
+region = Rect2(23, 22, 80, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Preview5"]
+atlas = ExtResource("Idle5")
+region = Rect2(24, 22, 80, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Preview6"]
+atlas = ExtResource("Idle6")
+region = Rect2(24, 21, 80, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Preview7"]
+atlas = ExtResource("Idle7")
+region = Rect2(24, 21, 80, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Preview8"]
+atlas = ExtResource("Idle8")
+region = Rect2(38, 37, 80, 96)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="CharacterIdle"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Preview0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Preview1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Preview2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Preview3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Preview4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Preview5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Preview6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Preview7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Preview8")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="GoldCharacterPreviewFrame"]
+bg_color = Color(0,0,0,0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1,0.83,0.16,1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 8
+
+[sub_resource type="ShaderMaterial" id="RoundedCharacterMaterial"]
+shader = ExtResource("RoundedCharacterBackground")
+shader_parameter/box_size = Vector2(130,81)
+shader_parameter/corner_radius = 9.0
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="DifficultySetting" type="Control" unique_id=798250863]
+custom_minimum_size = Vector2(420, 440)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 478.0
+offset_bottom = 440.0
+mouse_filter = 2
+theme = ExtResource("SharedMenuTheme")
+script = ExtResource("1_script")
+
+[node name="MenuPanel" type="Panel" parent="." unique_id=102764538]
+layout_mode = 0
+offset_right = 478.0
+offset_bottom = 440.0
+theme_type_variation = &"MenuBase"
+
+[node name="CharacterPanel" type="Panel" parent="MenuPanel" unique_id=790997442]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 24.0
+offset_right = 466.0
+offset_bottom = 144.0
+
+[node name="PreviewFrame" type="Panel" parent="MenuPanel/CharacterPanel" unique_id=1761257396]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 23.0
+offset_right = 295.0
+offset_bottom = 110.0
+mouse_filter = 2
+
+theme_override_styles/panel = SubResource("GoldCharacterPreviewFrame")
+
+[node name="CharacterPreview" type="Control" parent="MenuPanel/CharacterPanel" unique_id=333112591]
+clip_contents = true
+anchors_preset = 0
+offset_left = 159.0
+offset_top = 23.0
+offset_right = 295.0
+offset_bottom = 110.0
+mouse_filter = 1
+
+
+[node name="CharacterBackground" type="TextureRect" parent="MenuPanel/CharacterPanel/CharacterPreview"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("CharacterBackgroundArt")
+expand_mode = 1
+stretch_mode = 6
+
+offset_left = 3.0
+
+offset_top = 3.0
+
+offset_right = -3.0
+
+offset_bottom = -3.0
+
+material = SubResource("RoundedCharacterMaterial")
+
+[node name="CharacterSprite" type="AnimatedSprite2D" parent="MenuPanel/CharacterPanel/CharacterPreview" unique_id=1116988468]
+texture_filter = 1
+position = Vector2(68, 38)
+scale = Vector2(0.64, 0.64)
+sprite_frames = SubResource("CharacterIdle")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="EquipmentQuestion" type="Label" parent="MenuPanel/CharacterPanel/CharacterPreview" unique_id=140405432]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 34
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 0.94, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.1, 0.04, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="CharacterButton" type="Button" parent="MenuPanel/CharacterPanel/CharacterPreview" unique_id=1960613647]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="CharacterTitle" type="Label" parent="MenuPanel/CharacterPanel" unique_id=1639686782]
+layout_mode = 0
+offset_left = 137.0
+offset_top = -12.0
+offset_right = 317.0
+offset_bottom = 13.0
+theme_type_variation = &"SectionTitle"
+text = "Character"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CharacterHint" type="Label" parent="MenuPanel/CharacterPanel" unique_id=451208925]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 89.0
+offset_right = 295.0
+offset_bottom = 108.0
+theme_override_font_sizes/font_size = 11
+text = "Click to select"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 0.94, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.1, 0.04, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="DifficultyPanel" type="Panel" parent="MenuPanel" unique_id=1958949285]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 153.0
+offset_right = 466.0
+offset_bottom = 310.0
+
+[node name="EasyButton" type="Button" parent="MenuPanel/DifficultyPanel" unique_id=888841889]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 133.5
+offset_top = 18.0
+offset_right = 320.5
+offset_bottom = 51.0
+theme_override_font_sizes/font_size = 15
+text = "Easy"
+
+[node name="NormalButton" type="Button" parent="MenuPanel/DifficultyPanel" unique_id=1866760159]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 133.5
+offset_top = 51.666666666666664
+offset_right = 320.5
+offset_bottom = 84.66666666666666
+theme_override_font_sizes/font_size = 15
+text = "Normal"
+
+[node name="HardButton" type="Button" parent="MenuPanel/DifficultyPanel" unique_id=675525884]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 133.5
+offset_top = 85.33333333333333
+offset_right = 320.5
+offset_bottom = 118.33333333333333
+theme_override_font_sizes/font_size = 15
+disabled = true
+text = "Hard (Locked)"
+
+[node name="EndlessButton" type="Button" parent="MenuPanel/DifficultyPanel" unique_id=1443434932]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 133.5
+offset_top = 119.0
+offset_right = 320.5
+offset_bottom = 152.0
+theme_override_font_sizes/font_size = 15
+disabled = true
+text = "Endless (Locked)"
+
+[node name="SelectionArrow" type="Label" parent="MenuPanel/DifficultyPanel" unique_id=456055838]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 18.0
+offset_right = 147.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0.55, 0.27, 0.07, 1)
+text = "▶"
+vertical_alignment = 1
+
+[node name="DifficultyTitle" type="Label" parent="MenuPanel/DifficultyPanel" unique_id=1012270212]
+layout_mode = 0
+offset_left = 137.0
+offset_top = -12.0
+offset_right = 317.0
+offset_bottom = 13.0
+theme_type_variation = &"SectionTitle"
+text = "Difficulty"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionPanel" type="Panel" parent="MenuPanel" unique_id=1712188471]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 319.0
+offset_right = 466.0
+offset_bottom = 397.0
+
+[node name="DescriptionFrame" type="Panel" parent="MenuPanel/DescriptionPanel" unique_id=1186427257]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 19.0
+offset_right = 442.0
+offset_bottom = 72.0
+mouse_filter = 2
+
+[node name="DescriptionLabel" type="Label" parent="MenuPanel/DescriptionPanel" unique_id=1746280616]
+horizontal_alignment = 1
+custom_minimum_size = Vector2(418, 0)
+layout_mode = 0
+offset_left = 18.0
+offset_top = 25.0
+offset_right = 436.0
+offset_bottom = 66.0
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+
+[node name="DescriptionTitle" type="Label" parent="MenuPanel/DescriptionPanel" unique_id=2061734287]
+layout_mode = 0
+offset_left = 137.0
+offset_top = -12.0
+offset_right = 317.0
+offset_bottom = 13.0
+theme_type_variation = &"SectionTitle"
+text = "Description"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="MenuPanel" unique_id=935058605]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 154.0
+offset_top = 404.0
+offset_right = 324.0
+offset_bottom = 433.0
+theme_override_font_sizes/font_size = 15
+text = "Main Menu"
+
+[node name="CharacterSelectPanel" type="Panel" parent="." unique_id=1339708214]
+visible = false
+layout_mode = 0
+offset_left = 100.0
+offset_top = 110.0
+offset_right = 378.0
+offset_bottom = 310.0
+
+[node name="SelectionTitle" type="Label" parent="CharacterSelectPanel" unique_id=523439957]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 15.0
+offset_right = 254.0
+offset_bottom = 45.0
+theme_type_variation = &"SectionTitle"
+text = "Select Character"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectionMessage" type="Label" parent="CharacterSelectPanel" unique_id=70488507]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 0
+offset_left = 19.0
+offset_top = 65.0
+offset_right = 259.0
+offset_bottom = 120.0
+text = "Character selection coming soon."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="CharacterSelectPanel" unique_id=901234525]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 79.0
+offset_top = 145.0
+offset_right = 199.0
+offset_bottom = 177.0
+theme_override_font_sizes/font_size = 15
+text = "Close"

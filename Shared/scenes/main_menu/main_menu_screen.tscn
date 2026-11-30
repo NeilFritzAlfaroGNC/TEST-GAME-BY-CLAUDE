@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://ck88lcehcsurn"]
+
+[ext_resource type="Texture2D" uid="uid://dyaqb33ijyrcc" path="res://Shared/assets/MainMenu/Screen/MainMenu.png" id="1_763m4"]
+[ext_resource type="FontFile" uid="uid://dhqfr3da5bl43" path="res://Shared/assets/Fonts/Imported/Times New Roman/bundled_font.tres" id="2_vkb21"]
+[ext_resource type="Script" uid="uid://bouepm5t5onop" path="res://Shared/scripts/Main Menu/main_menu_panel.gd" id="3_763m4"]
+[ext_resource type="Texture2D" uid="uid://cklus5jvxe2dn" path="res://Shared/assets/MainMenu/Buttons/button_blue_normal.png" id="5_3qw56"]
+[ext_resource type="Texture2D" uid="uid://byne8yeejhjiy" path="res://Shared/assets/MainMenu/Buttons/button_blue_pressed.png" id="6_mahkx"]
+[ext_resource type="Texture2D" uid="uid://df8c27cw30y4q" path="res://Shared/assets/MainMenu/Buttons/button_blue_hover.png" id="7_oihe1"]
+[ext_resource type="Script" uid="uid://cwaqnb548cdew" path="res://Shared/scripts/Main Menu/game_font_settings.gd" id="game_font_settings"]
+[ext_resource type="Script" uid="uid://vrxkf2153fj4" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="play_feedback"]
+[ext_resource type="Texture2D" uid="uid://dvviw5eim15gv" path="res://Shared/assets/UI/Buttons/Play.png" id="play_image"]
+[ext_resource type="Texture2D" uid="uid://cosnnu5wc8rfw" path="res://Shared/assets/UI/Buttons/Quit.png" id="quit_image"]
+[ext_resource type="Texture2D" uid="uid://bx46q0kunr87e" path="res://Shared/assets/UI/Buttons/Reset.png" id="reset_image"]
+
+[sub_resource type="StyleBoxFlat" id="LightGreyMenuPanel"]
+bg_color = Color(0.82, 0.82, 0.82, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_aucow"]
+font_size = 24
+
+[sub_resource type="AtlasTexture" id="PlayButtonArt"]
+atlas = ExtResource("play_image")
+region = Rect2(0, 1, 94, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="ResetButtonArt"]
+atlas = ExtResource("reset_image")
+region = Rect2(4, 1, 84, 26)
+filter_clip = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_2brfn"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_wb6sh"]
+font_size = 24
+
+[sub_resource type="AtlasTexture" id="QuitButtonArt"]
+atlas = ExtResource("quit_image")
+region = Rect2(2, 1, 91, 32)
+filter_clip = true
+
+[sub_resource type="StyleBoxEmpty" id="SecretStudentArea"]
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="main_menu" type="Control" unique_id=708690249]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("game_font_settings")
+game_font_file = ExtResource("2_vkb21")
+game_font_name = "Times New Roman"
+
+[node name="border" type="TextureRect" parent="." unique_id=481550662]
+custom_minimum_size = Vector2(956, 440)
+layout_mode = 0
+offset_right = 956.0
+offset_bottom = 440.0
+texture = ExtResource("1_763m4")
+expand_mode = 1
+
+[node name="main_menu_panel" type="Panel" parent="." unique_id=2005684378]
+custom_minimum_size = Vector2(280, 190)
+layout_mode = 0
+offset_left = 338.0
+offset_top = 194.0
+offset_right = 618.0
+offset_bottom = 384.0
+theme_override_styles/panel = SubResource("LightGreyMenuPanel")
+script = ExtResource("3_763m4")
+
+[node name="main_menu_button_container" type="Control" parent="main_menu_panel" unique_id=1601377007]
+propagate_maximum_size = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 56.0
+offset_right = 0.0
+offset_bottom = 246.0
+mouse_filter = 1
+metadata/editable_original_container = "VBoxContainer"
+metadata/editable_baked_size = Vector2(280, 190)
+
+[node name="Play" type="TextureButton" parent="main_menu_panel/main_menu_button_container" unique_id=112778582]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -94.0
+offset_right = 94.0
+offset_bottom = 60.0
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="main_menu_panel/main_menu_button_container/Play" unique_id=221019466]
+visible = false
+custom_minimum_size = Vector2(280, 0)
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 0
+offset_right = 280.0
+offset_bottom = 34.0
+text = "Play"
+label_settings = SubResource("LabelSettings_aucow")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayImage" type="TextureRect" parent="main_menu_panel/main_menu_button_container/Play" unique_id=747523792]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("PlayButtonArt")
+expand_mode = 1
+script = ExtResource("play_feedback")
+
+[node name="Reset" type="TextureButton" parent="main_menu_panel/main_menu_button_container" unique_id=1514277673]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -94.0
+offset_top = 65.0
+offset_right = 94.0
+offset_bottom = 125.0
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ResetImage" type="TextureRect" parent="main_menu_panel/main_menu_button_container/Reset" unique_id=1421213020]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("ResetButtonArt")
+expand_mode = 1
+script = ExtResource("play_feedback")
+
+[node name="Resolution" type="TextureButton" parent="main_menu_panel/main_menu_button_container" unique_id=1830827671]
+visible = false
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 0
+offset_top = 150.0
+offset_right = 280.0
+offset_bottom = 190.0
+texture_normal = ExtResource("5_3qw56")
+texture_pressed = ExtResource("6_mahkx")
+texture_hover = ExtResource("7_oihe1")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="main_menu_panel/main_menu_button_container/Resolution" unique_id=1722013372]
+custom_minimum_size = Vector2(280, 40)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Resolution"
+label_settings = SubResource("LabelSettings_2brfn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quit" type="TextureButton" parent="main_menu_panel/main_menu_button_container" unique_id=1090894894]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -94.0
+offset_top = 65.0
+offset_right = 94.0
+offset_bottom = 125.0
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="main_menu_panel/main_menu_button_container/Quit" unique_id=1530929152]
+visible = false
+custom_minimum_size = Vector2(280, 40)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Quit"
+label_settings = SubResource("LabelSettings_wb6sh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuitImage" type="TextureRect" parent="main_menu_panel/main_menu_button_container/Quit" unique_id=2126636610]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("QuitButtonArt")
+expand_mode = 1
+script = ExtResource("play_feedback")
+
+[node name="ResetConfirmation" type="ConfirmationDialog" parent="main_menu_panel" unique_id=1760820647]
+title = "Reset Progress"
+initial_position = 1
+size = Vector2i(440, 140)
+ok_button_text = "Reset"
+dialog_text = "Are you sure you want to erase all saved progress?"
+
+[node name="StudentResetReveal" type="Button" parent="." unique_id=2092120979]
+layout_mode = 0
+offset_left = 625.0
+offset_top = 240.0
+offset_right = 880.0
+offset_bottom = 410.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("SecretStudentArea")
+theme_override_styles/pressed = SubResource("SecretStudentArea")
+theme_override_styles/hover = SubResource("SecretStudentArea")
+theme_override_styles/disabled = SubResource("SecretStudentArea")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+flat = true

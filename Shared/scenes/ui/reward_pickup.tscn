@@ -1,0 +1,76 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" uid="uid://bx451x42im7us" path="res://Shared/assets/Token/frame_000.png" id="Edit0_1_f0"]
+[ext_resource type="Texture2D" uid="uid://diycybbxypgm2" path="res://Shared/assets/Token/frame_001.png" id="Edit0_1_f1"]
+[ext_resource type="Texture2D" uid="uid://d1g4jxho88awq" path="res://Shared/assets/Token/frame_002.png" id="Edit0_1_f2"]
+[ext_resource type="Texture2D" uid="uid://1cugof5btnl5" path="res://Shared/assets/Token/frame_003.png" id="Edit0_1_f3"]
+[ext_resource type="Texture2D" uid="uid://buj4p0pxr37uu" path="res://Shared/assets/Token/frame_004.png" id="Edit0_1_f4"]
+[ext_resource type="Texture2D" uid="uid://cn4yunriwyqi1" path="res://Shared/assets/Token/frame_005.png" id="Edit0_1_f5"]
+[ext_resource type="Texture2D" uid="uid://mwvisqoex72g" path="res://Shared/assets/Token/frame_006.png" id="Edit0_1_f6"]
+[ext_resource type="Texture2D" uid="uid://4u658l3c1eev" path="res://Shared/assets/Token/frame_007.png" id="Edit0_1_f7"]
+[ext_resource type="Texture2D" uid="uid://cfpsbr33c6tx2" path="res://Shared/assets/Token/frame_008.png" id="Edit0_1_f8"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+
+[sub_resource type="SpriteFrames" id="Edit0_1_CoinFrames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("Edit0_1_f0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_1_f1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_1_f2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_1_f3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_1_f4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_1_f5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_1_f6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_1_f7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_1_f8")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 10.0
+}]
+
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="RewardPickup" type="Button"]
+custom_minimum_size = Vector2(40,40)
+offset_right = 40.0
+offset_bottom = 40.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/hover = SubResource("empty")
+theme_override_styles/pressed = SubResource("empty")
+theme_override_styles/disabled = SubResource("empty")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+
+[node name="Coin" type="Control" parent="."]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Animation" type="AnimatedSprite2D" parent="Coin"]
+texture_filter = 1
+position = Vector2(20, 20)
+scale = Vector2(0.27, 0.27)
+sprite_frames = SubResource("Edit0_1_CoinFrames")
+animation = &"spin"
+autoplay = "spin"

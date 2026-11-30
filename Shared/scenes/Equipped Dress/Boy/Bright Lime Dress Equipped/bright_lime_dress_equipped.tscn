@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://binhtigl6g02p"]
+
+[ext_resource type="Texture2D" uid="uid://dcwpwp8hbadth" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/font/south.png" id="f0"]
+[ext_resource type="Texture2D" uid="uid://dllq7dlm1rukj" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/animation/frame_000.png" id="f1"]
+[ext_resource type="Texture2D" uid="uid://bw4a8cgey2g6w" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/animation/frame_001.png" id="f2"]
+[ext_resource type="Texture2D" uid="uid://c6tpy7iwnfkys" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/animation/frame_002.png" id="f3"]
+[ext_resource type="Texture2D" uid="uid://8w3lkcxki4h" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/animation/frame_003.png" id="f4"]
+[ext_resource type="Texture2D" uid="uid://ysn6g1p81via" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/animation/frame_004.png" id="f5"]
+[ext_resource type="Texture2D" uid="uid://dkbt8xdf7sg4r" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/animation/frame_005.png" id="f6"]
+[ext_resource type="Texture2D" uid="uid://b3imlsw5es1yp" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/animation/frame_006.png" id="f7"]
+[ext_resource type="Texture2D" uid="uid://dxc71etajy8bj" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/animation/frame_007.png" id="f8"]
+[ext_resource type="Texture2D" uid="uid://qfmslxdvhdwl" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/animation/frame_008.png" id="f9"]
+[ext_resource type="Texture2D" uid="uid://dqmr70ceeomtg" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/animation/frame_009.png" id="f10"]
+[ext_resource type="Texture2D" uid="uid://c8npybcefat2k" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/animation/frame_010.png" id="f11"]
+[ext_resource type="Texture2D" uid="uid://7wn7bi6o8ms3" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/animation/frame_011.png" id="f12"]
+[ext_resource type="Texture2D" uid="uid://c42db77nrlksm" path="res://Shared/assets/Equiped Dress/Boy/Bright Lime Dress Equipped/animation/frame_012.png" id="f13"]
+
+[sub_resource type="AtlasTexture" id="Sized_f1"]
+atlas = ExtResource("f1")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f2"]
+atlas = ExtResource("f2")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f3"]
+atlas = ExtResource("f3")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f4"]
+atlas = ExtResource("f4")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f5"]
+atlas = ExtResource("f5")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f6"]
+atlas = ExtResource("f6")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f7"]
+atlas = ExtResource("f7")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f8"]
+atlas = ExtResource("f8")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f9"]
+atlas = ExtResource("f9")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f10"]
+atlas = ExtResource("f10")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f11"]
+atlas = ExtResource("f11")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f12"]
+atlas = ExtResource("f12")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f13"]
+atlas = ExtResource("f13")
+region = Rect2(12, 12, 128, 128)
+
+[sub_resource type="SpriteFrames" id="DressFrames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Sized_f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f13")
+}],
+"loop": 0,
+"name": &"animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("f0")
+}],
+"loop": 0,
+"name": &"front",
+"speed": 1.0
+}]
+
+[node name="Bright Lime Dress Equipped" type="AnimatedSprite2D" unique_id=871548594]
+texture_filter = 1
+sprite_frames = SubResource("DressFrames")
+animation = &"front"

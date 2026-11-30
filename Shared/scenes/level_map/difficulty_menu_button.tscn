@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dp7e0rhqos77a"]
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="DifficultyMenuButton" type="Button" unique_id=1732051380]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+theme_override_colors/font_color = Color(1, 0.9451, 0.8549, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9451, 0.8549, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9451, 0.8549, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.87451, 0.81569, 0.74118, 1)
+theme_override_colors/font_outline_color = Color(0.14118, 0.0902, 0.06275, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15

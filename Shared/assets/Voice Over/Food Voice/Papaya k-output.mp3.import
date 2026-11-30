@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://owrpgl53mhw0"
+path="res://.godot/imported/Papaya k-output.mp3-0fe2bfb1475b3ef2e903cd76ef5c7a8f.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Papaya k-output.mp3"
+dest_files=["res://.godot/imported/Papaya k-output.mp3-0fe2bfb1475b3ef2e903cd76ef5c7a8f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

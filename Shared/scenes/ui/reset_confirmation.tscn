@@ -1,0 +1,7 @@
+[gd_scene format=3]
+[node name="ResetConfirmation" type="ConfirmationDialog"]
+title = "Reset Progress"
+initial_position = 1
+size = Vector2i(440, 140)
+dialog_text = "Are you sure you want to erase all saved progress?"
+ok_button_text = "Reset"

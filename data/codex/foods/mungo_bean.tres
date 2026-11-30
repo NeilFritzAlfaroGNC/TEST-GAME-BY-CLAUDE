@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="CodexTokenEntry" format=3 uid="uid://bey0nsfx2r7o0"]
+
+[ext_resource type="Script" uid="uid://dcel50qjorutl" path="res://Shared/scripts/character_codex/CodexAnimationData.gd" id="anim"]
+[ext_resource type="Script" uid="uid://0iyra0hoevr4" path="res://Shared/scripts/character_codex/CodexTokenEntry.gd" id="entry"]
+[ext_resource type="Texture2D" uid="uid://cp3a4hf36p6nw" path="res://Shared/assets/Foods/Grow/mungo bean/Eating mung bean.png" id="food_sheet"]
+
+[sub_resource type="AtlasTexture" id="FoodFrame0"]
+atlas = ExtResource("food_sheet")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="FoodFrame1"]
+atlas = ExtResource("food_sheet")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="FoodFrame2"]
+atlas = ExtResource("food_sheet")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="FoodFrame3"]
+atlas = ExtResource("food_sheet")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="FoodFrames"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("FoodFrame0")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("FoodFrame0")
+}, {
+"duration": 1.0,
+"texture": SubResource("FoodFrame1")
+}, {
+"duration": 1.0,
+"texture": SubResource("FoodFrame2")
+}, {
+"duration": 1.0,
+"texture": SubResource("FoodFrame3")
+}],
+"loop": 0,
+"name": &"eaten",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Attack"]
+script = ExtResource("anim")
+sprite_frames = SubResource("FoodFrames")
+
+[sub_resource type="Resource" id="Eaten"]
+script = ExtResource("anim")
+display_name = "Eaten"
+sprite_frames = SubResource("FoodFrames")
+animation_name = &"eaten"
+
+[resource]
+script = ExtResource("entry")
+animations = Array[ExtResource("anim")]([SubResource("Attack"), SubResource("Eaten")])
+id = &"mungo_bean"
+display_name = "Mung Bean"
+category = &"healthy_foods"
+icon = SubResource("FoodFrame0")
+large_image = SubResource("FoodFrame0")
+description = "Grow food."

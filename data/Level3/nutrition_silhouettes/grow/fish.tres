@@ -1,0 +1,11 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://Shared/assets/Foods/Grow/Fish/Eating fish.png" id="1_07io4"]
+
+[resource]
+resource_name = "GROW - Fish"
+atlas = ExtResource("1_07io4")
+region = Rect2(19, 41, 97, 49)
+filter_clip = true
+metadata/food_id = "fish"
+metadata/nutrition_category = "grow"

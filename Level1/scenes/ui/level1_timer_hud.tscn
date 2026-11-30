@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ns2yx"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.09019608, 0.13725491, 0.13333334, 0.92941177)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5686275, 0.7137255, 0.64705884, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Level1ScoreHUD" type="CanvasLayer" unique_id=1781996189]
+layer = 10
+
+[node name="Center" type="Control" parent="." unique_id=238972804]
+propagate_maximum_size = true
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 66.0
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="Center" unique_id=1600973127]
+propagate_maximum_size = true
+layout_mode = 0
+offset_left = -350.0
+offset_right = 350.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ns2yx")
+
+anchor_left = 0.5
+
+anchor_right = 0.5
+
+[node name="ScoreLabel" type="Label" parent="Center/Panel" unique_id=456052740]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 6.0
+offset_right = -14.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 0.972549, 0.9098039, 1)
+theme_override_font_sizes/font_size = 16
+text = "Monsters fed  0 / 15     •     Spawned  0 / 15\nTime left  04:00"
+horizontal_alignment = 1
+
+anchor_right = 1.0
+
+vertical_alignment = 1

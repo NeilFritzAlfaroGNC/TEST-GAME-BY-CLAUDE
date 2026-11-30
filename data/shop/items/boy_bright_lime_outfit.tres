@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="StudentShopItem" format=3 uid="uid://vvph2qxuwhgm"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/ui/sprite_layer.tscn" id="3_nx2fg"]
+[ext_resource type="Texture2D" uid="uid://riy2oai3akol" path="res://Shared/assets/Shop/Boy/Bright Lime Dress/pixellab-A-bright-lime-green-short-slee-1794979234895.png" id="art"]
+[ext_resource type="PackedScene" uid="uid://binhtigl6g02p" path="res://Shared/scenes/Equipped Dress/Boy/Bright Lime Dress Equipped/bright_lime_dress_equipped.tscn" id="equipped"]
+[ext_resource type="Script" uid="uid://dgniyco8bs4c1" path="res://Shared/scripts/shop/shop_item.gd" id="script"]
+
+[sub_resource type="AtlasTexture" id="Icon"]
+atlas = ExtResource("art")
+region = Rect2(96, 9, 161, 176)
+
+[resource]
+script = ExtResource("script")
+id = &"boy_bright_lime_outfit"
+display_name = "Bright Lime Outfit"
+description = "Bright Lime Outfit for the boy student."
+price = 200
+icon = SubResource("Icon")
+compatible_students = Array[StringName]([&"student_male"])
+use_icon_as_preview = false
+equipped_scene = ExtResource("equipped")
+animation_name = &"front"
+preview_mode = 1

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bolip70ks6btu"
+path="res://.godot/imported/Bean-output.mp3-3e5ae98da0958a8cab0b4c8834afb693.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Bean-output.mp3"
+dest_files=["res://.godot/imported/Bean-output.mp3-3e5ae98da0958a8cab0b4c8834afb693.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

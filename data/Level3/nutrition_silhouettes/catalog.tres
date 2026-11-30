@@ -1,0 +1,279 @@
+[gd_resource type="Resource" format=3 uid="uid://ds8ea2fugieru"]
+
+[ext_resource type="Texture2D" uid="uid://ckirmukf2g5rk" path="res://Shared/assets/Foods/Glow/apple/apple sprite.png" id="1_6446k"]
+[ext_resource type="Texture2D" uid="uid://bix2fuvgrhlcc" path="res://Shared/assets/Foods/Glow/banana/Banana sprite.png" id="2_i2x03"]
+[ext_resource type="Texture2D" uid="uid://bf67beigxr1h8" path="res://Shared/assets/Foods/Glow/carrot/Carrot sprite.png" id="3_54bxs"]
+[ext_resource type="Texture2D" uid="uid://b8bld54innrtv" path="res://Shared/assets/Foods/Glow/mango/mango sprite.png" id="4_715ej"]
+[ext_resource type="Texture2D" uid="uid://ctrnnsjfpku5o" path="res://Shared/assets/Foods/Glow/papaya/Papaya sprite.png" id="5_b0ecu"]
+[ext_resource type="Texture2D" uid="uid://capk0w6a15rv5" path="res://Shared/assets/Foods/Go/bread/Eating bread.png" id="6_eq0qo"]
+[ext_resource type="Texture2D" uid="uid://bru5xvcc2d6rv" path="res://Shared/assets/Foods/Go/corn/Eating corn.png" id="7_y3tyi"]
+[ext_resource type="Texture2D" uid="uid://d4eemp847dxfb" path="res://Shared/assets/Foods/Go/oats/Eating oat.png" id="8_r1dlh"]
+[ext_resource type="Texture2D" uid="uid://rgx5svl1ya0h" path="res://Shared/assets/Foods/Go/potato/Eating potato.png" id="9_3t1qk"]
+[ext_resource type="Texture2D" uid="uid://bbpx72txfrxnn" path="res://Shared/assets/Foods/Go/rice/Eating rice.png" id="10_hf5yl"]
+[ext_resource type="Texture2D" uid="uid://dkbpqame51g1p" path="res://Shared/assets/Foods/Grow/bean/Eating bean.png" id="11_bwfl5"]
+[ext_resource type="Texture2D" uid="uid://tcikwpw1inmk" path="res://Shared/assets/Foods/Grow/chicken/Eating chicken.png" id="12_ovnap"]
+[ext_resource type="Texture2D" uid="uid://cic7kcub42qhl" path="res://Shared/assets/Foods/Grow/Egg/Egg sprite.png" id="13_kaw0x"]
+[ext_resource type="Texture2D" uid="uid://bu2em4suxxoyd" path="res://Shared/assets/Foods/Grow/Fish/Eating fish.png" id="14_t0fy4"]
+[ext_resource type="Texture2D" uid="uid://bcf5tfixdw3ip" path="res://Shared/assets/Foods/Grow/milk/Drinking milk.png" id="15_gjdw4"]
+[ext_resource type="Script" uid="uid://bvwno7bgkvfy6" path="res://Level3/scripts/ui/nutrition_silhouette_catalog.gd" id="16_28bu7"]
+[ext_resource type="Texture2D" uid="uid://bs3ciurkyg5a1" path="res://Shared/assets/Foods/Glow/avocado/Eating avocado.png" id="New_avocado"]
+[ext_resource type="Texture2D" uid="uid://bjvalhou0aci6" path="res://Shared/assets/Foods/Grow/beefstake/Eating beefsteak.png" id="New_beefstake"]
+[ext_resource type="Texture2D" uid="uid://bkro8mgwtcck1" path="res://Shared/assets/Foods/Go/biscuit/Eating biscuit.png" id="New_biscuit"]
+[ext_resource type="Texture2D" uid="uid://c571y3jjat3s" path="res://Shared/assets/Foods/Glow/broccoli/Eating broccoli.png" id="New_broccoli"]
+[ext_resource type="Texture2D" uid="uid://ccktwtv2m4td4" path="res://Shared/assets/Foods/Grow/crab/Eating crab.png" id="New_crab"]
+[ext_resource type="Texture2D" uid="uid://8ajtlpnw006i" path="res://Shared/assets/Foods/Glow/eggplant/Eating eggplant.png" id="New_eggplant"]
+[ext_resource type="Texture2D" uid="uid://cp3a4hf36p6nw" path="res://Shared/assets/Foods/Grow/mungo bean/Eating mung bean.png" id="New_mungo_bean"]
+[ext_resource type="Texture2D" uid="uid://ulv0fsiya2r4" path="res://Shared/assets/Foods/Go/noodle/Eating noodles.png" id="New_noodle"]
+[ext_resource type="Texture2D" uid="uid://dvb21vcysl7cs" path="res://Shared/assets/Foods/Go/pancake/Eating pancake.png" id="New_pancake"]
+[ext_resource type="Texture2D" uid="uid://3ypfq3eqpvfg" path="res://Shared/assets/Foods/Glow/pineapple/Eating pineapple.png" id="New_pineapple"]
+[ext_resource type="Texture2D" uid="uid://c7bsk3ncxovdl" path="res://Shared/assets/Foods/Grow/shrimp/Eating shrimp.png" id="New_shrimp"]
+[ext_resource type="Texture2D" uid="uid://gpibphtpvk85" path="res://Shared/assets/Foods/Glow/strawberry/Eating strawberry.png" id="New_strawberry"]
+[ext_resource type="Texture2D" uid="uid://biticgikhmsqx" path="res://Shared/assets/Foods/Go/sweet potato/Eating sweet potato.png" id="New_sweet_potato"]
+[ext_resource type="Texture2D" uid="uid://dr0ijavkq550c" path="res://Shared/assets/Foods/Go/taro root/Eating taro root.png" id="New_taro_root"]
+[ext_resource type="Texture2D" uid="uid://bahynga7horth" path="res://Shared/assets/Foods/Grow/tofu/Eating tofu.png" id="New_tofu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5i0o"]
+resource_name = "GLOW - Apple"
+atlas = ExtResource("1_6446k")
+region = Rect2(20, 20, 88, 89)
+filter_clip = true
+metadata/food_id = "apple"
+metadata/nutrition_category = "glow"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xg0md"]
+resource_name = "GLOW - Banana"
+atlas = ExtResource("2_i2x03")
+region = Rect2(22, 16, 84, 94)
+filter_clip = true
+metadata/food_id = "banana"
+metadata/nutrition_category = "glow"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mq4mf"]
+resource_name = "GLOW - Carrot"
+atlas = ExtResource("3_54bxs")
+region = Rect2(33, 34, 62, 60)
+filter_clip = true
+metadata/food_id = "carrot"
+metadata/nutrition_category = "glow"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxplj"]
+resource_name = "GLOW - Mango"
+atlas = ExtResource("4_715ej")
+region = Rect2(30, 24, 68, 77)
+filter_clip = true
+metadata/food_id = "mango"
+metadata/nutrition_category = "glow"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ccec8"]
+resource_name = "GLOW - Papaya"
+atlas = ExtResource("5_b0ecu")
+region = Rect2(36, 21, 56, 85)
+filter_clip = true
+metadata/food_id = "papaya"
+metadata/nutrition_category = "glow"
+
+[sub_resource type="AtlasTexture" id="Mask_avocado"]
+resource_name = "GLOW - Avocado"
+atlas = ExtResource("New_avocado")
+region = Rect2(26, 12, 76, 104)
+filter_clip = true
+metadata/food_id = "avocado"
+metadata/nutrition_category = "glow"
+
+[sub_resource type="AtlasTexture" id="Mask_broccoli"]
+resource_name = "GLOW - Broccoli"
+atlas = ExtResource("New_broccoli")
+region = Rect2(16, 16, 98, 97)
+filter_clip = true
+metadata/food_id = "broccoli"
+metadata/nutrition_category = "glow"
+
+[sub_resource type="AtlasTexture" id="Mask_eggplant"]
+resource_name = "GLOW - Eggplant"
+atlas = ExtResource("New_eggplant")
+region = Rect2(22, 15, 89, 98)
+filter_clip = true
+metadata/food_id = "eggplant"
+metadata/nutrition_category = "glow"
+
+[sub_resource type="AtlasTexture" id="Mask_pineapple"]
+resource_name = "GLOW - Pineapple"
+atlas = ExtResource("New_pineapple")
+region = Rect2(30, 6, 70, 115)
+filter_clip = true
+metadata/food_id = "pineapple"
+metadata/nutrition_category = "glow"
+
+[sub_resource type="AtlasTexture" id="Mask_strawberry"]
+resource_name = "GLOW - Strawberry"
+atlas = ExtResource("New_strawberry")
+region = Rect2(28, 18, 72, 92)
+filter_clip = true
+metadata/food_id = "strawberry"
+metadata/nutrition_category = "glow"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7psw"]
+resource_name = "GO - Bread"
+atlas = ExtResource("6_eq0qo")
+region = Rect2(28, 25, 72, 78)
+filter_clip = true
+metadata/food_id = "bread"
+metadata/nutrition_category = "go"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5f5u"]
+resource_name = "GO - Corn"
+atlas = ExtResource("7_y3tyi")
+region = Rect2(29, 24, 78, 86)
+filter_clip = true
+metadata/food_id = "corn"
+metadata/nutrition_category = "go"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ju1p3"]
+resource_name = "GO - Oats"
+atlas = ExtResource("8_r1dlh")
+region = Rect2(24, 20, 83, 88)
+filter_clip = true
+metadata/food_id = "oats"
+metadata/nutrition_category = "go"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5n7o"]
+resource_name = "GO - Potato"
+atlas = ExtResource("9_3t1qk")
+region = Rect2(28, 29, 72, 70)
+filter_clip = true
+metadata/food_id = "potato"
+metadata/nutrition_category = "go"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvr1n"]
+resource_name = "GO - Rice"
+atlas = ExtResource("10_hf5yl")
+region = Rect2(18, 30, 93, 79)
+filter_clip = true
+metadata/food_id = "rice"
+metadata/nutrition_category = "go"
+
+[sub_resource type="AtlasTexture" id="Mask_biscuit"]
+resource_name = "GO - Biscuit"
+atlas = ExtResource("New_biscuit")
+region = Rect2(20, 20, 88, 88)
+filter_clip = true
+metadata/food_id = "biscuit"
+metadata/nutrition_category = "go"
+
+[sub_resource type="AtlasTexture" id="Mask_noodle"]
+resource_name = "GO - Noodle"
+atlas = ExtResource("New_noodle")
+region = Rect2(16, 33, 97, 75)
+filter_clip = true
+metadata/food_id = "noodle"
+metadata/nutrition_category = "go"
+
+[sub_resource type="AtlasTexture" id="Mask_pancake"]
+resource_name = "GO - Pancake"
+atlas = ExtResource("New_pancake")
+region = Rect2(14, 21, 100, 86)
+filter_clip = true
+metadata/food_id = "pancake"
+metadata/nutrition_category = "go"
+
+[sub_resource type="AtlasTexture" id="Mask_sweet_potato"]
+resource_name = "GO - Sweet Potato"
+atlas = ExtResource("New_sweet_potato")
+region = Rect2(16, 14, 91, 95)
+filter_clip = true
+metadata/food_id = "sweet_potato"
+metadata/nutrition_category = "go"
+
+[sub_resource type="AtlasTexture" id="Mask_taro_root"]
+resource_name = "GO - Taro Root"
+atlas = ExtResource("New_taro_root")
+region = Rect2(22, 13, 85, 103)
+filter_clip = true
+metadata/food_id = "taro_root"
+metadata/nutrition_category = "go"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fdai"]
+resource_name = "GROW - Bean"
+atlas = ExtResource("11_bwfl5")
+region = Rect2(29, 27, 70, 73)
+filter_clip = true
+metadata/food_id = "bean"
+metadata/nutrition_category = "grow"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ne355"]
+resource_name = "GROW - Chicken"
+atlas = ExtResource("12_ovnap")
+region = Rect2(21, 20, 89, 89)
+filter_clip = true
+metadata/food_id = "chicken"
+metadata/nutrition_category = "grow"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqup8"]
+resource_name = "GROW - Egg"
+atlas = ExtResource("13_kaw0x")
+region = Rect2(35, 31, 58, 75)
+filter_clip = true
+metadata/food_id = "egg"
+metadata/nutrition_category = "grow"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6c1ws"]
+resource_name = "GROW - Fish"
+atlas = ExtResource("14_t0fy4")
+region = Rect2(19, 41, 97, 49)
+filter_clip = true
+metadata/food_id = "fish"
+metadata/nutrition_category = "grow"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onr23"]
+resource_name = "GROW - Milk"
+atlas = ExtResource("15_gjdw4")
+region = Rect2(36, 23, 57, 85)
+filter_clip = true
+metadata/food_id = "milk"
+metadata/nutrition_category = "grow"
+
+[sub_resource type="AtlasTexture" id="Mask_beefstake"]
+resource_name = "GROW - Beefstake"
+atlas = ExtResource("New_beefstake")
+region = Rect2(13, 23, 102, 84)
+filter_clip = true
+metadata/food_id = "beefstake"
+metadata/nutrition_category = "grow"
+
+[sub_resource type="AtlasTexture" id="Mask_crab"]
+resource_name = "GROW - Crab"
+atlas = ExtResource("New_crab")
+region = Rect2(10, 26, 109, 77)
+filter_clip = true
+metadata/food_id = "crab"
+metadata/nutrition_category = "grow"
+
+[sub_resource type="AtlasTexture" id="Mask_mungo_bean"]
+resource_name = "GROW - Mungo Bean"
+atlas = ExtResource("New_mungo_bean")
+region = Rect2(18, 22, 91, 85)
+filter_clip = true
+metadata/food_id = "mungo_bean"
+metadata/nutrition_category = "grow"
+
+[sub_resource type="AtlasTexture" id="Mask_shrimp"]
+resource_name = "GROW - Shrimp"
+atlas = ExtResource("New_shrimp")
+region = Rect2(16, 20, 95, 92)
+filter_clip = true
+metadata/food_id = "shrimp"
+metadata/nutrition_category = "grow"
+
+[sub_resource type="AtlasTexture" id="Mask_tofu"]
+resource_name = "GROW - Tofu"
+atlas = ExtResource("New_tofu")
+region = Rect2(13, 19, 103, 93)
+filter_clip = true
+metadata/food_id = "tofu"
+metadata/nutrition_category = "grow"
+
+[resource]
+script = ExtResource("16_28bu7")
+go_foods = Array[Texture2D]([SubResource("AtlasTexture_i7psw"), SubResource("AtlasTexture_u5f5u"), SubResource("AtlasTexture_ju1p3"), SubResource("AtlasTexture_i5n7o"), SubResource("AtlasTexture_bvr1n"), SubResource("Mask_biscuit"), SubResource("Mask_noodle"), SubResource("Mask_pancake"), SubResource("Mask_sweet_potato"), SubResource("Mask_taro_root")])
+glow_foods = Array[Texture2D]([SubResource("AtlasTexture_h5i0o"), SubResource("AtlasTexture_xg0md"), SubResource("AtlasTexture_mq4mf"), SubResource("AtlasTexture_qxplj"), SubResource("AtlasTexture_ccec8"), SubResource("Mask_avocado"), SubResource("Mask_broccoli"), SubResource("Mask_eggplant"), SubResource("Mask_pineapple"), SubResource("Mask_strawberry")])
+grow_foods = Array[Texture2D]([SubResource("AtlasTexture_4fdai"), SubResource("AtlasTexture_ne355"), SubResource("AtlasTexture_cqup8"), SubResource("AtlasTexture_6c1ws"), SubResource("AtlasTexture_onr23"), SubResource("Mask_beefstake"), SubResource("Mask_crab"), SubResource("Mask_mungo_bean"), SubResource("Mask_shrimp"), SubResource("Mask_tofu")])

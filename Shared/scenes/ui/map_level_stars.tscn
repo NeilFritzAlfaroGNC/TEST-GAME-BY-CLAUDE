@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://qy6ec48rb03r"]
+
+[ext_resource type="Script" uid="uid://dww613tpgip3l" path="res://Shared/scripts/ui/map_level_stars.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://xb7v1q32w0qs" path="res://Shared/assets/UI/Shop/map_star_filled.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://djfs2vi3nk18l" path="res://Shared/assets/UI/Shop/map_star_empty.svg" id="3"]
+
+[node name="LevelStars" type="Control" unique_id=2035311255]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1")
+filled_star_texture = ExtResource("2")
+empty_star_texture = ExtResource("3")
+
+[node name="Star1" type="Sprite2D" parent="." unique_id=278026840]
+position = Vector2(-26, 0)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("3")
+
+[node name="Star2" type="Sprite2D" parent="." unique_id=1902940932]
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("3")
+
+[node name="Star3" type="Sprite2D" parent="." unique_id=1841975049]
+position = Vector2(26, 0)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("3")

@@ -1,0 +1,126 @@
+[gd_resource type="Theme" format=3 uid="uid://bjcg2cosadjdj"]
+
+[ext_resource type="FontFile" uid="uid://bounvkckal30h" path="res://Shared/assets/Fonts/PixelifySans/PixelifySans.ttf" id="PixelifySans_Global"]
+
+[sub_resource type="StyleBoxFlat" id="LockedButton"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.83, 0.82, 0.69, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.56, 0.4, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="ShopHover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.58, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.29, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="ShopButton"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.025, 0.45, 0.19, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.78, 0.18, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="ShopSelected"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.81, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.53, 0.04, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="MenuBase"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.025, 0.29, 0.17, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.78, 0.18, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="ShopPanel"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.9, 0.74, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.58, 0.34, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[resource]
+default_font = ExtResource("PixelifySans_Global")
+default_font_size = 14
+Button/colors/font_color = Color(1, 0.99, 0.92, 1)
+Button/colors/font_disabled_color = Color(0.42, 0.37, 0.29, 1)
+Button/colors/font_focus_color = Color(1, 0.99, 0.92, 1)
+Button/colors/font_hover_color = Color(1, 0.99, 0.92, 1)
+Button/colors/font_pressed_color = Color(0.3, 0.18, 0.1, 1)
+Button/styles/disabled = SubResource("LockedButton")
+Button/styles/focus = SubResource("ShopHover")
+Button/styles/hover = SubResource("ShopHover")
+Button/styles/normal = SubResource("ShopButton")
+Button/styles/pressed = SubResource("ShopSelected")
+Label/colors/font_color = Color(0.3, 0.18, 0.1, 1)
+LineEdit/colors/font_color = Color(1, 0.99, 0.92, 1)
+LineEdit/colors/font_uneditable_color = Color(1, 0.99, 0.92, 1)
+LineEdit/styles/focus = SubResource("ShopHover")
+LineEdit/styles/normal = SubResource("ShopButton")
+LineEdit/styles/read_only = SubResource("ShopButton")
+MenuBase/base_type = &"Panel"
+MenuBase/styles/panel = SubResource("MenuBase")
+Panel/styles/panel = SubResource("ShopPanel")
+PanelContainer/styles/panel = SubResource("ShopPanel")
+SectionTitle/base_type = &"Label"
+SectionTitle/colors/font_color = Color(1, 0.99, 0.92, 1)
+SectionTitle/styles/normal = SubResource("ShopButton")

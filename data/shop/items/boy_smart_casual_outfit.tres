@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="StudentShopItem" format=3 uid="uid://dqrp66nkc61c4"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/ui/sprite_layer.tscn" id="3_3bo60"]
+[ext_resource type="Texture2D" uid="uid://dtdu1edirlr3x" path="res://Shared/assets/Shop/Boy/Smart Casual Dress/pixellab-A-stylish-smart-casual-outfit--1794979132905.png" id="art"]
+[ext_resource type="PackedScene" uid="uid://b8fsluf5bqw6d" path="res://Shared/scenes/Equipped Dress/Boy/Smart Casual Dress Equipped/smart_casual_dress_equipped.tscn" id="equipped"]
+[ext_resource type="Script" uid="uid://dgniyco8bs4c1" path="res://Shared/scripts/shop/shop_item.gd" id="script"]
+
+[sub_resource type="AtlasTexture" id="Icon"]
+atlas = ExtResource("art")
+region = Rect2(140, 13, 94, 176)
+
+[resource]
+script = ExtResource("script")
+id = &"boy_smart_casual_outfit"
+display_name = "Smart Casual Outfit"
+description = "Smart Casual Outfit for the boy student."
+price = 350
+icon = SubResource("Icon")
+compatible_students = Array[StringName]([&"student_male"])
+use_icon_as_preview = false
+equipped_scene = ExtResource("equipped")
+animation_name = &"front"
+preview_mode = 1

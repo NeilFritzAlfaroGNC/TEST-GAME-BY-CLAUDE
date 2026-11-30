@@ -1,0 +1,125 @@
+FOOD HEROES - EDITING GUIDE
+
+All saved scene nodes are local. No inherited scenes, linked scene instances,
+Container-controlled layouts, or editor locks remain. Normal scene-tree parent
+relationships are retained so node paths, transforms, and gameplay keep working.
+Select any local Control node to move/resize it directly in the 2D editor.
+
+LEVEL 1
+Open Level1/scenes/battle/battle_scene_level1_classic.tscn.
+- LevelDifficulty: expand Easy/Normal/Hard > Monsters. Each monster resource has
+  Enabled, Monster Scene, Movement Speed bonus, Monster Count, Spawn Interval,
+  Spawn Interval Variation, Initial Spawn Delay and Foods Required.
+- Level1BattleController: difficulty time limits, star times, accuracy thresholds,
+  maximum active enemies per floor, floor fallback intervals, HUD, rewards.
+  Use Monster Profiles is enabled by default: monster resources set the total
+  quota and intervals. Disable it to use the controller quotas and floor defaults.
+- Level1Floors/Floor1 or Floor2/EnemySpawner: student heights, monster scale,
+  positions, additional spawn-point paths. To exceed three active actors on a
+  floor, also add Marker2D nodes and assign Additional Spawn Points. Each active
+  actor reserves its own spawn slot until removed.
+- FoodSpawn: available food scenes, minimum/maximum interval and maximum foods.
+- Conveyer Belt: food speed, queue spacing/margin, gravity and belt offset.
+- FoodDragController: food drop tolerance and feeding options.
+- Level1Tutorial/TutorialOverlay: local editable tutorial art, text boxes/buttons.
+  Tutorial text, width, placement, opacity and automatic fitting are in Inspector.
+- Level1BattleController/Level1ScoreHUD: local editable timer display.
+- Enemy scenes: movement, walk animation, student transformation delays and text,
+  appearance, collision and token chance. ThoughtBubble is local editable UI.
+
+LEVEL 2
+Open Level2/scenes/battle/battle_scene_level2_canteen.tscn.
+- Root Level2Canteen: Easy/Normal/Hard question counts, pass/star requirements,
+  time limits, answer feedback duration, food scenes, card styles and rewards.
+- Root > Food Drag Preview Scene: Level2/scenes/ui/food_drag_preview.tscn.
+- GO/GLOW/GROW images: pop size/duration, brightness and glow color.
+- CodexTokenDrops: token and coin chances, amount, pickup mode/delay, pickup scene,
+  offsets, manual victory collection duration. These controls exist in all levels.
+
+LEVEL 3
+Open Level3/scenes/battle/battle_scene_level3.tscn.
+- Root: child variants/heights, playing groups, spacing, maximum active sick
+  children, feeding distance, and Easy/Normal/Hard spawn, cure, speed, nutrition
+  and star settings. Runtime counters are deliberately not editable save settings.
+- FoodSpawn: available foods, intervals, count and balanced GO/GLOW/GROW supply.
+- MonsterNutritionUI: follow offset, margin, scale, colors and liquid animation.
+  Its local SelectedMonsterNutrition children can be moved/resized directly.
+- Level3HUD: local counter label. Sick-child scenes expose starting nutrition,
+  nutrition gain/decay, gravity, speed, collision and facing.
+
+SHARED SCREENS
+Shared/scenes/character_codex/Profile.tscn, Shop.tscn and Codex.tscn are the
+standalone pages. Edit those rather than the older compatibility entry points.
+Existing Profile and Shop geometry was preserved by this update.
+- Codex tokens are saved under Codex/Grid; animation arrows and token headings
+  are saved under Codex/Details/Scroll/Content. More animation tokens instantiate
+  AnimationTokenSlot.tscn. Token layout options are on the Codex panel Inspector.
+- Disable Auto Layout Details to use entirely manual detail positions.
+- Shop prices/ownership/compatibility and art: data/shop/catalog.tres and items.
+- Victory scene: local TokenRewards scrolling area; repeated reward visuals use
+  Shared/scenes/victory/reward_cell.tscn. Reward columns, gap, maximum height and
+  content spacing are on the victory root. Disable Auto Layout Content if desired.
+- Pause and Game Over: Shared/scenes/ui/pause.tscn and game_over.tscn.
+- Story scenes contain local ContinueIndicator labels.
+- Main-menu ResetConfirmation is a local editable dialog.
+- Shared/scenes/progress/progress_manager.tscn: Inspector-editable unlock stars.
+- Shared/scenes/audio/food_voice.tscn: voice clips, volume, duplicate delay.
+- Splash scene root: display and fade durations.
+
+FOLDERS
+Level1/Level2/Level3 hold level-specific scenes, scripts and assets.
+Shared holds common screens, art, audio, UI components, and this guide.
+data holds editable .tres resources: difficulties, foods/Codex, shop and theme.
+Repeated gameplay actors/rewards still spawn at runtime FROM proper scene files.
+Reusable UI templates may also have local copies in battle/menu scenes. Editing
+one local copy affects that scene only; this independence is intentional.
+
+CLEANUP AND BACKUP
+Unused old menu art, an unused misspelled chicken voice, and the former runtime
+only tutorial style builder were removed after reference checks. Level-specific
+food scenes and reusable editing templates were retained even when not currently
+selected in a spawn list, because they are useful editable game content.
+A complete source backup and detailed change manifest are outside this project.
+No player save data, Git history, APK or EXE was changed.
+
+LEVEL 3 FOOD-SHAPED NUTRITION GAUGES
+- In battle_scene_level3.tscn, select MonsterNutritionUI > Food Silhouette Shapes.
+- Food Silhouette Catalog contains five textures per GO/GLOW/GROW category.
+  Resources are under data/Level3/nutrition_silhouettes/ and reuse existing art.
+- Each child chooses one texture per category and keeps those choices while
+  feeding/reselecting. A cured child's choices carry over to their healthy form.
+- Disable Randomize Food Silhouettes to use the first texture in each category.
+- Edit Level3/scenes/ui/food_silhouette_bar.tscn for the reusable gauge, or its
+  local GOBar/GLOWBar/GROWBar copies in the battle scene. Empty/outline colors,
+  silhouette size and alpha cutoff are available on each gauge's Inspector.
+- Category Colors, Pixel Scale, Bar Spacing and Liquid Animation Duration remain
+  on MonsterNutritionUI. Disable Auto Layout Food Bars for manual column spacing.
+- Only appearance changed: nutrition, locked/full bars, cure/Leave and emoji rules
+  keep using the same values. Fill percentage is measured by silhouette height.
+
+LEVEL 3 ACTIVE SICK CHILD LIMITS PER DIFFICULTY
+Select the battle scene root, then Easy Settings, Normal Settings or Hard Settings.
+Each has Maximum Active Sick Children (default 5). The selected difficulty's value
+is applied when the battle begins. The previous shared maximum is now internal.
+Remaining cures, one-child tutorial protection and available patrol markers still
+limit spawning. Changing this value does not change the cure goal or food rate.
+
+LEVEL 3 FOOD SPAWN TIMING PER DIFFICULTY
+The battle scene root's Easy Settings, Normal Settings and Hard Settings each
+contain Minimum Food Spawn Interval and Maximum Food Spawn Interval in seconds.
+Lower numbers spawn food faster. Equal values give a fixed interval. Defaults
+are 1 to 3 seconds, preserving the current battle's timing. The selected settings
+override FoodSpawn's standalone min/max times when the battle begins. Maximum
+food count and balanced GO/GLOW/GROW supply are unchanged. If maximum is below
+minimum, runtime uses minimum for both; intervals cannot go below 0.1 seconds.
+
+LEVEL 1 COUNTDOWN START
+Level1BattleController > Battle Settings > Wait For First Monster is enabled.
+The timer and completion-time star clock stay at their initial values while
+students walk, think, and transform. They begin when the first monster is visible
+and then keep running between waves. Spawning uses a separate clock so initial
+spawn delays cannot stall the game. Tutorial/menu pauses still pause both clocks.
+Disable Wait For First Monster only to restore the former immediate countdown.
+
+GAME AUDIO
+Open res://Shared/scenes/audio/game_audio.tscn. Root toggles Music Enabled and Sounds Enabled. Select Music, Click, Eaten or Result to edit Volume dB. Music loops outside battle scenes, stops in all three battles, and resumes after result sounds outside battles. Clicks also work while paused. FoodVoice remains separate.

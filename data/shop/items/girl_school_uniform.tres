@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="StudentShopItem" format=3 uid="uid://djql4lft6vmmp"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/ui/sprite_layer.tscn" id="3_d1uug"]
+[ext_resource type="Texture2D" uid="uid://dxgawu3jtv711" path="res://Shared/assets/Shop/Girl/School Uniform/pixellab-Create-a-detailed---clothing-d-1795083352425.png" id="icon"]
+[ext_resource type="PackedScene" uid="uid://dxv5cnhy8snhs" path="res://Shared/scenes/Equipped Dress/Girl/School Uniform/girl_school_uniform.tscn" id="scene"]
+[ext_resource type="Script" uid="uid://dgniyco8bs4c1" path="res://Shared/scripts/shop/shop_item.gd" id="script"]
+
+[sub_resource type="AtlasTexture" id="ClothingIcon"]
+atlas = ExtResource("icon")
+region = Rect2(90, 32, 86, 208)
+
+[resource]
+script = ExtResource("script")
+id = &"girl_school_uniform"
+display_name = "Girl School Uniform"
+description = "Your free starting school uniform."
+initially_owned = true
+available_in_shop = false
+icon = SubResource("ClothingIcon")
+compatible_students = Array[StringName]([&"student_female"])
+use_icon_as_preview = false
+equipped_scene = ExtResource("scene")
+animation_name = &"front"
+preview_mode = 1

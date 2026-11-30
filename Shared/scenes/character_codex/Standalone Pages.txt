@@ -1,0 +1,11 @@
+Editable full-screen pages:
+Profile.tscn - Wardrobe, student name, outfit preview, Equip and Save Look.
+Codex.tscn - Healthy Foods, Junk Enemies, Children, details and animation tokens.
+Shop.tscn - Student Shop, prices, purchases and preview.
+
+Each page contains local nodes and can be edited and run independently.
+Navigation switches between these scenes. Student/outfit drafts survive page switches;
+Save Look is still required to apply the outfit to the map.
+CharacterCodex.tscn and CharacterEdit.tscn are compatibility entry points that redirect
+to Shop and Profile respectively. Edit the three named pages above.
+CodexPanel.tscn remains the older reusable Codex panel, not the full-screen page.

@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Shared/scripts/ui/battle_game_over_overlay.gd" id="controller"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xkeqr"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+bg_color = Color(0.09019608, 0.13725491, 0.13333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.80784315, 0.46666667, 0.46666667, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="BattleGameOver" type="CanvasLayer" unique_id=1712571380]
+script = ExtResource("controller")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=914004141]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.07, 0.09, 0.88)
+
+[node name="GameOverCenter" type="Control" parent="." unique_id=1557127794]
+propagate_maximum_size = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+
+[node name="Panel" type="Panel" parent="GameOverCenter" unique_id=276187588]
+propagate_maximum_size = true
+layout_mode = 0
+offset_left = 303.0
+offset_top = 95.0
+offset_right = 653.0
+offset_bottom = 345.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xkeqr")
+
+[node name="VBox" type="Control" parent="GameOverCenter/Panel" unique_id=856956869]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_left = 28.0
+offset_top = 22.0
+offset_right = 322.0
+offset_bottom = 228.0
+mouse_filter = 1
+
+[node name="Label" type="Label" parent="GameOverCenter/Panel/VBox" unique_id=1940302092]
+layout_mode = 0
+offset_right = 294.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color(1, 0.6156863, 0.6156863, 1)
+theme_override_font_sizes/font_size = 32
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="GameOverCenter/Panel/VBox" unique_id=1401902433]
+layout_mode = 0
+offset_top = 61.0
+offset_right = 294.0
+offset_bottom = 85.0
+theme_override_font_sizes/font_size = 17
+text = "Time's up!"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="GameOverCenter/Panel/VBox" unique_id=334968314]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_top = 101.0
+offset_right = 294.0
+offset_bottom = 145.0
+text = "Retry"
+
+[node name="Button2" type="Button" parent="GameOverCenter/Panel/VBox" unique_id=1281377221]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_top = 161.0
+offset_right = 294.0
+offset_bottom = 201.0
+text = "Main Menu"

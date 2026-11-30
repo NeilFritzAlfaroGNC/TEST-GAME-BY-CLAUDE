@@ -1,0 +1,4 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://Shared/scripts/Progress/progress_manager.gd" id="controller"]
+[node name="ProgressManager" type="Node"]
+script = ExtResource("controller")

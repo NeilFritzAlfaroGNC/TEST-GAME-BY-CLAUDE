@@ -1,0 +1,11 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://Shared/assets/Foods/Go/potato/Eating potato.png" id="1_rsqmh"]
+
+[resource]
+resource_name = "GO - Potato"
+atlas = ExtResource("1_rsqmh")
+region = Rect2(28, 29, 72, 70)
+filter_clip = true
+metadata/food_id = "potato"
+metadata/nutrition_category = "go"

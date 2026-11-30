@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://coy1hlvsmpgm0"]
+
+[ext_resource type="Texture2D" uid="uid://b3gnis3m6344n" path="res://Shared/assets/Foods/Go/potato/Potato sprite.png" id="food_attack"]
+[ext_resource type="Texture2D" uid="uid://rgx5svl1ya0h" path="res://Shared/assets/Foods/Go/potato/Eating potato.png" id="food_eaten"]
+
+[ext_resource type="Script" path="res://Shared/scripts/ui/food_name_label.gd" id="FoodNameLabelScript"]
+
+[sub_resource type="AtlasTexture" id="Food_attack_0"]
+atlas = ExtResource("food_attack")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Food_attack_1"]
+atlas = ExtResource("food_attack")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Food_attack_2"]
+atlas = ExtResource("food_attack")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Food_eaten_0"]
+atlas = ExtResource("food_eaten")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Food_eaten_1"]
+atlas = ExtResource("food_eaten")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Food_eaten_2"]
+atlas = ExtResource("food_eaten")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7vi72"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Food_attack_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Food_attack_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Food_attack_2")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Food_eaten_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Food_eaten_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Food_eaten_2")
+}],
+"loop": 1,
+"name": &"eaten",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7vi72"]
+radius = 41.83007
+height = 83.66014
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1530767844]
+position = Vector2(0, -5.9604645e-08)
+scale = Vector2(0.5976562, 0.5976562)
+sprite_frames = SubResource("SpriteFrames_7vi72")
+animation = &"attack"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1880163635]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2019335962]
+shape = SubResource("CapsuleShape2D_7vi72")
+
+[node name="FoodNameLabel" type="Label" parent="."]
+visible = false
+top_level = true
+z_index = 400
+z_as_relative = false
+mouse_filter = 2
+theme_override_colors/font_color = Color(1,0.99,0.92,1)
+theme_override_colors/font_outline_color = Color(0.05,0.08,0.05,1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "Food"
+horizontal_alignment = 1
+script = ExtResource("FoodNameLabelScript")

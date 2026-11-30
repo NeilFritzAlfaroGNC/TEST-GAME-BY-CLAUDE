@@ -1,0 +1,11 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://Shared/assets/Foods/Glow/papaya/Papaya sprite.png" id="1_jvusl"]
+
+[resource]
+resource_name = "GLOW - Papaya"
+atlas = ExtResource("1_jvusl")
+region = Rect2(36, 21, 56, 85)
+filter_clip = true
+metadata/food_id = "papaya"
+metadata/nutrition_category = "glow"

@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://b7rjo5al5x3yl"]
+
+[ext_resource type="Texture2D" uid="uid://bu76brmyjaxko" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/front/south.png" id="f0"]
+[ext_resource type="Texture2D" uid="uid://b24jrpw4m4611" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/animation/frame_000.png" id="f1"]
+[ext_resource type="Texture2D" uid="uid://xyv5qmdob8iq" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/animation/frame_001.png" id="f2"]
+[ext_resource type="Texture2D" uid="uid://2kpemus45xr6" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/animation/frame_002.png" id="f3"]
+[ext_resource type="Texture2D" uid="uid://bbqe1j53hwcx3" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/animation/frame_003.png" id="f4"]
+[ext_resource type="Texture2D" uid="uid://cns3u6q5goyah" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/animation/frame_004.png" id="f5"]
+[ext_resource type="Texture2D" uid="uid://e5war40k0bbf" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/animation/frame_005.png" id="f6"]
+[ext_resource type="Texture2D" uid="uid://cckn10xrm3yey" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/animation/frame_006.png" id="f7"]
+[ext_resource type="Texture2D" uid="uid://wmri4ki5d2j2" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/animation/frame_007.png" id="f8"]
+[ext_resource type="Texture2D" uid="uid://1en7jjbhptr2" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/animation/frame_008.png" id="f9"]
+[ext_resource type="Texture2D" uid="uid://bu44s3g1vm11w" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/animation/frame_009.png" id="f10"]
+[ext_resource type="Texture2D" uid="uid://oksr5wc6mwgb" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/animation/frame_010.png" id="f11"]
+[ext_resource type="Texture2D" uid="uid://b7a3db7otio8i" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/animation/frame_011.png" id="f12"]
+[ext_resource type="Texture2D" uid="uid://cyfm20alceypa" path="res://Shared/assets/Equiped Dress/Girl/Champagne Beige Dress Equipped/animation/frame_012.png" id="f13"]
+
+[sub_resource type="AtlasTexture" id="Sized_f1"]
+atlas = ExtResource("f1")
+region = Rect2(14, 14, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f2"]
+atlas = ExtResource("f2")
+region = Rect2(14, 14, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f3"]
+atlas = ExtResource("f3")
+region = Rect2(14, 14, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f4"]
+atlas = ExtResource("f4")
+region = Rect2(14, 14, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f5"]
+atlas = ExtResource("f5")
+region = Rect2(14, 14, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f6"]
+atlas = ExtResource("f6")
+region = Rect2(14, 14, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f7"]
+atlas = ExtResource("f7")
+region = Rect2(14, 14, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f8"]
+atlas = ExtResource("f8")
+region = Rect2(14, 14, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f9"]
+atlas = ExtResource("f9")
+region = Rect2(14, 14, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f10"]
+atlas = ExtResource("f10")
+region = Rect2(14, 14, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f11"]
+atlas = ExtResource("f11")
+region = Rect2(14, 14, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f12"]
+atlas = ExtResource("f12")
+region = Rect2(14, 14, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Sized_f13"]
+atlas = ExtResource("f13")
+region = Rect2(14, 14, 128, 128)
+
+[sub_resource type="SpriteFrames" id="DressFrames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Sized_f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sized_f13")
+}],
+"loop": 0,
+"name": &"animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("f0")
+}],
+"loop": 0,
+"name": &"front",
+"speed": 1.0
+}]
+
+[node name="Champagne Beige Dress Equipped" type="AnimatedSprite2D" unique_id=1860055453]
+texture_filter = 1
+sprite_frames = SubResource("DressFrames")
+animation = &"front"

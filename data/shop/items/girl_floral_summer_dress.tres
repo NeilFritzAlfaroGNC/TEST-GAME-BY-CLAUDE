@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="StudentShopItem" format=3 uid="uid://cpvm8b0031f47"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/ui/sprite_layer.tscn" id="3_kr2g8"]
+[ext_resource type="Texture2D" uid="uid://uqbd364o5mgq" path="res://Shared/assets/Shop/Girl/Floral Summer Dress/pixellab-A-beautiful-pink-floral-summer-1794978153770.png" id="art"]
+[ext_resource type="PackedScene" uid="uid://cg65o4w01mpmt" path="res://Shared/scenes/Equipped Dress/Girl/Floral Summer Dress Equipped/floral_summer_dress_equipped.tscn" id="equipped"]
+[ext_resource type="Script" uid="uid://dgniyco8bs4c1" path="res://Shared/scripts/shop/shop_item.gd" id="script"]
+
+[sub_resource type="AtlasTexture" id="Icon"]
+atlas = ExtResource("art")
+region = Rect2(134, 5, 80, 186)
+
+[resource]
+script = ExtResource("script")
+id = &"girl_floral_summer_dress"
+display_name = "Floral Summer Dress"
+description = "Floral Summer Dress for the girl student."
+price = 500
+icon = SubResource("Icon")
+compatible_students = Array[StringName]([&"student_female"])
+use_icon_as_preview = false
+equipped_scene = ExtResource("equipped")
+animation_name = &"front"
+preview_mode = 1

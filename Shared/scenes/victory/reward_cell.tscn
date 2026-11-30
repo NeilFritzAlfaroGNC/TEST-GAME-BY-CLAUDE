@@ -1,0 +1,207 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" uid="uid://bx451x42im7us" path="res://Shared/assets/Token/frame_000.png" id="Edit0_2_f0"]
+[ext_resource type="Texture2D" uid="uid://diycybbxypgm2" path="res://Shared/assets/Token/frame_001.png" id="Edit0_2_f1"]
+[ext_resource type="Texture2D" uid="uid://d1g4jxho88awq" path="res://Shared/assets/Token/frame_002.png" id="Edit0_2_f2"]
+[ext_resource type="Texture2D" uid="uid://1cugof5btnl5" path="res://Shared/assets/Token/frame_003.png" id="Edit0_2_f3"]
+[ext_resource type="Texture2D" uid="uid://buj4p0pxr37uu" path="res://Shared/assets/Token/frame_004.png" id="Edit0_2_f4"]
+[ext_resource type="Texture2D" uid="uid://cn4yunriwyqi1" path="res://Shared/assets/Token/frame_005.png" id="Edit0_2_f5"]
+[ext_resource type="Texture2D" uid="uid://mwvisqoex72g" path="res://Shared/assets/Token/frame_006.png" id="Edit0_2_f6"]
+[ext_resource type="Texture2D" uid="uid://4u658l3c1eev" path="res://Shared/assets/Token/frame_007.png" id="Edit0_2_f7"]
+[ext_resource type="Texture2D" uid="uid://cfpsbr33c6tx2" path="res://Shared/assets/Token/frame_008.png" id="Edit0_2_f8"]
+
+
+
+[ext_resource type="Script" uid="uid://btedhtm44u2qe" path="res://Shared/scripts/codex/CodexEntrySlot.gd" id="Edit9_4_1_slot"]
+
+[sub_resource type="SpriteFrames" id="Edit0_2_CoinFrames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("Edit0_2_f0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_2_f1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_2_f2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_2_f3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_2_f4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_2_f5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_2_f6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_2_f7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Edit0_2_f8")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 10.0
+}]
+
+
+
+
+[sub_resource type="StyleBoxFlat" id="Edit9_4_sb_slot_normal"]
+bg_color = Color(0.702, 0.604, 0.447, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit9_4_sb_slot_pressed"]
+bg_color = Color(0.847, 0.741, 0.545, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.753, 0.29, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit9_4_sb_slot_hover"]
+bg_color = Color(0.776, 0.678, 0.518, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit9_4_sb_slot_disabled"]
+bg_color = Color(0.612, 0.529, 0.404, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.396, 0.282, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit9_4_sb_slot_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.816, 0.376, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="RewardCell" type="Control"]
+custom_minimum_size = Vector2(64, 60)
+offset_right = 64.0
+offset_bottom = 60.0
+mouse_filter = 1
+[node name="Quantity" type="Label" parent="."]
+offset_top = 40.0
+offset_right = 64.0
+offset_bottom = 60.0
+text = "1"
+horizontal_alignment = 1
+
+[node name="Coin" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+offset_left = 12.0
+offset_right = 52.0
+offset_bottom = 40.0
+
+[node name="Animation" type="AnimatedSprite2D" parent="Coin"]
+texture_filter = 1
+position = Vector2(20, 20)
+scale = Vector2(0.27, 0.27)
+sprite_frames = SubResource("Edit0_2_CoinFrames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Token" type="Button" parent="."]
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("Edit9_4_sb_slot_normal")
+theme_override_styles/pressed = SubResource("Edit9_4_sb_slot_pressed")
+theme_override_styles/hover = SubResource("Edit9_4_sb_slot_hover")
+theme_override_styles/disabled = SubResource("Edit9_4_sb_slot_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+script = ExtResource("Edit9_4_1_slot")
+show_entry_name = false
+
+offset_left = 12.0
+offset_right = 52.0
+offset_bottom = 40.0
+show_entry_name = false
+
+[node name="Icon" type="TextureRect" parent="Token"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockedMark" type="Label" parent="Token"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.937, 0.898, 0.816, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Token"]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.235, 0.165, 0.086, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true

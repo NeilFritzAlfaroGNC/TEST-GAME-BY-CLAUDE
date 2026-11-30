@@ -1,0 +1,21 @@
+[gd_scene format=3]
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="AnimationArrows" type="Control"]
+offset_right = 400.0
+offset_bottom = 26.0
+mouse_filter = 1
+[node name="Previous" type="Button" parent="."]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+offset_left = 156.0
+offset_right = 192.0
+offset_bottom = 26.0
+text = "‹"
+tooltip_text = "Previous animation"
+[node name="Next" type="Button" parent="."]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+offset_left = 208.0
+offset_right = 244.0
+offset_bottom = 26.0
+text = "›"
+tooltip_text = "Next animation"

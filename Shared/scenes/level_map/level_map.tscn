@@ -1,0 +1,663 @@
+[gd_scene format=3 uid="uid://cx4etmtwsi5h0"]
+
+[ext_resource type="Texture2D" uid="uid://cf2h6pkw3l5l3" path="res://Shared/assets/MapLevel/MapLevel.png" id="1_jggh4"]
+[ext_resource type="Script" uid="uid://dxpjbly3xiouh" path="res://Shared/scripts/Level Map/difficulty_setting.gd" id="1_t0jkw"]
+[ext_resource type="Script" uid="uid://cxgol1yjhqddi" path="res://Shared/scripts/Level Map/map_enlargement.gd" id="2_pu7l8"]
+[ext_resource type="Script" uid="uid://t1sfpbbxh5fy" path="res://Shared/scripts/Level Map/cafeteria.gd" id="4_m7776"]
+[ext_resource type="Script" uid="uid://6i68ltmlpmk3" path="res://Shared/scripts/Level Map/canteen.gd" id="6_5njr8"]
+[ext_resource type="Texture2D" uid="uid://y4h5jmban0dh" path="res://Shared/assets/UI/Buttons/Easy.png" id="13_t0jkw"]
+[ext_resource type="Texture2D" uid="uid://dikwvnfha5mko" path="res://Shared/assets/UI/Buttons/Hard.png" id="14_1k3jh"]
+[ext_resource type="Script" uid="uid://dww613tpgip3l" path="res://Shared/scripts/ui/map_level_stars.gd" id="15_lx7vt"]
+[ext_resource type="Texture2D" uid="uid://dernof3gydm74" path="res://Shared/assets/UI/Buttons/Normal.png" id="15_pwgpw"]
+[ext_resource type="Texture2D" uid="uid://xb7v1q32w0qs" path="res://Shared/assets/UI/Shop/map_star_filled.svg" id="16_t6e85"]
+[ext_resource type="Texture2D" uid="uid://cb52f3s0tsomh" path="res://Shared/assets/UI/Buttons/Endless_Locked.png" id="17_ij556"]
+[ext_resource type="Texture2D" uid="uid://djfs2vi3nk18l" path="res://Shared/assets/UI/Shop/map_star_empty.svg" id="17_snrkw"]
+[ext_resource type="Texture2D" uid="uid://bjk2jwrmgulwq" path="res://Shared/assets/Character Background/file_00000000e78c821197725c919b20c3da.png" id="CharacterBackgroundArt"]
+[ext_resource type="Script" uid="uid://vrxkf2153fj4" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="DifficultyFeedback"]
+[ext_resource type="Script" uid="uid://dnxfdy8gn1g5c" path="res://Shared/scripts/Level Map/level_map_tutorial.gd" id="MapTutorial"]
+[ext_resource type="Shader" uid="uid://b00e1ei32k2gn" path="res://Shared/assets/UI/rounded_character_background.gdshader" id="RoundedCharacterBackground"]
+[ext_resource type="Theme" uid="uid://bjcg2cosadjdj" path="res://data/ui/shared_menu_theme.tres" id="SharedMenuTheme"]
+
+[sub_resource type="StyleBoxFlat" id="GoldCharacterPreviewFrame"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.83, 0.16, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="ShaderMaterial" id="RoundedCharacterMaterial"]
+shader = ExtResource("RoundedCharacterBackground")
+shader_parameter/box_size = Vector2(130, 81)
+shader_parameter/corner_radius = 9.0
+
+[sub_resource type="SpriteFrames" id="MapCharacterPreviewFrames"]
+
+[sub_resource type="StyleBoxFlat" id="LocationRounded_normal"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="LocationRounded_pressed"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="LocationRounded_hover"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="LocationRounded_hover_pressed"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.365, 0.365, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="LocationRounded_disabled"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="LocationRounded_focus"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7vi72"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uknuq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m7776"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ec2hq"]
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="level_map" type="Control" unique_id=1959214827]
+custom_minimum_size = Vector2(956.04, 440)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DifficultySetting" type="Control" parent="." unique_id=798250863]
+custom_minimum_size = Vector2(420, 440)
+anchors_preset = 0
+offset_right = 478.0
+offset_bottom = 440.0
+mouse_filter = 2
+theme = ExtResource("SharedMenuTheme")
+script = ExtResource("1_t0jkw")
+
+[node name="MenuPanel" type="Panel" parent="DifficultySetting" unique_id=1409883713]
+layout_mode = 0
+offset_right = 478.0
+offset_bottom = 440.0
+theme_type_variation = &"MenuBase"
+
+[node name="CharacterPanel" type="Panel" parent="DifficultySetting/MenuPanel" unique_id=1830468267]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 24.0
+offset_right = 466.0
+offset_bottom = 144.0
+
+[node name="PreviewFrame" type="Panel" parent="DifficultySetting/MenuPanel/CharacterPanel" unique_id=1987626562]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 23.0
+offset_right = 295.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("GoldCharacterPreviewFrame")
+
+[node name="CharacterPreview" type="Control" parent="DifficultySetting/MenuPanel/CharacterPanel" unique_id=1605026709]
+clip_contents = true
+anchors_preset = 0
+offset_left = 159.0
+offset_top = 23.0
+offset_right = 295.0
+offset_bottom = 110.0
+mouse_filter = 1
+
+[node name="CharacterBackground" type="TextureRect" parent="DifficultySetting/MenuPanel/CharacterPanel/CharacterPreview" unique_id=88621141]
+material = SubResource("RoundedCharacterMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("CharacterBackgroundArt")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CharacterSprite" type="AnimatedSprite2D" parent="DifficultySetting/MenuPanel/CharacterPanel/CharacterPreview" unique_id=168568706]
+visible = false
+texture_filter = 1
+position = Vector2(68, 38)
+sprite_frames = SubResource("MapCharacterPreviewFrames")
+
+[node name="EquipmentQuestion" type="Label" parent="DifficultySetting/MenuPanel/CharacterPanel/CharacterPreview" unique_id=581131830]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 0.94, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.1, 0.04, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 34
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CharacterButton" type="Button" parent="DifficultySetting/MenuPanel/CharacterPanel/CharacterPreview" unique_id=1329537976]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="CharacterTitle" type="Label" parent="DifficultySetting/MenuPanel/CharacterPanel" unique_id=186548303]
+layout_mode = 0
+offset_left = 137.0
+offset_top = -12.0
+offset_right = 317.0
+offset_bottom = 13.0
+theme_type_variation = &"SectionTitle"
+text = "Character"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CharacterHint" type="Label" parent="DifficultySetting/MenuPanel/CharacterPanel" unique_id=102487752]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 89.0
+offset_right = 295.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(1, 1, 0.94, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.1, 0.04, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 11
+text = "Click to select"
+horizontal_alignment = 1
+
+[node name="DifficultyPanel" type="Panel" parent="DifficultySetting/MenuPanel" unique_id=1652078884]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 153.0
+offset_right = 466.0
+offset_bottom = 310.0
+
+[node name="EasyButton" type="TextureButton" parent="DifficultySetting/MenuPanel/DifficultyPanel" unique_id=1374616189]
+layout_mode = 0
+offset_left = 133.5
+offset_top = 13.0
+offset_right = 320.5
+offset_bottom = 46.0
+mouse_default_cursor_shape = 2
+accessibility_name = "Easy"
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="EasyImage" type="TextureRect" parent="DifficultySetting/MenuPanel/DifficultyPanel/EasyButton" unique_id=1938893129]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_t0jkw")
+expand_mode = 1
+script = ExtResource("DifficultyFeedback")
+
+[node name="NormalButton" type="TextureButton" parent="DifficultySetting/MenuPanel/DifficultyPanel" unique_id=585957876]
+layout_mode = 0
+offset_left = 133.5
+offset_top = 48.333332
+offset_right = 320.5
+offset_bottom = 81.333336
+mouse_default_cursor_shape = 2
+accessibility_name = "Normal"
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="NormalImage" type="TextureRect" parent="DifficultySetting/MenuPanel/DifficultyPanel/NormalButton" unique_id=41732562]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("15_pwgpw")
+expand_mode = 1
+script = ExtResource("DifficultyFeedback")
+
+[node name="HardButton" type="TextureButton" parent="DifficultySetting/MenuPanel/DifficultyPanel" unique_id=1103333444]
+layout_mode = 0
+offset_left = 133.5
+offset_top = 83.666664
+offset_right = 320.5
+offset_bottom = 116.666664
+mouse_default_cursor_shape = 2
+accessibility_name = "Hard"
+disabled = true
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="HardImage" type="TextureRect" parent="DifficultySetting/MenuPanel/DifficultyPanel/HardButton" unique_id=504649252]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("14_1k3jh")
+expand_mode = 1
+script = ExtResource("DifficultyFeedback")
+
+[node name="EndlessButton" type="TextureButton" parent="DifficultySetting/MenuPanel/DifficultyPanel" unique_id=598410765]
+layout_mode = 0
+offset_left = 133.5
+offset_top = 119.0
+offset_right = 320.5
+offset_bottom = 152.0
+accessibility_name = "Endless"
+disabled = true
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="EndlessImage" type="TextureRect" parent="DifficultySetting/MenuPanel/DifficultyPanel/EndlessButton" unique_id=1498088297]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("17_ij556")
+expand_mode = 1
+script = ExtResource("DifficultyFeedback")
+
+[node name="SelectionArrow" type="Label" parent="DifficultySetting/MenuPanel/DifficultyPanel" unique_id=525275161]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 13.0
+offset_right = 111.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.55, 0.27, 0.07, 1)
+text = "▶"
+vertical_alignment = 1
+
+[node name="DifficultyTitle" type="Label" parent="DifficultySetting/MenuPanel/DifficultyPanel" unique_id=1653694994]
+layout_mode = 0
+offset_left = 137.0
+offset_top = -17.0
+offset_right = 317.0
+offset_bottom = 8.0
+theme_type_variation = &"SectionTitle"
+text = "Difficulty"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionPanel" type="Panel" parent="DifficultySetting/MenuPanel" unique_id=772150390]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 319.0
+offset_right = 466.0
+offset_bottom = 397.0
+
+[node name="DescriptionFrame" type="Panel" parent="DifficultySetting/MenuPanel/DescriptionPanel" unique_id=572800798]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 19.0
+offset_right = 442.0
+offset_bottom = 72.0
+mouse_filter = 2
+
+[node name="DescriptionLabel" type="Label" parent="DifficultySetting/MenuPanel/DescriptionPanel" unique_id=483468595]
+custom_minimum_size = Vector2(418, 0)
+layout_mode = 0
+offset_left = 18.0
+offset_top = 25.0
+offset_right = 436.0
+offset_bottom = 66.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+
+[node name="DescriptionTitle" type="Label" parent="DifficultySetting/MenuPanel/DescriptionPanel" unique_id=1541660286]
+layout_mode = 0
+offset_left = 137.0
+offset_top = -12.0
+offset_right = 317.0
+offset_bottom = 13.0
+theme_type_variation = &"SectionTitle"
+text = "Description"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="DifficultySetting/MenuPanel" unique_id=117909840]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 154.0
+offset_top = 404.0
+offset_right = 324.0
+offset_bottom = 433.0
+theme_override_font_sizes/font_size = 15
+text = "Main Menu"
+
+[node name="CharacterSelectPanel" type="Panel" parent="DifficultySetting" unique_id=1952210453]
+visible = false
+layout_mode = 0
+offset_left = 100.0
+offset_top = 110.0
+offset_right = 378.0
+offset_bottom = 310.0
+
+[node name="SelectionTitle" type="Label" parent="DifficultySetting/CharacterSelectPanel" unique_id=661631831]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 15.0
+offset_right = 254.0
+offset_bottom = 45.0
+theme_type_variation = &"SectionTitle"
+text = "Select Character"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectionMessage" type="Label" parent="DifficultySetting/CharacterSelectPanel" unique_id=1137498648]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 0
+offset_left = 19.0
+offset_top = 65.0
+offset_right = 259.0
+offset_bottom = 120.0
+text = "Character selection coming soon."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="DifficultySetting/CharacterSelectPanel" unique_id=1458441071]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 79.0
+offset_top = 145.0
+offset_right = 199.0
+offset_bottom = 177.0
+theme_override_font_sizes/font_size = 15
+text = "Close"
+
+[node name="MapClip" type="Control" parent="." unique_id=1791456234]
+clip_children = 1
+clip_contents = true
+anchors_preset = 0
+offset_left = 478.0
+offset_right = 956.0
+offset_bottom = 440.0
+
+[node name="Map" type="TextureRect" parent="MapClip" unique_id=710602756]
+custom_minimum_size = Vector2(478, 440)
+layout_mode = 0
+offset_top = 1.0
+offset_right = 478.0
+offset_bottom = 441.0
+mouse_filter = 0
+texture = ExtResource("1_jggh4")
+expand_mode = 1
+script = ExtResource("2_pu7l8")
+tanjangco_battle_path = "res://Level3/scenes/story/story_scene_level3.tscn"
+
+[node name="Cafeteria" type="Button" parent="MapClip/Map" unique_id=630625233]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 94.0
+offset_right = 237.0
+offset_bottom = 125.0
+theme_override_styles/normal = SubResource("LocationRounded_normal")
+theme_override_styles/pressed = SubResource("LocationRounded_pressed")
+theme_override_styles/hover = SubResource("LocationRounded_hover")
+theme_override_styles/hover_pressed = SubResource("LocationRounded_hover_pressed")
+theme_override_styles/disabled = SubResource("LocationRounded_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+text = "Cafeteria"
+icon_alignment = 1
+script = ExtResource("4_m7776")
+
+[node name="enlarging_cafeteria" type="Button" parent="MapClip/Map" unique_id=622689834]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 94.0
+offset_right = 237.0
+offset_bottom = 125.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7vi72")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_uknuq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_m7776")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+text = "🔒"
+
+[node name="Canteen" type="Button" parent="MapClip/Map" unique_id=953703489]
+layout_mode = 0
+offset_left = 278.0
+offset_top = 94.0
+offset_right = 404.0
+offset_bottom = 125.0
+theme_override_styles/normal = SubResource("LocationRounded_normal")
+theme_override_styles/pressed = SubResource("LocationRounded_pressed")
+theme_override_styles/hover = SubResource("LocationRounded_hover")
+theme_override_styles/hover_pressed = SubResource("LocationRounded_hover_pressed")
+theme_override_styles/disabled = SubResource("LocationRounded_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+text = "Mesa Hall"
+icon_alignment = 1
+script = ExtResource("6_5njr8")
+canteen_scene_path = "uid://cmansebgnrvd6"
+
+[node name="enlarging_canteen" type="Button" parent="MapClip/Map" unique_id=356759794]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 94.0
+offset_right = 404.0
+offset_bottom = 125.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7vi72")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_uknuq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_m7776")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+text = "🔒"
+
+[node name="Tanjangco" type="Button" parent="MapClip/Map" unique_id=1346039214]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 133.0
+offset_right = 241.0
+offset_bottom = 177.0
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("LocationRounded_normal")
+theme_override_styles/pressed = SubResource("LocationRounded_pressed")
+theme_override_styles/hover = SubResource("LocationRounded_hover")
+theme_override_styles/hover_pressed = SubResource("LocationRounded_hover_pressed")
+theme_override_styles/disabled = SubResource("LocationRounded_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+text = "Tanjangco Hall"
+
+[node name="enlarging_tanjangco" type="Button" parent="MapClip/Map" unique_id=1518144631]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 133.0
+offset_right = 241.0
+offset_bottom = 177.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7vi72")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_uknuq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_m7776")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+text = "🔒"
+
+[node name="CafeteriaStars" type="Control" parent="MapClip/Map" unique_id=253707697]
+anchors_preset = 0
+offset_left = 190.0
+offset_top = 74.0
+offset_right = 190.0
+offset_bottom = 74.0
+mouse_filter = 2
+script = ExtResource("15_lx7vt")
+filled_star_texture = ExtResource("16_t6e85")
+empty_star_texture = ExtResource("17_snrkw")
+
+[node name="Star1" type="Sprite2D" parent="MapClip/Map/CafeteriaStars" unique_id=484570847]
+position = Vector2(-26, 0)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("17_snrkw")
+
+[node name="Star2" type="Sprite2D" parent="MapClip/Map/CafeteriaStars" unique_id=1438451744]
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("17_snrkw")
+
+[node name="Star3" type="Sprite2D" parent="MapClip/Map/CafeteriaStars" unique_id=363149097]
+position = Vector2(26, 0)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("17_snrkw")
+
+[node name="MesaStars" type="Control" parent="MapClip/Map" unique_id=1317102653]
+anchors_preset = 0
+offset_left = 340.5
+offset_top = 74.0
+offset_right = 340.5
+offset_bottom = 74.0
+mouse_filter = 2
+script = ExtResource("15_lx7vt")
+level_id = "canteen_level_2"
+filled_star_texture = ExtResource("16_t6e85")
+empty_star_texture = ExtResource("17_snrkw")
+
+[node name="Star1" type="Sprite2D" parent="MapClip/Map/MesaStars" unique_id=1255800328]
+position = Vector2(-26, 0)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("17_snrkw")
+
+[node name="Star2" type="Sprite2D" parent="MapClip/Map/MesaStars" unique_id=758924119]
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("17_snrkw")
+
+[node name="Star3" type="Sprite2D" parent="MapClip/Map/MesaStars" unique_id=1691705527]
+position = Vector2(26, 0)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("17_snrkw")
+
+[node name="TanjangcoStars" type="Control" parent="MapClip/Map" unique_id=826931019]
+anchors_preset = 0
+offset_left = 188.0
+offset_top = 185.0
+offset_right = 188.0
+offset_bottom = 185.0
+mouse_filter = 2
+script = ExtResource("15_lx7vt")
+level_id = "Tanjangco Hall"
+filled_star_texture = ExtResource("16_t6e85")
+empty_star_texture = ExtResource("17_snrkw")
+
+[node name="Star1" type="Sprite2D" parent="MapClip/Map/TanjangcoStars" unique_id=597162188]
+position = Vector2(-26, 0)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("17_snrkw")
+
+[node name="Star2" type="Sprite2D" parent="MapClip/Map/TanjangcoStars" unique_id=493947327]
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("17_snrkw")
+
+[node name="Star3" type="Sprite2D" parent="MapClip/Map/TanjangcoStars" unique_id=1427534430]
+position = Vector2(26, 0)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("17_snrkw")
+
+[node name="MapHelp" type="Button" parent="." unique_id=137951026]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 398.0
+offset_top = 402.0
+offset_right = 464.0
+offset_bottom = 435.0
+tooltip_text = "Replay the level map tutorial"
+theme = ExtResource("SharedMenuTheme")
+text = "Help"
+
+[node name="LevelMapTutorial" type="Node" parent="." unique_id=1005763227]
+script = ExtResource("MapTutorial")

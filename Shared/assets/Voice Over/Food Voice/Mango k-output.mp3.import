@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dwysjg8uqjubo"
+path="res://.godot/imported/Mango k-output.mp3-78e35267531691f3a5cfde64e801b96d.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Mango k-output.mp3"
+dest_files=["res://.godot/imported/Mango k-output.mp3-78e35267531691f3a5cfde64e801b96d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

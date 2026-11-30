@@ -1,0 +1,14 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://Shared/scripts/ui/editable_scene_scroll.gd" id="scroll"]
+[node name="TokenRewards" type="Control"]
+visible = false
+custom_minimum_size = Vector2(440,88)
+offset_right = 440.0
+offset_bottom = 88.0
+clip_contents = true
+script = ExtResource("scroll")
+vertical_scroll_mode = 1
+[node name="Grid" type="Control" parent="."]
+offset_right = 440.0
+offset_bottom = 88.0
+mouse_filter = 1

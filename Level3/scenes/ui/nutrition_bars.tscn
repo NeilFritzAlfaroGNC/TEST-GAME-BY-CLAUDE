@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Level3/scripts/ui/food_silhouette_bar.gd" id="1_anhem"]
+
+[ext_resource type="Shader" path="res://Level3/assets/shaders/food_nutrition_silhouette.gdshader" id="FoodMaskShader"]
+[ext_resource type="Texture2D" path="res://data/Level3/nutrition_silhouettes/go/bread.tres" id="FoodMask0"]
+[ext_resource type="Texture2D" path="res://data/Level3/nutrition_silhouettes/glow/apple.tres" id="FoodMask1"]
+[ext_resource type="Texture2D" path="res://data/Level3/nutrition_silhouettes/grow/bean.tres" id="FoodMask2"]
+
+[sub_resource type="ShaderMaterial" id="FoodMaterial0"]
+resource_local_to_scene = true
+shader = ExtResource("FoodMaskShader")
+
+[sub_resource type="ShaderMaterial" id="FoodMaterial1"]
+resource_local_to_scene = true
+shader = ExtResource("FoodMaskShader")
+
+[sub_resource type="ShaderMaterial" id="FoodMaterial2"]
+resource_local_to_scene = true
+shader = ExtResource("FoodMaskShader")
+
+[node name="SelectedMonsterNutrition" type="Control" unique_id=981921667]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 800.0
+offset_top = 20.0
+offset_right = 800.0
+offset_bottom = 20.0
+mouse_filter = 2
+
+[node name="LiquidBars" type="Control" parent="." unique_id=437819306]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_right = 148.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="VBox" type="Control" parent="LiquidBars" unique_id=1164468551]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_right = 44.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+offset_left = 0.0
+
+offset_top = 0.0
+
+[node name="Label" type="Label" parent="LiquidBars/VBox" unique_id=1698488932]
+layout_mode = 0
+offset_right = 44.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 12
+text = "GO"
+horizontal_alignment = 1
+
+[node name="GOBar" type="Control" parent="LiquidBars/VBox" unique_id=1847348655]
+anchors_preset = 0
+offset_top = 21.0
+offset_right = 38.0
+offset_bottom = 61.0
+mouse_filter = 2
+script = ExtResource("1_anhem")
+bar_color = Color(0.9607843, 0.78431374, 0.25882354, 1)
+
+food_texture = ExtResource("FoodMask0")
+
+offset_left = 6.0
+
+[node name="Label2" type="Label" parent="LiquidBars/VBox" unique_id=183672905]
+layout_mode = 0
+offset_top = 65.0
+offset_right = 44.0
+offset_bottom = 79.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="VBox2" type="Control" parent="LiquidBars" unique_id=263259053]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_left = 52.0
+offset_right = 96.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+offset_top = 0.0
+
+[node name="Label" type="Label" parent="LiquidBars/VBox2" unique_id=161543179]
+layout_mode = 0
+offset_right = 44.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 12
+text = "GLOW"
+horizontal_alignment = 1
+
+[node name="GLOWBar" type="Control" parent="LiquidBars/VBox2" unique_id=1321818765]
+anchors_preset = 0
+offset_top = 21.0
+offset_right = 38.0
+offset_bottom = 61.0
+mouse_filter = 2
+script = ExtResource("1_anhem")
+bar_color = Color(0.5254902, 0.95686275, 0.3372549, 1)
+
+food_texture = ExtResource("FoodMask1")
+
+offset_left = 6.0
+
+[node name="Label2" type="Label" parent="LiquidBars/VBox2" unique_id=216471230]
+layout_mode = 0
+offset_top = 65.0
+offset_right = 44.0
+offset_bottom = 79.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="VBox3" type="Control" parent="LiquidBars" unique_id=469206114]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_left = 104.0
+offset_right = 148.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+offset_top = 0.0
+
+[node name="Label" type="Label" parent="LiquidBars/VBox3" unique_id=2644023]
+layout_mode = 0
+offset_right = 44.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 12
+text = "GROW"
+horizontal_alignment = 1
+
+[node name="GROWBar" type="Control" parent="LiquidBars/VBox3" unique_id=813599031]
+anchors_preset = 0
+offset_top = 21.0
+offset_right = 38.0
+offset_bottom = 61.0
+mouse_filter = 2
+script = ExtResource("1_anhem")
+bar_color = Color(0.95686275, 0.4862745, 0.4117647, 1)
+
+food_texture = ExtResource("FoodMask2")
+
+offset_left = 6.0
+
+[node name="Label2" type="Label" parent="LiquidBars/VBox3" unique_id=282362716]
+layout_mode = 0
+offset_top = 65.0
+offset_right = 44.0
+offset_bottom = 79.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="Silhouette" type="TextureRect" parent="LiquidBars/VBox/GOBar"]
+texture_filter = 1
+material = SubResource("FoodMaterial0")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Silhouette" type="TextureRect" parent="LiquidBars/VBox2/GLOWBar"]
+texture_filter = 1
+material = SubResource("FoodMaterial1")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Silhouette" type="TextureRect" parent="LiquidBars/VBox3/GROWBar"]
+texture_filter = 1
+material = SubResource("FoodMaterial2")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

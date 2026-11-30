@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://dbvbbp8hyfs4f"]
+
+[ext_resource type="Texture2D" uid="uid://blusc0k45kqx6" path="res://Level3/assets/child playing/2 boys 1 girl playing/west/frame_000.png" id="f0"]
+[ext_resource type="Texture2D" uid="uid://blnhss3g73mle" path="res://Level3/assets/child playing/2 boys 1 girl playing/west/frame_001.png" id="f1"]
+[ext_resource type="Texture2D" uid="uid://ylitetwbrc76" path="res://Level3/assets/child playing/2 boys 1 girl playing/west/frame_002.png" id="f2"]
+[ext_resource type="Texture2D" uid="uid://bmfq61u45befm" path="res://Level3/assets/child playing/2 boys 1 girl playing/west/frame_003.png" id="f3"]
+[ext_resource type="Texture2D" uid="uid://n6f3aysofdat" path="res://Level3/assets/child playing/2 boys 1 girl playing/west/frame_004.png" id="f4"]
+[ext_resource type="Texture2D" uid="uid://tp8me465qsue" path="res://Level3/assets/child playing/2 boys 1 girl playing/west/frame_005.png" id="f5"]
+[ext_resource type="Texture2D" uid="uid://dmddyy5y57k7l" path="res://Level3/assets/child playing/2 boys 1 girl playing/west/frame_006.png" id="f6"]
+[ext_resource type="Texture2D" uid="uid://d07eltg5d7xub" path="res://Level3/assets/child playing/2 boys 1 girl playing/west/frame_007.png" id="f7"]
+[ext_resource type="Texture2D" uid="uid://d2e8auykltdgt" path="res://Level3/assets/child playing/2 boys 1 girl playing/west/frame_008.png" id="f8"]
+[ext_resource type="Texture2D" uid="uid://c6k41ur2ft7cv" path="res://Level3/assets/child playing/2 boys 1 girl playing/west/frame_009.png" id="f9"]
+[ext_resource type="Texture2D" uid="uid://devyva2gvfqaq" path="res://Level3/assets/child playing/2 boys 1 girl playing/west/frame_010.png" id="f10"]
+[ext_resource type="Texture2D" uid="uid://cfl3mfxonp65m" path="res://Level3/assets/child playing/2 boys 1 girl playing/west/frame_011.png" id="f11"]
+[ext_resource type="Texture2D" uid="uid://r071amjowyux" path="res://Level3/assets/child playing/2 boys 1 girl playing/west/frame_012.png" id="f12"]
+
+[sub_resource type="AtlasTexture" id="Crop0"]
+atlas = ExtResource("f0")
+region = Rect2(20, 34, 89, 59)
+
+[sub_resource type="AtlasTexture" id="Crop1"]
+atlas = ExtResource("f1")
+region = Rect2(20, 34, 89, 59)
+
+[sub_resource type="AtlasTexture" id="Crop2"]
+atlas = ExtResource("f2")
+region = Rect2(20, 34, 89, 59)
+
+[sub_resource type="AtlasTexture" id="Crop3"]
+atlas = ExtResource("f3")
+region = Rect2(20, 34, 89, 59)
+
+[sub_resource type="AtlasTexture" id="Crop4"]
+atlas = ExtResource("f4")
+region = Rect2(20, 34, 89, 59)
+
+[sub_resource type="AtlasTexture" id="Crop5"]
+atlas = ExtResource("f5")
+region = Rect2(20, 34, 89, 59)
+
+[sub_resource type="AtlasTexture" id="Crop6"]
+atlas = ExtResource("f6")
+region = Rect2(20, 34, 89, 59)
+
+[sub_resource type="AtlasTexture" id="Crop7"]
+atlas = ExtResource("f7")
+region = Rect2(20, 34, 89, 59)
+
+[sub_resource type="AtlasTexture" id="Crop8"]
+atlas = ExtResource("f8")
+region = Rect2(20, 34, 89, 59)
+
+[sub_resource type="AtlasTexture" id="Crop9"]
+atlas = ExtResource("f9")
+region = Rect2(20, 34, 89, 59)
+
+[sub_resource type="AtlasTexture" id="Crop10"]
+atlas = ExtResource("f10")
+region = Rect2(20, 34, 89, 59)
+
+[sub_resource type="AtlasTexture" id="Crop11"]
+atlas = ExtResource("f11")
+region = Rect2(20, 34, 89, 59)
+
+[sub_resource type="AtlasTexture" id="Crop12"]
+atlas = ExtResource("f12")
+region = Rect2(20, 34, 89, 59)
+
+[sub_resource type="SpriteFrames" id="PlayingFrames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Crop0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Crop1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Crop2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Crop3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Crop4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Crop5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Crop6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Crop7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Crop8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Crop9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Crop10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Crop11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Crop12")
+}],
+"loop": 1,
+"name": &"playing",
+"speed": 8.0
+}]
+
+[node name="PlayingChildren" type="Node2D" unique_id=952662592 groups=["level3_playing_groups"]]
+metadata/child_reference_height = 59.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1976706191]
+texture_filter = 1
+scale = Vector2(1.0847458, 1.0847458)
+sprite_frames = SubResource("PlayingFrames")
+animation = &"playing"
+autoplay = "playing"
+offset = Vector2(0, -29.5)

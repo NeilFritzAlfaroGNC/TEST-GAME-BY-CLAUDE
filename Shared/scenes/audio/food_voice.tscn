@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c0qkmlogkrycw"]
+
+[ext_resource type="Script" uid="uid://1o1ugm4reskv" path="res://Shared/scripts/audio/food_voice.gd" id="voice"]
+
+[node name="FoodVoice" type="AudioStreamPlayer" unique_id=1070857302]
+process_mode = 3
+volume_db = -3.0
+script = ExtResource("voice")

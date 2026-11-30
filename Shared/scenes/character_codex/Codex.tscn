@@ -1,0 +1,2023 @@
+[gd_scene format=3 uid="uid://c63hlki0wa3kq"]
+
+[ext_resource type="Script" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="NavigationFeedback"]
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Back_to_Map1.png" id="NavTextureBack"]
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Profile.png" id="NavTextureProfile"]
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Codex1.png" id="NavTextureCodex"]
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Shop.png" id="NavTextureShop"]
+
+[ext_resource type="Script" uid="uid://d18gboyj8gu6q" path="res://Shared/scripts/character_codex/CodexPanel.gd" id="2_w2clx"]
+[ext_resource type="Texture2D" uid="uid://bx451x42im7us" path="res://Shared/assets/Token/frame_000.png" id="3_56c1j"]
+[ext_resource type="Resource" uid="uid://crl8bqp64od6o" path="res://data/codex/character_codex_database.tres" id="3_mrk7v"]
+[ext_resource type="Texture2D" uid="uid://diycybbxypgm2" path="res://Shared/assets/Token/frame_001.png" id="4_i1hnd"]
+[ext_resource type="Script" uid="uid://0iyra0hoevr4" path="res://Shared/scripts/character_codex/CodexTokenEntry.gd" id="4_vvqa3"]
+[ext_resource type="Resource" uid="uid://3cv77x31dtco" path="res://data/tokens/soda_enemy_token.tres" id="5_1brbk"]
+[ext_resource type="Texture2D" uid="uid://d1g4jxho88awq" path="res://Shared/assets/Token/frame_002.png" id="5_cq1mr"]
+[ext_resource type="Resource" uid="uid://bugrmmdqgudk3" path="res://data/tokens/donut_enemy_token.tres" id="6_j58rl"]
+[ext_resource type="Texture2D" uid="uid://1cugof5btnl5" path="res://Shared/assets/Token/frame_003.png" id="6_k7qdd"]
+[ext_resource type="Texture2D" uid="uid://buj4p0pxr37uu" path="res://Shared/assets/Token/frame_004.png" id="7_5mtg3"]
+[ext_resource type="Resource" uid="uid://ca3ugh8m07vhp" path="res://data/tokens/fries_enemy_token.tres" id="7_phlkq"]
+[ext_resource type="Resource" uid="uid://dl82536c16iyt" path="res://data/tokens/pizza_enemy_token.tres" id="8_clsr4"]
+[ext_resource type="Texture2D" uid="uid://cn4yunriwyqi1" path="res://Shared/assets/Token/frame_005.png" id="8_ifg86"]
+[ext_resource type="Texture2D" uid="uid://mwvisqoex72g" path="res://Shared/assets/Token/frame_006.png" id="9_hpc60"]
+[ext_resource type="Texture2D" uid="uid://4u658l3c1eev" path="res://Shared/assets/Token/frame_007.png" id="10_brguf"]
+[ext_resource type="Texture2D" uid="uid://cfpsbr33c6tx2" path="res://Shared/assets/Token/frame_008.png" id="11_84ir2"]
+[ext_resource type="Texture2D" uid="uid://bjk2jwrmgulwq" path="res://Shared/assets/Character Background/file_00000000e78c821197725c919b20c3da.png" id="CharacterBackgroundArt"]
+[ext_resource type="Texture2D" uid="uid://d173htbdwrlgx" path="res://Shared/assets/UI/Buttons/CODEX.png" id="CodexHeaderArt"]
+[ext_resource type="Script" uid="uid://doki4xou50cwu" path="res://Shared/scripts/character_codex/codex_screen.gd" id="codex_screen"]
+[ext_resource type="Script" uid="uid://btedhtm44u2qe" path="res://Shared/scripts/codex/CodexEntrySlot.gd" id="Edit40_85_1_slot"]
+[ext_resource type="Script" uid="uid://bk1npqp5cd5mm" path="res://Shared/scripts/ui/editable_scene_scroll.gd" id="EditableScroll"]
+[ext_resource type="Texture2D" uid="uid://b8c65mhs0lprf" path="res://Shared/assets/UI/Buttons/Entry_Details.png" id="EntryDetailsArt"]
+[ext_resource type="Theme" uid="uid://bjcg2cosadjdj" path="res://data/ui/shared_menu_theme.tres" id="SharedMenuTheme"]
+
+[sub_resource type="AtlasTexture" id="NavArtBack"]
+atlas = ExtResource("NavTextureBack")
+region = Rect2(3, 5, 101, 27)
+
+[sub_resource type="AtlasTexture" id="NavArtProfile"]
+atlas = ExtResource("NavTextureProfile")
+region = Rect2(3, 3, 97, 28)
+
+[sub_resource type="AtlasTexture" id="NavArtCodex"]
+atlas = ExtResource("NavTextureCodex")
+region = Rect2(3, 2, 97, 29)
+
+[sub_resource type="AtlasTexture" id="NavArtShop"]
+atlas = ExtResource("NavTextureShop")
+region = Rect2(5, 3, 93, 28)
+
+[sub_resource type="SpriteFrames" id="CoinFrames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_56c1j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_i1hnd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_cq1mr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_k7qdd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_5mtg3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ifg86")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_hpc60")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_brguf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_84ir2")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 10.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wa08a"]
+bg_color = Color(1, 0.9, 0.74, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.58, 0.34, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_preview_placeholder"]
+
+[sub_resource type="StyleBoxFlat" id="Edit29_41_sb_slot_normal"]
+bg_color = Color(0.702, 0.604, 0.447, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit29_41_sb_slot_pressed"]
+bg_color = Color(0.847, 0.741, 0.545, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.753, 0.29, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit29_41_sb_slot_hover"]
+bg_color = Color(0.776, 0.678, 0.518, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit29_41_sb_slot_disabled"]
+bg_color = Color(0.612, 0.529, 0.404, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.396, 0.282, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit29_41_sb_slot_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.816, 0.376, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Edit30_45_sb_slot_normal"]
+bg_color = Color(0.702, 0.604, 0.447, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit30_45_sb_slot_pressed"]
+bg_color = Color(0.847, 0.741, 0.545, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.753, 0.29, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit30_45_sb_slot_hover"]
+bg_color = Color(0.776, 0.678, 0.518, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit30_45_sb_slot_disabled"]
+bg_color = Color(0.612, 0.529, 0.404, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.396, 0.282, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit30_45_sb_slot_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.816, 0.376, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Edit31_49_sb_slot_normal"]
+bg_color = Color(0.702, 0.604, 0.447, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit31_49_sb_slot_pressed"]
+bg_color = Color(0.847, 0.741, 0.545, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.753, 0.29, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit31_49_sb_slot_hover"]
+bg_color = Color(0.776, 0.678, 0.518, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit31_49_sb_slot_disabled"]
+bg_color = Color(0.612, 0.529, 0.404, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.396, 0.282, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit31_49_sb_slot_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.816, 0.376, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Edit32_53_sb_slot_normal"]
+bg_color = Color(0.702, 0.604, 0.447, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit32_53_sb_slot_pressed"]
+bg_color = Color(0.847, 0.741, 0.545, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.753, 0.29, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit32_53_sb_slot_hover"]
+bg_color = Color(0.776, 0.678, 0.518, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit32_53_sb_slot_disabled"]
+bg_color = Color(0.612, 0.529, 0.404, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.396, 0.282, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit32_53_sb_slot_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.816, 0.376, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Edit33_57_sb_slot_normal"]
+bg_color = Color(0.702, 0.604, 0.447, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit33_57_sb_slot_pressed"]
+bg_color = Color(0.847, 0.741, 0.545, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.753, 0.29, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit33_57_sb_slot_hover"]
+bg_color = Color(0.776, 0.678, 0.518, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit33_57_sb_slot_disabled"]
+bg_color = Color(0.612, 0.529, 0.404, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.396, 0.282, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit33_57_sb_slot_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.816, 0.376, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Edit34_61_sb_slot_normal"]
+bg_color = Color(0.702, 0.604, 0.447, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit34_61_sb_slot_pressed"]
+bg_color = Color(0.847, 0.741, 0.545, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.753, 0.29, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit34_61_sb_slot_hover"]
+bg_color = Color(0.776, 0.678, 0.518, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit34_61_sb_slot_disabled"]
+bg_color = Color(0.612, 0.529, 0.404, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.396, 0.282, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit34_61_sb_slot_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.816, 0.376, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Edit35_65_sb_slot_normal"]
+bg_color = Color(0.702, 0.604, 0.447, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit35_65_sb_slot_pressed"]
+bg_color = Color(0.847, 0.741, 0.545, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.753, 0.29, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit35_65_sb_slot_hover"]
+bg_color = Color(0.776, 0.678, 0.518, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit35_65_sb_slot_disabled"]
+bg_color = Color(0.612, 0.529, 0.404, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.396, 0.282, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit35_65_sb_slot_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.816, 0.376, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Edit36_69_sb_slot_normal"]
+bg_color = Color(0.702, 0.604, 0.447, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit36_69_sb_slot_pressed"]
+bg_color = Color(0.847, 0.741, 0.545, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.753, 0.29, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit36_69_sb_slot_hover"]
+bg_color = Color(0.776, 0.678, 0.518, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit36_69_sb_slot_disabled"]
+bg_color = Color(0.612, 0.529, 0.404, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.396, 0.282, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit36_69_sb_slot_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.816, 0.376, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Edit37_73_sb_slot_normal"]
+bg_color = Color(0.702, 0.604, 0.447, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit37_73_sb_slot_pressed"]
+bg_color = Color(0.847, 0.741, 0.545, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.753, 0.29, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit37_73_sb_slot_hover"]
+bg_color = Color(0.776, 0.678, 0.518, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit37_73_sb_slot_disabled"]
+bg_color = Color(0.612, 0.529, 0.404, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.396, 0.282, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit37_73_sb_slot_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.816, 0.376, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Edit38_77_sb_slot_normal"]
+bg_color = Color(0.702, 0.604, 0.447, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit38_77_sb_slot_pressed"]
+bg_color = Color(0.847, 0.741, 0.545, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.753, 0.29, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit38_77_sb_slot_hover"]
+bg_color = Color(0.776, 0.678, 0.518, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit38_77_sb_slot_disabled"]
+bg_color = Color(0.612, 0.529, 0.404, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.396, 0.282, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit38_77_sb_slot_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.816, 0.376, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Edit39_81_sb_slot_normal"]
+bg_color = Color(0.702, 0.604, 0.447, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit39_81_sb_slot_pressed"]
+bg_color = Color(0.847, 0.741, 0.545, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.753, 0.29, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit39_81_sb_slot_hover"]
+bg_color = Color(0.776, 0.678, 0.518, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit39_81_sb_slot_disabled"]
+bg_color = Color(0.612, 0.529, 0.404, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.396, 0.282, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit39_81_sb_slot_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.816, 0.376, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="Edit40_85_sb_slot_normal"]
+bg_color = Color(0.702, 0.604, 0.447, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit40_85_sb_slot_pressed"]
+bg_color = Color(0.847, 0.741, 0.545, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.753, 0.29, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit40_85_sb_slot_hover"]
+bg_color = Color(0.776, 0.678, 0.518, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.541, 0.447, 0.314, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit40_85_sb_slot_disabled"]
+bg_color = Color(0.612, 0.529, 0.404, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.478, 0.396, 0.282, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="Edit40_85_sb_slot_focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.941, 0.816, 0.376, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="Codex" type="Control" unique_id=1698712630]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("SharedMenuTheme")
+script = ExtResource("codex_screen")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1910723932]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("CharacterBackgroundArt")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Header" type="Control" parent="." unique_id=1948621282]
+anchors_preset = 0
+offset_right = 956.0
+offset_bottom = 52.0
+mouse_filter = 2
+
+[node name="Brand" type="Label" parent="Header" unique_id=103901587]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 146.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 0.99, 0.92, 1)
+theme_override_font_sizes/font_size = 16
+text = "FOOD HEROES"
+vertical_alignment = 1
+
+[node name="CodexTitle" type="Sprite2D" parent="Header" unique_id=591579975]
+texture_filter = 1
+position = Vector2(478, 37.75)
+scale = Vector2(2.101136, 2.15)
+texture = ExtResource("CodexHeaderArt")
+
+[node name="Wallet" type="Panel" parent="Header" unique_id=168751364]
+layout_mode = 0
+offset_left = 790.0
+offset_top = 10.0
+offset_right = 944.0
+offset_bottom = 48.0
+
+[node name="Coins" type="Label" parent="Header/Wallet" unique_id=22745654]
+layout_mode = 0
+offset_left = 38.0
+offset_right = 154.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinIcon" type="Control" parent="Header/Wallet" unique_id=39788877]
+custom_minimum_size = Vector2(40, 40)
+anchors_preset = 0
+offset_left = 2.0
+offset_top = -1.0
+offset_right = 42.0
+offset_bottom = 39.0
+mouse_filter = 2
+
+[node name="Animation" type="AnimatedSprite2D" parent="Header/Wallet/CoinIcon" unique_id=1783850775]
+texture_filter = 1
+position = Vector2(20, 20)
+scale = Vector2(0.27, 0.27)
+sprite_frames = SubResource("CoinFrames")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Status" type="Label" parent="." unique_id=1269734464]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 385.0
+offset_right = 944.0
+offset_bottom = 398.0
+theme_override_colors/font_color = Color(1, 0.99, 0.92, 1)
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="." unique_id=1415286748]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 12.0
+offset_top = 400.0
+offset_right = 236.0
+offset_bottom = 434.0
+
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+accessibility_name = "Back to Map"
+mouse_default_cursor_shape = 2
+[node name="Navigation" type="Control" parent="." unique_id=588185332]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_left = 248.0
+offset_top = 400.0
+offset_right = 944.0
+offset_bottom = 436.0
+mouse_filter = 1
+metadata/editable_original_container = "HBoxContainer"
+metadata/editable_baked_size = Vector2(696, 36)
+
+[node name="Profile" type="Button" parent="Navigation" unique_id=1701006450]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_right = 225.0
+offset_bottom = 36.0
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+accessibility_name = "Profile"
+mouse_default_cursor_shape = 2
+[node name="Codex" type="Button" parent="Navigation" unique_id=1205042211]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 235.0
+offset_right = 460.0
+offset_bottom = 36.0
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+button_pressed = true
+
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+accessibility_name = "Codex"
+mouse_default_cursor_shape = 2
+[node name="Shop" type="Button" parent="Navigation" unique_id=593699562]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 470.0
+offset_right = 696.0
+offset_bottom = 36.0
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+accessibility_name = "Shop"
+mouse_default_cursor_shape = 2
+[node name="Codex" type="Panel" parent="." unique_id=1624892434]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 60.0
+offset_right = 944.0
+offset_bottom = 384.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wa08a")
+script = ExtResource("2_w2clx")
+database = ExtResource("3_mrk7v")
+codex_entries = Array[ExtResource("4_vvqa3")]([ExtResource("5_1brbk"), ExtResource("6_j58rl"), ExtResource("7_phlkq"), ExtResource("8_clsr4")])
+
+[node name="Details" type="Panel" parent="Codex" unique_id=1074153579]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 16.0
+offset_right = 916.0
+offset_bottom = 298.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wa08a")
+
+[node name="EntryDetails" type="Sprite2D" parent="Codex/Details" unique_id=1245306444]
+texture_filter = 1
+position = Vector2(65, 20)
+texture = ExtResource("EntryDetailsArt")
+
+[node name="Scroll" type="Control" parent="Codex/Details" unique_id=316524663]
+clip_contents = true
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 480.0
+offset_bottom = 265.0
+mouse_filter = 1
+script = ExtResource("EditableScroll")
+metadata/editable_scroll_horizontal_mode = 0
+metadata/editable_scroll_vertical_mode = 1
+metadata/editable_original_container = "ScrollContainer"
+metadata/editable_baked_size = Vector2(464, 217)
+
+[node name="Content" type="Control" parent="Codex/Details/Scroll" unique_id=155903913]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_right = 450.0
+offset_bottom = 227.0
+size_flags_horizontal = 3
+mouse_filter = 1
+metadata/editable_original_container = "VBoxContainer"
+metadata/editable_baked_size = Vector2(420, 227)
+
+[node name="Name" type="Label" parent="Codex/Details/Scroll/Content" unique_id=1607718798]
+layout_mode = 0
+offset_right = 450.0
+offset_bottom = 37.0
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+
+[node name="AnimationTitle" type="Label" parent="Codex/Details/Scroll/Content" unique_id=729535879]
+visible = false
+layout_mode = 0
+offset_right = 17.0
+offset_bottom = 29.0
+theme_override_colors/font_color = Color(0.3, 0.18, 0.1, 1)
+horizontal_alignment = 1
+
+[node name="Art" type="TextureRect" parent="Codex/Details/Scroll/Content" unique_id=196704436]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 45.0
+offset_right = 289.0
+offset_bottom = 145.0
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Preview" type="AnimatedSprite2D" parent="Codex/Details/Scroll/Content/Art" unique_id=1107987698]
+visible = false
+texture_filter = 1
+position = Vector2(64, 50)
+sprite_frames = SubResource("SpriteFrames_preview_placeholder")
+
+[node name="Stats" type="Label" parent="Codex/Details/Scroll/Content" unique_id=1420820891]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_top = 153.0
+offset_right = 450.0
+offset_bottom = 182.0
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="Codex/Details/Scroll/Content" unique_id=44731682]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_top = 190.0
+offset_right = 450.0
+offset_bottom = 219.0
+autowrap_mode = 3
+
+[node name="Animations" type="Control" parent="Codex/Details/Scroll/Content" unique_id=356806507]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_top = 227.0
+offset_right = 450.0
+offset_bottom = 227.0
+mouse_filter = 1
+metadata/editable_original_container = "VBoxContainer"
+metadata/editable_baked_size = Vector2(0, 0)
+
+[node name="Heading" type="Label" parent="Codex/Details/Scroll/Content/Animations" unique_id=251869555]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 24.0
+text = "Animation Tokens"
+
+[node name="Tokens" type="Control" parent="Codex/Details/Scroll/Content/Animations" unique_id=1871170580]
+anchors_preset = 0
+offset_top = 32.0
+offset_right = 400.0
+offset_bottom = 80.0
+mouse_filter = 1
+
+[node name="AnimationArrows" type="Control" parent="Codex/Details/Scroll/Content" unique_id=126909677]
+anchors_preset = 0
+offset_right = 400.0
+offset_bottom = 26.0
+mouse_filter = 1
+
+[node name="Previous" type="Button" parent="Codex/Details/Scroll/Content/AnimationArrows" unique_id=747478233]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 156.0
+offset_right = 192.0
+offset_bottom = 26.0
+tooltip_text = "Previous animation"
+text = "‹"
+
+[node name="Next" type="Button" parent="Codex/Details/Scroll/Content/AnimationArrows" unique_id=1307295084]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 208.0
+offset_right = 244.0
+offset_bottom = 26.0
+tooltip_text = "Next animation"
+text = "›"
+
+[node name="Title" type="Label" parent="Codex" unique_id=1091728520]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 400.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.3, 0.18, 0.1, 1)
+theme_override_font_sizes/font_size = 20
+text = "CODEX"
+
+[node name="Tabs" type="Control" parent="Codex" unique_id=1702449665]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 50.0
+offset_right = 400.0
+offset_bottom = 83.0
+mouse_filter = 1
+metadata/editable_original_container = "HBoxContainer"
+metadata/editable_baked_size = Vector2(384, 33)
+
+[node name="Tab0" type="Button" parent="Codex/Tabs" unique_id=568748940]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_right = 124.0
+offset_bottom = 33.0
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Healthy Foods"
+
+[node name="Tab1" type="Button" parent="Codex/Tabs" unique_id=1354476629]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 130.0
+offset_right = 254.0
+offset_bottom = 33.0
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Junk Enemies"
+
+[node name="Tab2" type="Button" parent="Codex/Tabs" unique_id=1181188392]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 260.0
+offset_right = 384.0
+offset_bottom = 33.0
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Children"
+
+[node name="Grid" type="Control" parent="Codex" unique_id=1664255005]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 97.0
+offset_right = 400.0
+offset_bottom = 260.0
+mouse_filter = 1
+metadata/editable_original_container = "GridContainer"
+metadata/editable_baked_size = Vector2(384, 163)
+
+[node name="Token01" type="Button" parent="Codex/Grid" unique_id=1308949297]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("Edit29_41_sb_slot_normal")
+theme_override_styles/pressed = SubResource("Edit29_41_sb_slot_pressed")
+theme_override_styles/hover = SubResource("Edit29_41_sb_slot_hover")
+theme_override_styles/disabled = SubResource("Edit29_41_sb_slot_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+script = ExtResource("Edit40_85_1_slot")
+show_entry_name = false
+
+[node name="Icon" type="TextureRect" parent="Codex/Grid/Token01" unique_id=219972616]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockedMark" type="Label" parent="Codex/Grid/Token01" unique_id=1415554306]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.937, 0.898, 0.816, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Codex/Grid/Token01" unique_id=866958498]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.235, 0.165, 0.086, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Token02" type="Button" parent="Codex/Grid" unique_id=423368662]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 60.0
+offset_right = 108.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("Edit30_45_sb_slot_normal")
+theme_override_styles/pressed = SubResource("Edit30_45_sb_slot_pressed")
+theme_override_styles/hover = SubResource("Edit30_45_sb_slot_hover")
+theme_override_styles/disabled = SubResource("Edit30_45_sb_slot_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+script = ExtResource("Edit40_85_1_slot")
+show_entry_name = false
+
+[node name="Icon" type="TextureRect" parent="Codex/Grid/Token02" unique_id=794390445]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockedMark" type="Label" parent="Codex/Grid/Token02" unique_id=71595079]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.937, 0.898, 0.816, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Codex/Grid/Token02" unique_id=1831985028]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.235, 0.165, 0.086, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Token03" type="Button" parent="Codex/Grid" unique_id=167986592]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 120.0
+offset_right = 168.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("Edit31_49_sb_slot_normal")
+theme_override_styles/pressed = SubResource("Edit31_49_sb_slot_pressed")
+theme_override_styles/hover = SubResource("Edit31_49_sb_slot_hover")
+theme_override_styles/disabled = SubResource("Edit31_49_sb_slot_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+script = ExtResource("Edit40_85_1_slot")
+show_entry_name = false
+
+[node name="Icon" type="TextureRect" parent="Codex/Grid/Token03" unique_id=1833964372]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockedMark" type="Label" parent="Codex/Grid/Token03" unique_id=1426687413]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.937, 0.898, 0.816, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Codex/Grid/Token03" unique_id=1016035241]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.235, 0.165, 0.086, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Token04" type="Button" parent="Codex/Grid" unique_id=537663950]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 180.0
+offset_right = 228.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("Edit32_53_sb_slot_normal")
+theme_override_styles/pressed = SubResource("Edit32_53_sb_slot_pressed")
+theme_override_styles/hover = SubResource("Edit32_53_sb_slot_hover")
+theme_override_styles/disabled = SubResource("Edit32_53_sb_slot_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+script = ExtResource("Edit40_85_1_slot")
+show_entry_name = false
+
+[node name="Icon" type="TextureRect" parent="Codex/Grid/Token04" unique_id=719243747]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockedMark" type="Label" parent="Codex/Grid/Token04" unique_id=413032962]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.937, 0.898, 0.816, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Codex/Grid/Token04" unique_id=1648292354]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.235, 0.165, 0.086, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Token05" type="Button" parent="Codex/Grid" unique_id=1478248570]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 240.0
+offset_right = 288.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("Edit33_57_sb_slot_normal")
+theme_override_styles/pressed = SubResource("Edit33_57_sb_slot_pressed")
+theme_override_styles/hover = SubResource("Edit33_57_sb_slot_hover")
+theme_override_styles/disabled = SubResource("Edit33_57_sb_slot_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+script = ExtResource("Edit40_85_1_slot")
+show_entry_name = false
+
+[node name="Icon" type="TextureRect" parent="Codex/Grid/Token05" unique_id=888711897]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockedMark" type="Label" parent="Codex/Grid/Token05" unique_id=430377676]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.937, 0.898, 0.816, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Codex/Grid/Token05" unique_id=562957713]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.235, 0.165, 0.086, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Token06" type="Button" parent="Codex/Grid" unique_id=1759258372]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 300.0
+offset_right = 348.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("Edit34_61_sb_slot_normal")
+theme_override_styles/pressed = SubResource("Edit34_61_sb_slot_pressed")
+theme_override_styles/hover = SubResource("Edit34_61_sb_slot_hover")
+theme_override_styles/disabled = SubResource("Edit34_61_sb_slot_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+script = ExtResource("Edit40_85_1_slot")
+show_entry_name = false
+
+[node name="Icon" type="TextureRect" parent="Codex/Grid/Token06" unique_id=1272847069]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockedMark" type="Label" parent="Codex/Grid/Token06" unique_id=713580888]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.937, 0.898, 0.816, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Codex/Grid/Token06" unique_id=1115577715]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.235, 0.165, 0.086, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Token07" type="Button" parent="Codex/Grid" unique_id=1090313240]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_top = 60.0
+offset_right = 48.0
+offset_bottom = 108.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("Edit35_65_sb_slot_normal")
+theme_override_styles/pressed = SubResource("Edit35_65_sb_slot_pressed")
+theme_override_styles/hover = SubResource("Edit35_65_sb_slot_hover")
+theme_override_styles/disabled = SubResource("Edit35_65_sb_slot_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+script = ExtResource("Edit40_85_1_slot")
+show_entry_name = false
+
+[node name="Icon" type="TextureRect" parent="Codex/Grid/Token07" unique_id=1655952577]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockedMark" type="Label" parent="Codex/Grid/Token07" unique_id=866500720]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.937, 0.898, 0.816, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Codex/Grid/Token07" unique_id=12978552]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.235, 0.165, 0.086, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Token08" type="Button" parent="Codex/Grid" unique_id=2150527]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 60.0
+offset_top = 60.0
+offset_right = 108.0
+offset_bottom = 108.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("Edit36_69_sb_slot_normal")
+theme_override_styles/pressed = SubResource("Edit36_69_sb_slot_pressed")
+theme_override_styles/hover = SubResource("Edit36_69_sb_slot_hover")
+theme_override_styles/disabled = SubResource("Edit36_69_sb_slot_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+script = ExtResource("Edit40_85_1_slot")
+show_entry_name = false
+
+[node name="Icon" type="TextureRect" parent="Codex/Grid/Token08" unique_id=537436005]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockedMark" type="Label" parent="Codex/Grid/Token08" unique_id=1774627246]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.937, 0.898, 0.816, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Codex/Grid/Token08" unique_id=454512703]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.235, 0.165, 0.086, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Token09" type="Button" parent="Codex/Grid" unique_id=422115148]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 120.0
+offset_top = 60.0
+offset_right = 168.0
+offset_bottom = 108.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("Edit37_73_sb_slot_normal")
+theme_override_styles/pressed = SubResource("Edit37_73_sb_slot_pressed")
+theme_override_styles/hover = SubResource("Edit37_73_sb_slot_hover")
+theme_override_styles/disabled = SubResource("Edit37_73_sb_slot_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+script = ExtResource("Edit40_85_1_slot")
+show_entry_name = false
+
+[node name="Icon" type="TextureRect" parent="Codex/Grid/Token09" unique_id=313904654]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockedMark" type="Label" parent="Codex/Grid/Token09" unique_id=548172007]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.937, 0.898, 0.816, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Codex/Grid/Token09" unique_id=781755025]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.235, 0.165, 0.086, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Token10" type="Button" parent="Codex/Grid" unique_id=611815542]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 180.0
+offset_top = 60.0
+offset_right = 228.0
+offset_bottom = 108.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("Edit38_77_sb_slot_normal")
+theme_override_styles/pressed = SubResource("Edit38_77_sb_slot_pressed")
+theme_override_styles/hover = SubResource("Edit38_77_sb_slot_hover")
+theme_override_styles/disabled = SubResource("Edit38_77_sb_slot_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+script = ExtResource("Edit40_85_1_slot")
+show_entry_name = false
+
+[node name="Icon" type="TextureRect" parent="Codex/Grid/Token10" unique_id=1383687707]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockedMark" type="Label" parent="Codex/Grid/Token10" unique_id=555993014]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.937, 0.898, 0.816, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Codex/Grid/Token10" unique_id=1127190573]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.235, 0.165, 0.086, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Token11" type="Button" parent="Codex/Grid" unique_id=1438419234]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 240.0
+offset_top = 60.0
+offset_right = 288.0
+offset_bottom = 108.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("Edit39_81_sb_slot_normal")
+theme_override_styles/pressed = SubResource("Edit39_81_sb_slot_pressed")
+theme_override_styles/hover = SubResource("Edit39_81_sb_slot_hover")
+theme_override_styles/disabled = SubResource("Edit39_81_sb_slot_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+script = ExtResource("Edit40_85_1_slot")
+show_entry_name = false
+
+[node name="Icon" type="TextureRect" parent="Codex/Grid/Token11" unique_id=1376997263]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockedMark" type="Label" parent="Codex/Grid/Token11" unique_id=1375999823]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.937, 0.898, 0.816, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Codex/Grid/Token11" unique_id=1199452435]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.235, 0.165, 0.086, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Token12" type="Button" parent="Codex/Grid" unique_id=1907858229]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 300.0
+offset_top = 60.0
+offset_right = 348.0
+offset_bottom = 108.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("Edit40_85_sb_slot_normal")
+theme_override_styles/pressed = SubResource("Edit40_85_sb_slot_pressed")
+theme_override_styles/hover = SubResource("Edit40_85_sb_slot_hover")
+theme_override_styles/disabled = SubResource("Edit40_85_sb_slot_disabled")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+script = ExtResource("Edit40_85_1_slot")
+show_entry_name = false
+
+[node name="Icon" type="TextureRect" parent="Codex/Grid/Token12" unique_id=1853009026]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LockedMark" type="Label" parent="Codex/Grid/Token12" unique_id=42353875]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.937, 0.898, 0.816, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Codex/Grid/Token12" unique_id=530731000]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.235, 0.165, 0.086, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Previous" type="Button" parent="Codex" unique_id=1446680506]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 16.0
+offset_top = 271.0
+offset_right = 66.0
+offset_bottom = 302.0
+text = "<"
+
+[node name="Next" type="Button" parent="Codex" unique_id=199989477]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+layout_mode = 0
+offset_left = 133.0
+offset_top = 271.0
+offset_right = 183.0
+offset_bottom = 302.0
+text = ">"
+
+[node name="Page" type="Label" parent="Codex" unique_id=163318722]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 274.0
+offset_right = 131.0
+offset_bottom = 302.0
+theme_override_colors/font_color = Color(0.3, 0.18, 0.1, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="ButtonImage" type="TextureRect" parent="Back"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NavArtBack")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("NavigationFeedback")
+
+[node name="ButtonImage" type="TextureRect" parent="Navigation/Profile"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NavArtProfile")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("NavigationFeedback")
+
+[node name="ButtonImage" type="TextureRect" parent="Navigation/Codex"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NavArtCodex")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("NavigationFeedback")
+
+[node name="ButtonImage" type="TextureRect" parent="Navigation/Shop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NavArtShop")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("NavigationFeedback")

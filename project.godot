@@ -11,16 +11,24 @@ config_version=5
 [application]
 
 config/name="Clean"
-run/main_scene="uid://uarop3lfytt6"
+run/main_scene="res://Shared/scenes/main_menu/launch_screen.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+ButtonFocusStyle="*res://Shared/scripts/ui/button_focus_style.gd"
+GameFont="*res://Shared/scripts/ui/game_font.gd"
+GameAudio="*res://Shared/scenes/audio/game_audio.tscn"
+DynamicResolutionController="*res://Shared/scenes/ui/dynamic_resolution_controller.tscn"
+ProgressManager="*res://Shared/scenes/progress/progress_manager.tscn"
+FoodVoice="*res://Shared/scenes/audio/food_voice.tscn"
 
 [display]
 
 window/size/viewport_width=956
 window/size/viewport_height=440
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [physics]
 
@@ -28,4 +36,5 @@ window/stretch/aspect="expand"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"

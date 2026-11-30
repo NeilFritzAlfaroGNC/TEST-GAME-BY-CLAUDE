@@ -1,0 +1,515 @@
+[gd_scene format=3 uid="uid://3h6ekunnpang"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/tofu.tscn" id="Food_tofu"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/shrimp.tscn" id="Food_shrimp"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/mungo_bean.tscn" id="Food_mungo_bean"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/crab.tscn" id="Food_crab"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/beefstake.tscn" id="Food_beefstake"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/strawberry.tscn" id="Food_strawberry"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/pineapple.tscn" id="Food_pineapple"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/eggplant.tscn" id="Food_eggplant"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/broccoli.tscn" id="Food_broccoli"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/avocado.tscn" id="Food_avocado"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/taro_root.tscn" id="Food_taro_root"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/sweet_potato.tscn" id="Food_sweet_potato"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/pancake.tscn" id="Food_pancake"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/noodle.tscn" id="Food_noodle"]
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/biscuit.tscn" id="Food_biscuit"]
+
+[ext_resource type="Script" uid="uid://3b4lvg0ugkjw" path="res://Level2/scripts/battle/level2_guess_food.gd" id="1_game"]
+[ext_resource type="Texture2D" uid="uid://d064wfyy7u8pm" path="res://Level2/assets/backgrounds/GNCI Canteen.png" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://icnb7tsv142l" path="res://Level2/assets/Input Box/go2.png" id="19_a1f3g"]
+[ext_resource type="Texture2D" uid="uid://b8eeii2p4gkxe" path="res://Level2/assets/Input Box/GO.png" id="20_yaw27"]
+[ext_resource type="Texture2D" uid="uid://c2k322qnybrn1" path="res://Level2/assets/Input Box/glow2.png" id="21_sawss"]
+[ext_resource type="Texture2D" uid="uid://cjdtv844yrhnb" path="res://Level2/assets/Input Box/GLOW.png" id="23_cnx41"]
+[ext_resource type="Texture2D" uid="uid://qrvreq1m0ytk" path="res://Level2/assets/Input Box/grow2.png" id="24_b6eq0"]
+[ext_resource type="Texture2D" uid="uid://bslthsqm0iaww" path="res://Level2/assets/Input Box/GROW.png" id="25_ogelm"]
+[ext_resource type="Texture2D" uid="uid://bnaly1uqsl2bk" path="res://Level2/assets/guess the food/new pixellab-Wide-horizontal-16-9-pixel-art-1794743188579.png" id="31_jo8kk"]
+[ext_resource type="Script" uid="uid://cl3x2oboyrisg" path="res://Level2/scripts/ui/category_drop_pop.gd" id="basket_pop"]
+[ext_resource type="Texture2D" uid="uid://cmllgnirmuhkg" path="res://Level2/assets/Input Box/glow1.png" id="card_glow"]
+[ext_resource type="Texture2D" uid="uid://mubs2qa2m7ey" path="res://Level2/assets/Input Box/go1.png" id="card_go"]
+[ext_resource type="Texture2D" uid="uid://38luj85v3h7r" path="res://Level2/assets/Input Box/grow1.png" id="card_grow"]
+[ext_resource type="PackedScene" uid="uid://ltajjbixojjy" path="res://Shared/scenes/foods/glow/apple.tscn" id="food_apple"]
+[ext_resource type="PackedScene" uid="uid://il8e6bk63bvh" path="res://Shared/scenes/foods/glow/banana.tscn" id="food_banana"]
+[ext_resource type="PackedScene" uid="uid://cwk6g10d2hdm8" path="res://Shared/scenes/foods/grow/bean.tscn" id="food_bean"]
+[ext_resource type="PackedScene" uid="uid://daoew0t5objo8" path="res://Shared/scenes/foods/go/bread.tscn" id="food_bread"]
+[ext_resource type="PackedScene" uid="uid://5nuryi7guh2r" path="res://Shared/scenes/foods/glow/carrot.tscn" id="food_carrot"]
+[ext_resource type="PackedScene" uid="uid://cco83kfmg8q8d" path="res://Shared/scenes/foods/grow/chicken.tscn" id="food_chicken"]
+[ext_resource type="PackedScene" uid="uid://c4gn225sfkvjr" path="res://Shared/scenes/foods/go/corn.tscn" id="food_corn"]
+[ext_resource type="PackedScene" uid="uid://b8sxped5gaefi" path="res://Shared/scenes/foods/grow/egg.tscn" id="food_egg"]
+[ext_resource type="PackedScene" uid="uid://bm3lqk76v7t4g" path="res://Shared/scenes/foods/grow/fish.tscn" id="food_fish"]
+[ext_resource type="PackedScene" uid="uid://1m3ty8vnn8yh" path="res://Shared/scenes/foods/glow/mango.tscn" id="food_mango"]
+[ext_resource type="PackedScene" uid="uid://1noynvkg3p2r" path="res://Shared/scenes/foods/grow/milk.tscn" id="food_milk"]
+[ext_resource type="PackedScene" uid="uid://cvcrk8qnu1wgn" path="res://Shared/scenes/foods/go/oats.tscn" id="food_oats"]
+[ext_resource type="PackedScene" uid="uid://xyv7qaxg47y3" path="res://Shared/scenes/foods/glow/papaya.tscn" id="food_papaya"]
+[ext_resource type="PackedScene" uid="uid://bv6f0mssw7358" path="res://Shared/scenes/foods/go/potato.tscn" id="food_potato"]
+[ext_resource type="PackedScene" uid="uid://bk68vb36vu0c6" path="res://Shared/scenes/foods/go/rice.tscn" id="food_rice"]
+[ext_resource type="Script" uid="uid://dciw84ymwe7es" path="res://Level2/scripts/tutorial/level2_tutorial.gd" id="level2_tutorial"]
+[ext_resource type="Script" uid="uid://dpdcmdidu1mpy" path="res://Shared/scripts/ui/battle_pause_controls.gd" id="pause_controller"]
+[ext_resource type="Script" uid="uid://jmt73tcvh7qp" path="res://Shared/scripts/ui/codex_token_drops.gd" id="TokenDrops"]
+
+[sub_resource type="StyleBoxTexture" id="FoodCardStyle"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("card_go")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxTexture" id="GlowCardStyle"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("card_glow")
+texture_margin_left = 36.0
+texture_margin_top = 36.0
+texture_margin_right = 36.0
+texture_margin_bottom = 36.0
+
+[sub_resource type="StyleBoxTexture" id="GrowCardStyle"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("card_grow")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="BasketStyle"]
+
+[sub_resource type="StyleBoxFlat" id="PauseButtonStyle"]
+bg_color = Color(0.09, 0.14, 0.13, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.57, 0.71, 0.65, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="PauseButtonHover"]
+bg_color = Color(0.19, 0.31, 0.25, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.74, 0.88, 0.7, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[node name="Level2Canteen" type="Control" unique_id=1050001622]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_game")
+food_scenes = Array[PackedScene]([ExtResource("food_bread"), ExtResource("food_corn"), ExtResource("food_oats"), ExtResource("food_potato"), ExtResource("food_rice"), ExtResource("food_apple"), ExtResource("food_banana"), ExtResource("food_carrot"), ExtResource("food_mango"), ExtResource("food_papaya"), ExtResource("food_bean"), ExtResource("food_chicken"), ExtResource("food_egg"), ExtResource("food_fish"), ExtResource("food_milk"), ExtResource("Food_biscuit"), ExtResource("Food_noodle"), ExtResource("Food_pancake"), ExtResource("Food_sweet_potato"), ExtResource("Food_taro_root"), ExtResource("Food_avocado"), ExtResource("Food_broccoli"), ExtResource("Food_eggplant"), ExtResource("Food_pineapple"), ExtResource("Food_strawberry"), ExtResource("Food_beefstake"), ExtResource("Food_crab"), ExtResource("Food_mungo_bean"), ExtResource("Food_shrimp"), ExtResource("Food_tofu")])
+canteen_background = ExtResource("2_background")
+save_progress_on_pass = true
+go_card_style = SubResource("FoodCardStyle")
+glow_card_style = SubResource("GlowCardStyle")
+grow_card_style = SubResource("GrowCardStyle")
+easy_time_limit = 60.0
+normal_questions = 12
+normal_minimum_correct = 7
+normal_two_stars = 9
+normal_three_stars = 11
+normal_time_limit = 45.0
+hard_questions = 15
+hard_minimum_correct = 10
+hard_two_stars = 12
+hard_three_stars = 14
+hard_time_limit = 30.0
+
+[node name="CodexTokenDrops" type="CanvasLayer" parent="." unique_id=796725769]
+layer = 30
+script = ExtResource("TokenDrops")
+drop_chance = 1.0
+
+[node name="Background" type="TextureRect" parent="." unique_id=1465685749]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="." unique_id=102958516]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.035, 0.08, 0.085, 0.79)
+
+[node name="Layout" type="Control" parent="." unique_id=627611402]
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/editable_original_container = "CenterContainer"
+metadata/editable_baked_size = Vector2(956, 440)
+
+[node name="Content" type="Control" parent="Layout" unique_id=1502387118]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_left = 202.0
+offset_top = 4.0
+offset_right = 754.0
+offset_bottom = 435.0
+mouse_filter = 2
+metadata/editable_original_container = "VBoxContainer"
+metadata/editable_baked_size = Vector2(552, 431)
+
+[node name="Title" type="TextureRect" parent="Layout/Content" unique_id=459931865]
+layout_mode = 0
+offset_right = 552.0
+offset_bottom = 71.0
+mouse_filter = 2
+texture = ExtResource("31_jo8kk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Status" type="Label" parent="Layout/Content" unique_id=1341166882]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 75.0
+offset_right = 552.0
+offset_bottom = 118.0
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+text = "Easy   •   Answered 0 / 10   •   Correct 0 / 6 to pass\nTime left  03:00"
+
+vertical_alignment = 1
+
+[node name="Question" type="Control" parent="Layout/Content" unique_id=755222227]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_top = 122.0
+offset_right = 552.0
+offset_bottom = 294.0
+mouse_filter = 2
+metadata/editable_original_container = "CenterContainer"
+metadata/editable_baked_size = Vector2(552, 172)
+
+[node name="FoodCard" type="Panel" parent="Layout/Content/Question" unique_id=573656423]
+unique_name_in_owner = true
+propagate_maximum_size = true
+layout_mode = 0
+offset_left = 123.0
+offset_right = 428.0
+offset_bottom = 172.0
+mouse_default_cursor_shape = 2
+theme_override_styles/panel = SubResource("FoodCardStyle")
+metadata/editable_original_container = "PanelContainer"
+metadata/editable_baked_size = Vector2(305, 172)
+
+[node name="FoodDisplay" type="Node2D" parent="Layout/Content/Question/FoodCard" unique_id=1149309346]
+unique_name_in_owner = true
+
+[node name="Result" type="Control" parent="Layout/Content/Question/FoodCard" unique_id=2022774987]
+unique_name_in_owner = true
+visible = false
+propagate_maximum_size = true
+anchors_preset = 0
+offset_right = 305.0
+offset_bottom = 172.0
+mouse_filter = 2
+metadata/editable_original_container = "VBoxContainer"
+metadata/editable_baked_size = Vector2(153, 132)
+
+[node name="ResultText" type="Label" parent="Layout/Content/Question/FoodCard/Result" unique_id=1161716747]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 305.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Retry" type="Button" parent="Layout/Content/Question/FoodCard/Result" unique_id=1599092613]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 92.5
+offset_top = 52.0
+offset_right = 212.5
+offset_bottom = 85.0
+size_flags_horizontal = 4
+text = "  Play again  "
+
+[node name="BackToMap" type="Button" parent="Layout/Content/Question/FoodCard/Result" unique_id=1438560260]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 76.0
+offset_top = 99.0
+offset_right = 229.0
+offset_bottom = 132.0
+size_flags_horizontal = 4
+text = "  Back to Level Map  "
+
+[node name="Feedback" type="Label" parent="Layout/Content" unique_id=220060]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 298.0
+offset_right = 552.0
+offset_bottom = 321.0
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="Baskets" type="Control" parent="Layout/Content" unique_id=1345437510]
+unique_name_in_owner = true
+propagate_maximum_size = true
+anchors_preset = 0
+offset_top = 323.0
+offset_right = 552.0
+offset_bottom = 431.0
+mouse_filter = 2
+metadata/editable_original_container = "HBoxContainer"
+metadata/editable_baked_size = Vector2(552, 108)
+
+[node name="GO" type="Panel" parent="Layout/Content/Baskets" unique_id=11354563]
+propagate_maximum_size = true
+layout_mode = 0
+offset_right = 176.0
+offset_bottom = 108.0
+theme_override_styles/panel = SubResource("BasketStyle")
+metadata/editable_original_container = "PanelContainer"
+metadata/editable_baked_size = Vector2(176, 108)
+
+[node name="Go2" type="TextureRect" parent="Layout/Content/Baskets/GO" unique_id=886901969]
+layout_mode = 0
+offset_right = 176.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("19_a1f3g")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Content" type="Control" parent="Layout/Content/Baskets/GO/Go2" unique_id=1888613134]
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = -14.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/editable_original_container = "VBoxContainer"
+metadata/editable_baked_size = Vector2(148, 88)
+
+[node name="Go" type="TextureRect" parent="Layout/Content/Baskets/GO/Go2/Content" unique_id=713045576]
+layout_mode = 0
+offset_top = 7.0
+offset_right = 148.0
+offset_bottom = 51.0
+mouse_filter = 2
+texture = ExtResource("20_yaw27")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("basket_pop")
+basket_path = NodePath("../../..")
+
+[node name="Description" type="Label" parent="Layout/Content/Baskets/GO/Go2/Content" unique_id=769989908]
+layout_mode = 0
+offset_top = 53.0
+offset_right = 148.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.06, 0.04, 0.02, 0.95)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+text = "Energy foods"
+horizontal_alignment = 1
+
+[node name="GLOW" type="Panel" parent="Layout/Content/Baskets" unique_id=246093796]
+propagate_maximum_size = true
+layout_mode = 0
+offset_left = 188.0
+offset_right = 364.0
+offset_bottom = 108.0
+theme_override_styles/panel = SubResource("BasketStyle")
+metadata/editable_original_container = "PanelContainer"
+metadata/editable_baked_size = Vector2(176, 108)
+
+[node name="Glow2" type="TextureRect" parent="Layout/Content/Baskets/GLOW" unique_id=588149915]
+layout_mode = 0
+offset_right = 176.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("21_sawss")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Content" type="Control" parent="Layout/Content/Baskets/GLOW/Glow2" unique_id=52962616]
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = -14.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/editable_original_container = "VBoxContainer"
+metadata/editable_baked_size = Vector2(148, 88)
+
+[node name="Glow" type="TextureRect" parent="Layout/Content/Baskets/GLOW/Glow2/Content" unique_id=574420238]
+layout_mode = 0
+offset_top = 7.0
+offset_right = 148.0
+offset_bottom = 51.0
+mouse_filter = 2
+texture = ExtResource("23_cnx41")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("basket_pop")
+basket_path = NodePath("../../..")
+
+[node name="Description" type="Label" parent="Layout/Content/Baskets/GLOW/Glow2/Content" unique_id=2115398039]
+layout_mode = 0
+offset_top = 53.0
+offset_right = 148.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.06, 0.04, 0.02, 0.95)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+text = "Protective foods"
+horizontal_alignment = 1
+
+[node name="GROW" type="Panel" parent="Layout/Content/Baskets" unique_id=140537628]
+propagate_maximum_size = true
+layout_mode = 0
+offset_left = 376.0
+offset_right = 552.0
+offset_bottom = 108.0
+theme_override_styles/panel = SubResource("BasketStyle")
+metadata/editable_original_container = "PanelContainer"
+metadata/editable_baked_size = Vector2(176, 108)
+
+[node name="Grow2" type="TextureRect" parent="Layout/Content/Baskets/GROW" unique_id=483729464]
+layout_mode = 0
+offset_right = 176.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("24_b6eq0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Content" type="Control" parent="Layout/Content/Baskets/GROW/Grow2" unique_id=752361820]
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = -14.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/editable_original_container = "VBoxContainer"
+metadata/editable_baked_size = Vector2(148, 88)
+
+[node name="Grow" type="TextureRect" parent="Layout/Content/Baskets/GROW/Grow2/Content" unique_id=487249199]
+layout_mode = 0
+offset_top = 7.0
+offset_right = 148.0
+offset_bottom = 51.0
+mouse_filter = 2
+texture = ExtResource("25_ogelm")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("basket_pop")
+basket_path = NodePath("../../..")
+
+[node name="Description" type="Label" parent="Layout/Content/Baskets/GROW/Grow2/Content" unique_id=247695665]
+layout_mode = 0
+offset_top = 53.0
+offset_right = 148.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.06, 0.04, 0.02, 0.95)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+text = "Body-building foods"
+horizontal_alignment = 1
+
+[node name="FeedbackTimer" type="Timer" parent="." unique_id=335037953]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="Level2Tutorial" type="Node" parent="." unique_id=145420153]
+process_mode = 3
+script = ExtResource("level2_tutorial")
+
+[node name="PauseControls" type="CanvasLayer" parent="." unique_id=1654861169]
+process_mode = 1
+layer = 1100
+script = ExtResource("pause_controller")
+tutorial_path = NodePath("../Level2Tutorial")
+running_property = &"running"
+
+[node name="PauseButton" type="Button" parent="PauseControls" unique_id=1895265075]
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+visible = false
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 100.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("PauseButtonStyle")
+theme_override_styles/pressed = SubResource("PauseButtonHover")
+theme_override_styles/hover = SubResource("PauseButtonHover")
+text = "PAUSE"
