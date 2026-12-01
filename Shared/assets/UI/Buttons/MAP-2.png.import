@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnssvlly17uu4"
-path="res://.godot/imported/MAP-2.png-9ddbda951d3ee462d3ed194a82f93d90.ctex"
+uid="uid://btmr0qrngrm8a"
+path="res://.godot/imported/Map-2.png-fc06ff479d52e3fc65398f1ad87bfb05.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Shared/assets/UI/Buttons/MAP-2.png"
-dest_files=["res://.godot/imported/MAP-2.png-9ddbda951d3ee462d3ed194a82f93d90.ctex"]
+source_file="res://Shared/assets/UI/Buttons/Map-2.png"
+dest_files=["res://.godot/imported/Map-2.png-fc06ff479d52e3fc65398f1ad87bfb05.ctex"]
 
 [params]
 

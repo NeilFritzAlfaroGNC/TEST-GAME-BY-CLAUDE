@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://h6e345vclr7k"
-path="res://.godot/imported/RETRY.png-1731af0105e2646e513bf229490a910a.ctex"
+uid="uid://33ybrhhd76ox"
+path="res://.godot/imported/Retry.png-5952d8d3ff800005b8235b55e1201e9d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Shared/assets/UI/Buttons/RETRY.png"
-dest_files=["res://.godot/imported/RETRY.png-1731af0105e2646e513bf229490a910a.ctex"]
+source_file="res://Shared/assets/UI/Buttons/Retry.png"
+dest_files=["res://.godot/imported/Retry.png-5952d8d3ff800005b8235b55e1201e9d.ctex"]
 
 [params]
 

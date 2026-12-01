@@ -433,10 +433,21 @@ func _refresh_hard_unlock() -> void:
 
 ### _update_difficulty_indicator: Updates difficulty indicator. Follow the statements below for the exact conditions and data changes.
 func _update_difficulty_indicator() -> void:
+	var selected: BaseButton = {
+		"easy": easy_button,
+		"normal": normal_button,
+		"hard": hard_button,
+		"endless": endless_button,
+	}.get(viewed_difficulty, easy_button)
+	### Follow the artwork's own offsets, which can differ from the clickable button rectangle.
+	var arrow: Label = $MenuPanel/DifficultyPanel/SelectionArrow
+	var image := selected.get_node_or_null(str(selected.name).trim_suffix("Button") + "Image") as TextureRect
+	var bounds := selected.get_rect()
+	if image != null:
+		bounds = Rect2(selected.position + image.position, image.size)
+	arrow.position = Vector2(bounds.position.x - arrow.size.x - 5.0, bounds.get_center().y - arrow.size.y * 0.5)
 	if easy_button is TextureButton:
-		var selected: BaseButton = {"easy": easy_button, "normal": normal_button, "hard": hard_button}[viewed_difficulty]
-		$MenuPanel/DifficultyPanel/SelectionArrow.position.y = selected.position.y
-		description_label.text = DESCRIPTIONS[viewed_difficulty]
+		description_label.text = DESCRIPTIONS.get(viewed_difficulty, "")
 		return
 	### Run _restore_original_styles( easy_button, easy_original_styles ). Arguments supply this call inputs; see the named function definition for its detailed behavior.
 	_restore_original_styles(
@@ -461,12 +472,7 @@ func _update_difficulty_indicator() -> void:
 
 	### Set description_label.text to DESCRIPTIONS[viewed_difficulty].
 	description_label.text = DESCRIPTIONS[viewed_difficulty]
-	### Local variable active_button starts as {"easy": easy_button, "normal": normal_button, "hard": hard_button}[viewed_difficulty].
-	var active_button: BaseButton = {"easy": easy_button, "normal": normal_button, "hard": hard_button}[viewed_difficulty]
-	### Set $MenuPanel/DifficultyPanel/SelectionArrow.position.y to active_button.position.y.
-	$MenuPanel/DifficultyPanel/SelectionArrow.position.y = active_button.position.y
-	### Run _apply_white_outline(active_button). Arguments supply this call inputs; see the named function definition for its detailed behavior.
-	_apply_white_outline(active_button)
+	_apply_white_outline(selected)
 
 	### Choose a branch by comparing viewed_difficulty with the patterns below; _ is the default pattern.
 	match viewed_difficulty:

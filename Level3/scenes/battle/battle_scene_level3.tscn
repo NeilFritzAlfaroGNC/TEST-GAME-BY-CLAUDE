@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://ckjnfgi4btsea"]
 
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/PAUSE-2.png" id="BattlePauseArt"]
+[ext_resource type="Script" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="BattlePauseFeedback"]
 [ext_resource type="PackedScene" path="res://Level3/scenes/foods/tofu_cafeteria.tscn" id="Food_tofu"]
 
 [ext_resource type="PackedScene" path="res://Level3/scenes/foods/shrimp_cafeteria.tscn" id="Food_shrimp"]
@@ -79,6 +81,11 @@
 [ext_resource type="PackedScene" path="res://Level3/scenes/foods/papaya_cafeteria.tscn" id="DifficultyFood12"]
 [ext_resource type="PackedScene" path="res://Level3/scenes/foods/potato_cafeteria.tscn" id="DifficultyFood13"]
 [ext_resource type="PackedScene" path="res://Level3/scenes/foods/rice_cafeteria.tscn" id="DifficultyFood14"]
+
+[sub_resource type="AtlasTexture" id="BattlePauseCrop"]
+atlas = ExtResource("BattlePauseArt")
+region = Rect2(3, 3, 97, 25)
+filter_clip = true
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7vi72"]
 animations = [{
@@ -240,7 +247,7 @@ texture = ExtResource("3_g7yoc")
 expand_mode = 1
 
 [node name="Conveyer Belt" type="AnimatedSprite2D" parent="." unique_id=218119524]
-position = Vector2(705, 411)
+position = Vector2(478, 411)
 scale = Vector2(0.14101124, 0.12086778)
 sprite_frames = SubResource("SpriteFrames_7vi72")
 animation = &"rotation"
@@ -248,10 +255,10 @@ autoplay = "rotation"
 frame = 7
 flip_h = true
 script = ExtResource("23_wse2v")
-queue_right_margin = 25.0
+queue_right_margin = 250.0
 
 [node name="FoodSpawn" type="Marker2D" parent="." unique_id=7442702]
-position = Vector2(468, 412)
+position = Vector2(241, 412)
 script = ExtResource("4_food_spawn")
 balance_nutrition_categories = true
 max_spawn_time = 3.0
@@ -356,11 +363,24 @@ offset_left = 12.0
 offset_top = 12.0
 offset_right = 100.0
 offset_bottom = 48.0
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("PauseButtonStyle")
-theme_override_styles/pressed = SubResource("PauseButtonHover")
-theme_override_styles/hover = SubResource("PauseButtonHover")
-text = "PAUSE"
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+accessibility_name = "Pause"
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+
+[node name="ButtonImage" type="TextureRect" parent="PauseControls/PauseButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("BattlePauseCrop")
+expand_mode = 1
+offset_top = 4.0
+offset_bottom = -4.0
+stretch_mode = 0
+script = ExtResource("BattlePauseFeedback")
 
 [node name="Level3HUD" type="CanvasLayer" parent="." unique_id=186019120]
 

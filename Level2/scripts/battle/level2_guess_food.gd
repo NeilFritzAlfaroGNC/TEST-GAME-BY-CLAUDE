@@ -8,6 +8,16 @@
 ### Inherit Control: this base supplies the node/resource behavior used by the script.
 extends Control
 
+### The same 15 foods use 85% of their original size on the conveyors.
+const SMALLER_FOODS = [
+	"avocado", "broccoli", "eggplant", "pineapple", "strawberry",
+	"beefstake", "crab", "mungo_bean", "shrimp", "tofu",
+	"biscuit", "noodle", "pancake", "sweet_potato", "taro_root",
+]
+
+func _food_size_factor() -> float:
+	return 0.85 if current_food.food_name in SMALLER_FOODS else 1.0
+
 ### Declare round_started, an event others may connect to. Declaring it does not emit it; .emit below sends the event.
 signal round_started
 ### Declare answer_classified(is_correct: bool), an event others may connect to. Declaring it does not emit it; .emit below sends the event.
@@ -374,7 +384,7 @@ func _next_question() -> void:
 	### Local variable longest_edge starts as the larger value from maxf(texture.get_width(), texture.get_height()).
 	var longest_edge := maxf(texture.get_width(), texture.get_height())
 	### Set current_food.scale to Vector2.ONE * (154.0 / longest_edge) (x and y coordinates).
-	current_food.scale = Vector2.ONE * (154.0 / longest_edge)
+	current_food.scale = Vector2.ONE * (154.0 * _food_size_factor() / longest_edge)
 	### Set current_food.offset to Vector2.ZERO (x and y coordinates).
 	current_food.offset = Vector2.ZERO
 	### Set current_food.centered to true (enabled/yes).
@@ -426,6 +436,9 @@ func _get_food_drag(_position: Vector2) -> Variant:
 	var preview := preview_root.get_node("FoodImage") as TextureRect
 	### Set preview.texture to _food_texture(current_food).
 	preview.texture = _food_texture(current_food)
+	var preview_center := preview.position + preview.size * 0.5
+	preview.size *= _food_size_factor()
+	preview.position = preview_center - preview.size * 0.5
 	### Run card.set_drag_preview(preview_root). Arguments supply this call inputs; see the named function definition for its detailed behavior.
 	card.set_drag_preview(preview_root)
 	### The real food is hidden while dragging, so display its name on the preview instead.

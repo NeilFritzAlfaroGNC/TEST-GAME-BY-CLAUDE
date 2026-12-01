@@ -55,6 +55,7 @@ var _outfit: StringName = &"classic_uniform"
 var _accessory: StringName
 ### Runtime state _draft_name starts as "". A normal var is not an Inspector setting; functions below update it during play.
 var _draft_name: String = ""
+var _name_edited := false
 ### Runtime state _selected is declared here; its type constrains values assigned later. A normal var is not an Inspector setting; functions below update it during play.
 var _selected: Resource
 ### Runtime state _page starts as Page.SHOP. A normal var is not an Inspector setting; functions below update it during play.
@@ -166,6 +167,8 @@ func _ready() -> void:
 	detail.get_node("Content/Actions/Equip").pressed.connect(_equip_selected)
 	### Connect this signal to its callback: student_name.text_changed.connect(_rename_student). The callback runs when the event is emitted, not at connection time.
 	student_name.text_changed.connect(_rename_student)
+	student_name.focus_exited.connect(_commit_name_edit)
+	student_name.text_submitted.connect(func(_submitted_name: String) -> void: student_name.release_focus())
 	### Run _restore_menu_draft(). Arguments supply this call inputs; see the named function definition for its detailed behavior.
 	_restore_menu_draft()
 	### Only run the indented branch when initial_page == 1. Comparisons/and/or below decide eligibility.
@@ -201,6 +204,27 @@ func _rename_student(value: String) -> void:
 	if _is_wardrobe() and _profile_entry == null:
 		### Set _draft_name to value.
 		_draft_name = value
+		_name_edited = true
+
+### Tapping empty space also finishes editing, even when it cannot receive focus.
+func _input(event: InputEvent) -> void:
+	if not is_instance_valid(student_name) or not student_name.has_focus():
+		return
+	if event is InputEventMouseButton:
+		if event.button_index != MOUSE_BUTTON_LEFT or not event.pressed:
+			return
+	elif event is InputEventScreenTouch:
+		if not event.pressed:
+			return
+	else:
+		return
+	if not Rect2(Vector2.ZERO, student_name.size).has_point(student_name.make_input_local(event).position):
+		student_name.release_focus()
+
+func _commit_name_edit() -> void:
+	if _name_edited:
+		_name_edited = false
+		_save_look()
 
 
 ### _cycle_student: Cycles student. Follow the statements below for the exact conditions and data changes.

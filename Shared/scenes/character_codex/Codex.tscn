@@ -1,11 +1,5 @@
 [gd_scene format=3 uid="uid://c63hlki0wa3kq"]
 
-[ext_resource type="Script" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="NavigationFeedback"]
-[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Back_to_Map1.png" id="NavTextureBack"]
-[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Profile.png" id="NavTextureProfile"]
-[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Codex1.png" id="NavTextureCodex"]
-[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Shop.png" id="NavTextureShop"]
-
 [ext_resource type="Script" uid="uid://d18gboyj8gu6q" path="res://Shared/scripts/character_codex/CodexPanel.gd" id="2_w2clx"]
 [ext_resource type="Texture2D" uid="uid://bx451x42im7us" path="res://Shared/assets/Token/frame_000.png" id="3_56c1j"]
 [ext_resource type="Resource" uid="uid://crl8bqp64od6o" path="res://data/codex/character_codex_database.tres" id="3_mrk7v"]
@@ -24,27 +18,19 @@
 [ext_resource type="Texture2D" uid="uid://cfpsbr33c6tx2" path="res://Shared/assets/Token/frame_008.png" id="11_84ir2"]
 [ext_resource type="Texture2D" uid="uid://bjk2jwrmgulwq" path="res://Shared/assets/Character Background/file_00000000e78c821197725c919b20c3da.png" id="CharacterBackgroundArt"]
 [ext_resource type="Texture2D" uid="uid://d173htbdwrlgx" path="res://Shared/assets/UI/Buttons/CODEX.png" id="CodexHeaderArt"]
+[ext_resource type="Texture2D" uid="uid://d12m266eifuyg" path="res://Shared/assets/UI/Buttons/Healthy_Food.png" id="CodexTabArt0"]
+[ext_resource type="Texture2D" uid="uid://cqw4shqu1m4th" path="res://Shared/assets/UI/Buttons/Junk_Enemies.png" id="CodexTabArt1"]
+[ext_resource type="Texture2D" uid="uid://cwx0goxf7l2fo" path="res://Shared/assets/UI/Buttons/Children.png" id="CodexTabArt2"]
 [ext_resource type="Script" uid="uid://doki4xou50cwu" path="res://Shared/scripts/character_codex/codex_screen.gd" id="codex_screen"]
 [ext_resource type="Script" uid="uid://btedhtm44u2qe" path="res://Shared/scripts/codex/CodexEntrySlot.gd" id="Edit40_85_1_slot"]
 [ext_resource type="Script" uid="uid://bk1npqp5cd5mm" path="res://Shared/scripts/ui/editable_scene_scroll.gd" id="EditableScroll"]
 [ext_resource type="Texture2D" uid="uid://b8c65mhs0lprf" path="res://Shared/assets/UI/Buttons/Entry_Details.png" id="EntryDetailsArt"]
+[ext_resource type="Script" uid="uid://vrxkf2153fj4" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="NavigationFeedback"]
+[ext_resource type="Texture2D" uid="uid://b7gd5je4jtdvm" path="res://Shared/assets/UI/Buttons/Back_to_Map1.png" id="NavTextureBack"]
+[ext_resource type="Texture2D" uid="uid://dnuyd8vuc3m6q" path="res://Shared/assets/UI/Buttons/Codex1.png" id="NavTextureCodex"]
+[ext_resource type="Texture2D" uid="uid://dfpr1ucpvy81j" path="res://Shared/assets/UI/Buttons/Profile.png" id="NavTextureProfile"]
+[ext_resource type="Texture2D" uid="uid://biifctfnpyeiu" path="res://Shared/assets/UI/Buttons/Shop.png" id="NavTextureShop"]
 [ext_resource type="Theme" uid="uid://bjcg2cosadjdj" path="res://data/ui/shared_menu_theme.tres" id="SharedMenuTheme"]
-
-[sub_resource type="AtlasTexture" id="NavArtBack"]
-atlas = ExtResource("NavTextureBack")
-region = Rect2(3, 5, 101, 27)
-
-[sub_resource type="AtlasTexture" id="NavArtProfile"]
-atlas = ExtResource("NavTextureProfile")
-region = Rect2(3, 3, 97, 28)
-
-[sub_resource type="AtlasTexture" id="NavArtCodex"]
-atlas = ExtResource("NavTextureCodex")
-region = Rect2(3, 2, 97, 29)
-
-[sub_resource type="AtlasTexture" id="NavArtShop"]
-atlas = ExtResource("NavTextureShop")
-region = Rect2(5, 3, 93, 28)
 
 [sub_resource type="SpriteFrames" id="CoinFrames"]
 animations = [{
@@ -81,6 +67,24 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[sub_resource type="AtlasTexture" id="NavArtBack"]
+atlas = ExtResource("NavTextureBack")
+region = Rect2(3, 5, 101, 27)
+
+[sub_resource type="AtlasTexture" id="NavArtProfile"]
+atlas = ExtResource("NavTextureProfile")
+region = Rect2(3, 3, 97, 28)
+
+[sub_resource type="AtlasTexture" id="NavArtCodex"]
+atlas = ExtResource("NavTextureCodex")
+region = Rect2(3, 2, 97, 29)
+
+[sub_resource type="AtlasTexture" id="NavArtShop"]
+atlas = ExtResource("NavTextureShop")
+region = Rect2(5, 3, 93, 28)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wa08a"]
 bg_color = Color(1, 0.9, 0.74, 1)
 border_width_left = 2
@@ -94,6 +98,21 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_preview_placeholder"]
+
+[sub_resource type="AtlasTexture" id="CodexTabCrop0"]
+atlas = ExtResource("CodexTabArt0")
+region = Rect2(2, 2, 106, 26)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="CodexTabCrop1"]
+atlas = ExtResource("CodexTabArt1")
+region = Rect2(6, 2, 122, 26)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="CodexTabCrop2"]
+atlas = ExtResource("CodexTabArt2")
+region = Rect2(3, 3, 97, 25)
+filter_clip = true
 
 [sub_resource type="StyleBoxFlat" id="Edit29_41_sb_slot_normal"]
 bg_color = Color(0.702, 0.604, 0.447, 1)
@@ -143,22 +162,6 @@ corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 
-[sub_resource type="StyleBoxFlat" id="Edit29_41_sb_slot_focus"]
-bg_color = Color(1, 1, 1, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.941, 0.816, 0.376, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-
 [sub_resource type="StyleBoxFlat" id="Edit30_45_sb_slot_normal"]
 bg_color = Color(0.702, 0.604, 0.447, 1)
 border_width_left = 3
@@ -206,22 +209,6 @@ corner_radius_top_left = 24
 corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
-
-[sub_resource type="StyleBoxFlat" id="Edit30_45_sb_slot_focus"]
-bg_color = Color(1, 1, 1, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.941, 0.816, 0.376, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="Edit31_49_sb_slot_normal"]
 bg_color = Color(0.702, 0.604, 0.447, 1)
@@ -271,22 +258,6 @@ corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 
-[sub_resource type="StyleBoxFlat" id="Edit31_49_sb_slot_focus"]
-bg_color = Color(1, 1, 1, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.941, 0.816, 0.376, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-
 [sub_resource type="StyleBoxFlat" id="Edit32_53_sb_slot_normal"]
 bg_color = Color(0.702, 0.604, 0.447, 1)
 border_width_left = 3
@@ -334,22 +305,6 @@ corner_radius_top_left = 24
 corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
-
-[sub_resource type="StyleBoxFlat" id="Edit32_53_sb_slot_focus"]
-bg_color = Color(1, 1, 1, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.941, 0.816, 0.376, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="Edit33_57_sb_slot_normal"]
 bg_color = Color(0.702, 0.604, 0.447, 1)
@@ -399,22 +354,6 @@ corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 
-[sub_resource type="StyleBoxFlat" id="Edit33_57_sb_slot_focus"]
-bg_color = Color(1, 1, 1, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.941, 0.816, 0.376, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-
 [sub_resource type="StyleBoxFlat" id="Edit34_61_sb_slot_normal"]
 bg_color = Color(0.702, 0.604, 0.447, 1)
 border_width_left = 3
@@ -462,22 +401,6 @@ corner_radius_top_left = 24
 corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
-
-[sub_resource type="StyleBoxFlat" id="Edit34_61_sb_slot_focus"]
-bg_color = Color(1, 1, 1, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.941, 0.816, 0.376, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="Edit35_65_sb_slot_normal"]
 bg_color = Color(0.702, 0.604, 0.447, 1)
@@ -527,22 +450,6 @@ corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 
-[sub_resource type="StyleBoxFlat" id="Edit35_65_sb_slot_focus"]
-bg_color = Color(1, 1, 1, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.941, 0.816, 0.376, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-
 [sub_resource type="StyleBoxFlat" id="Edit36_69_sb_slot_normal"]
 bg_color = Color(0.702, 0.604, 0.447, 1)
 border_width_left = 3
@@ -590,22 +497,6 @@ corner_radius_top_left = 24
 corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
-
-[sub_resource type="StyleBoxFlat" id="Edit36_69_sb_slot_focus"]
-bg_color = Color(1, 1, 1, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.941, 0.816, 0.376, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="Edit37_73_sb_slot_normal"]
 bg_color = Color(0.702, 0.604, 0.447, 1)
@@ -655,22 +546,6 @@ corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 
-[sub_resource type="StyleBoxFlat" id="Edit37_73_sb_slot_focus"]
-bg_color = Color(1, 1, 1, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.941, 0.816, 0.376, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-
 [sub_resource type="StyleBoxFlat" id="Edit38_77_sb_slot_normal"]
 bg_color = Color(0.702, 0.604, 0.447, 1)
 border_width_left = 3
@@ -718,22 +593,6 @@ corner_radius_top_left = 24
 corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
-
-[sub_resource type="StyleBoxFlat" id="Edit38_77_sb_slot_focus"]
-bg_color = Color(1, 1, 1, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.941, 0.816, 0.376, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="Edit39_81_sb_slot_normal"]
 bg_color = Color(0.702, 0.604, 0.447, 1)
@@ -783,22 +642,6 @@ corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 
-[sub_resource type="StyleBoxFlat" id="Edit39_81_sb_slot_focus"]
-bg_color = Color(1, 1, 1, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.941, 0.816, 0.376, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-
 [sub_resource type="StyleBoxFlat" id="Edit40_85_sb_slot_normal"]
 bg_color = Color(0.702, 0.604, 0.447, 1)
 border_width_left = 3
@@ -847,24 +690,6 @@ corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 
-[sub_resource type="StyleBoxFlat" id="Edit40_85_sb_slot_focus"]
-bg_color = Color(1, 1, 1, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.941, 0.816, 0.376, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
-
 [node name="Codex" type="Control" unique_id=1698712630]
 layout_mode = 3
 anchors_preset = 15
@@ -906,7 +731,7 @@ vertical_alignment = 1
 
 [node name="CodexTitle" type="Sprite2D" parent="Header" unique_id=591579975]
 texture_filter = 1
-position = Vector2(478, 37.75)
+position = Vector2(478, 29.750002)
 scale = Vector2(2.101136, 2.15)
 texture = ExtResource("CodexHeaderArt")
 
@@ -955,19 +780,32 @@ theme_override_font_sizes/font_size = 11
 horizontal_alignment = 1
 
 [node name="Back" type="Button" parent="." unique_id=1415286748]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
 offset_left = 12.0
 offset_top = 400.0
 offset_right = 236.0
 offset_bottom = 434.0
-
-theme_override_styles/normal = SubResource("SmoothButtonFocus")
-theme_override_styles/hover = SubResource("SmoothButtonFocus")
-theme_override_styles/pressed = SubResource("SmoothButtonFocus")
-theme_override_styles/disabled = SubResource("SmoothButtonFocus")
-accessibility_name = "Back to Map"
 mouse_default_cursor_shape = 2
+accessibility_name = "Back to Map"
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+
+[node name="ButtonImage" type="TextureRect" parent="Back" unique_id=453617943]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NavArtBack")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("NavigationFeedback")
+
 [node name="Navigation" type="Control" parent="." unique_id=588185332]
 propagate_maximum_size = true
 anchors_preset = 0
@@ -980,53 +818,92 @@ metadata/editable_original_container = "HBoxContainer"
 metadata/editable_baked_size = Vector2(696, 36)
 
 [node name="Profile" type="Button" parent="Navigation" unique_id=1701006450]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
 offset_right = 225.0
 offset_bottom = 36.0
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+accessibility_name = "Profile"
 theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 toggle_mode = true
 
-theme_override_styles/normal = SubResource("SmoothButtonFocus")
-theme_override_styles/hover = SubResource("SmoothButtonFocus")
-theme_override_styles/pressed = SubResource("SmoothButtonFocus")
-theme_override_styles/disabled = SubResource("SmoothButtonFocus")
-accessibility_name = "Profile"
-mouse_default_cursor_shape = 2
+[node name="ButtonImage" type="TextureRect" parent="Navigation/Profile" unique_id=734239461]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NavArtProfile")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("NavigationFeedback")
+
 [node name="Codex" type="Button" parent="Navigation" unique_id=1205042211]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
 offset_left = 235.0
 offset_right = 460.0
 offset_bottom = 36.0
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+accessibility_name = "Codex"
 theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 toggle_mode = true
 button_pressed = true
 
-theme_override_styles/normal = SubResource("SmoothButtonFocus")
-theme_override_styles/hover = SubResource("SmoothButtonFocus")
-theme_override_styles/pressed = SubResource("SmoothButtonFocus")
-theme_override_styles/disabled = SubResource("SmoothButtonFocus")
-accessibility_name = "Codex"
-mouse_default_cursor_shape = 2
+[node name="ButtonImage" type="TextureRect" parent="Navigation/Codex" unique_id=898493058]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NavArtCodex")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("NavigationFeedback")
+
 [node name="Shop" type="Button" parent="Navigation" unique_id=593699562]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
 offset_left = 470.0
 offset_right = 696.0
 offset_bottom = 36.0
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+accessibility_name = "Shop"
 theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 toggle_mode = true
 
-theme_override_styles/normal = SubResource("SmoothButtonFocus")
-theme_override_styles/hover = SubResource("SmoothButtonFocus")
-theme_override_styles/pressed = SubResource("SmoothButtonFocus")
-theme_override_styles/disabled = SubResource("SmoothButtonFocus")
-accessibility_name = "Shop"
-mouse_default_cursor_shape = 2
+[node name="ButtonImage" type="TextureRect" parent="Navigation/Shop" unique_id=1527790036]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NavArtShop")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("NavigationFeedback")
+
 [node name="Codex" type="Panel" parent="." unique_id=1624892434]
 layout_mode = 0
 offset_left = 12.0
@@ -1153,21 +1030,21 @@ offset_bottom = 26.0
 mouse_filter = 1
 
 [node name="Previous" type="Button" parent="Codex/Details/Scroll/Content/AnimationArrows" unique_id=747478233]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
 offset_left = 156.0
 offset_right = 192.0
 offset_bottom = 26.0
 tooltip_text = "Previous animation"
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 text = "‹"
 
 [node name="Next" type="Button" parent="Codex/Details/Scroll/Content/AnimationArrows" unique_id=1307295084]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
 offset_left = 208.0
 offset_right = 244.0
 offset_bottom = 26.0
 tooltip_text = "Next animation"
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 text = "›"
 
 [node name="Title" type="Label" parent="Codex" unique_id=1091728520]
@@ -1192,33 +1069,87 @@ metadata/editable_original_container = "HBoxContainer"
 metadata/editable_baked_size = Vector2(384, 33)
 
 [node name="Tab0" type="Button" parent="Codex/Tabs" unique_id=568748940]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
 offset_right = 124.0
 offset_bottom = 33.0
 size_flags_horizontal = 3
+accessibility_name = "Healthy Foods"
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 toggle_mode = true
-text = "Healthy Foods"
+
+[node name="TabImage" type="TextureRect" parent="Codex/Tabs/Tab0" unique_id=655228742]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("CodexTabCrop0")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Tab1" type="Button" parent="Codex/Tabs" unique_id=1354476629]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
 offset_left = 130.0
 offset_right = 254.0
 offset_bottom = 33.0
 size_flags_horizontal = 3
+accessibility_name = "Junk Enemies"
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 toggle_mode = true
-text = "Junk Enemies"
+
+[node name="TabImage" type="TextureRect" parent="Codex/Tabs/Tab1" unique_id=132322416]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("CodexTabCrop1")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Tab2" type="Button" parent="Codex/Tabs" unique_id=1181188392]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
 offset_left = 260.0
 offset_right = 384.0
 offset_bottom = 33.0
 size_flags_horizontal = 3
+accessibility_name = "Children"
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 toggle_mode = true
-text = "Children"
+
+[node name="TabImage" type="TextureRect" parent="Codex/Tabs/Tab2" unique_id=222555538]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("CodexTabCrop2")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Grid" type="Control" parent="Codex" unique_id=1664255005]
 propagate_maximum_size = true
@@ -1944,21 +1875,21 @@ vertical_alignment = 1
 clip_text = true
 
 [node name="Previous" type="Button" parent="Codex" unique_id=1446680506]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
 offset_left = 16.0
 offset_top = 271.0
 offset_right = 66.0
 offset_bottom = 302.0
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 text = "<"
 
 [node name="Next" type="Button" parent="Codex" unique_id=199989477]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
 offset_left = 133.0
 offset_top = 271.0
 offset_right = 183.0
 offset_bottom = 302.0
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 text = ">"
 
 [node name="Page" type="Label" parent="Codex" unique_id=163318722]
@@ -1969,55 +1900,3 @@ offset_right = 131.0
 offset_bottom = 302.0
 theme_override_colors/font_color = Color(0.3, 0.18, 0.1, 1)
 theme_override_font_sizes/font_size = 16
-
-[node name="ButtonImage" type="TextureRect" parent="Back"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = SubResource("NavArtBack")
-expand_mode = 1
-stretch_mode = 5
-script = ExtResource("NavigationFeedback")
-
-[node name="ButtonImage" type="TextureRect" parent="Navigation/Profile"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = SubResource("NavArtProfile")
-expand_mode = 1
-stretch_mode = 5
-script = ExtResource("NavigationFeedback")
-
-[node name="ButtonImage" type="TextureRect" parent="Navigation/Codex"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = SubResource("NavArtCodex")
-expand_mode = 1
-stretch_mode = 5
-script = ExtResource("NavigationFeedback")
-
-[node name="ButtonImage" type="TextureRect" parent="Navigation/Shop"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = SubResource("NavArtShop")
-expand_mode = 1
-stretch_mode = 5
-script = ExtResource("NavigationFeedback")

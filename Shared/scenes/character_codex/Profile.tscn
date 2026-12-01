@@ -29,6 +29,15 @@
 [ext_resource type="Theme" uid="uid://bjcg2cosadjdj" path="res://data/ui/shared_menu_theme.tres" id="SharedMenuTheme"]
 [ext_resource type="Script" uid="uid://dvfndpslkgdm8" path="res://Shared/scripts/shop/student_shop.gd" id="shop_controller"]
 
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/element_4.png" id="StudentNameArt"]
+
+[sub_resource type="StyleBoxTexture" id="StudentNameBox"]
+texture = ExtResource("StudentNameArt")
+content_margin_top = 6.0
+content_margin_bottom = 4.0
+content_margin_left = 5.0
+content_margin_right = 5.0
+
 [sub_resource type="AtlasTexture" id="NavArtBack"]
 atlas = ExtResource("NavTextureBack")
 region = Rect2(3, 5, 101, 27)
@@ -272,6 +281,9 @@ offset_bottom = 384.0
 theme_override_styles/panel = SubResource("StudentBoxStyle")
 
 [node name="StudentName" type="LineEdit" parent="Shop/StudentPanel" unique_id=841179748]
+theme_override_styles/normal = SubResource("StudentNameBox")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+theme_override_styles/read_only = SubResource("StudentNameBox")
 z_index = 1
 layout_mode = 0
 offset_left = 60.0

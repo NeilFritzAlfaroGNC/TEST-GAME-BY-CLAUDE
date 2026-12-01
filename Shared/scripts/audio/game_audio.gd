@@ -75,7 +75,20 @@ var _last_pointer_time: int = -1000
 ### This loop setup expects an AudioStreamWAV (the current music.wav), not MP3 or Ogg.
 ### Scene changes refresh music automatically; finished result jingles allow music to resume.
 ### _ready: Godot calls this once after this node and its children enter the scene tree; connect signals and prepare references here.
+### Save the master mute preference separately from level progress.
+const SOUND_SETTINGS := "user://sound_settings.cfg"
+
+func set_sound_muted(muted: bool) -> void:
+	AudioServer.set_bus_mute(0, muted)
+	var settings := ConfigFile.new()
+	settings.set_value("audio", "muted", muted)
+	if settings.save(SOUND_SETTINGS) != OK:
+		push_warning("Could not save sound preference.")
+
 func _ready() -> void:
+	var settings := ConfigFile.new()
+	if settings.load(SOUND_SETTINGS) == OK:
+		AudioServer.set_bus_mute(0, settings.get_value("audio", "muted", false))
 	### Local variable loop starts as music.stream.duplicate() as AudioStreamWAV.
 	var loop := music.stream.duplicate() as AudioStreamWAV
 	### Only run the indented branch when loop. Comparisons/and/or below decide eligibility.

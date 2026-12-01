@@ -233,7 +233,7 @@ metadata/food_id = "milk"
 metadata/nutrition_category = "grow"
 
 [sub_resource type="AtlasTexture" id="Mask_beefstake"]
-resource_name = "GROW - Beefstake"
+resource_name = "GROW - Beefsteak"
 atlas = ExtResource("New_beefstake")
 region = Rect2(13, 23, 102, 84)
 filter_clip = true

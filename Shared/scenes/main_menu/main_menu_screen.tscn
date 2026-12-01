@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://dvviw5eim15gv" path="res://Shared/assets/UI/Buttons/Play.png" id="play_image"]
 [ext_resource type="Texture2D" uid="uid://cosnnu5wc8rfw" path="res://Shared/assets/UI/Buttons/Quit.png" id="quit_image"]
 [ext_resource type="Texture2D" uid="uid://bx46q0kunr87e" path="res://Shared/assets/UI/Buttons/Reset.png" id="reset_image"]
+[ext_resource type="Texture2D" uid="uid://cdpv5d75x76r5" path="res://Shared/assets/UI/Buttons/Sound_OFF.png" id="sound_off"]
+[ext_resource type="Texture2D" uid="uid://dcouc2ov10h24" path="res://Shared/assets/UI/Buttons/Sound_ON.png" id="sound_on"]
 
 [sub_resource type="StyleBoxFlat" id="LightGreyMenuPanel"]
 bg_color = Color(0.82, 0.82, 0.82, 0)
@@ -22,6 +24,14 @@ font_size = 24
 atlas = ExtResource("play_image")
 region = Rect2(0, 1, 94, 30)
 filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Sound_on"]
+atlas = ExtResource("sound_on")
+region = Rect2(2, 2, 93, 27)
+
+[sub_resource type="AtlasTexture" id="Sound_off"]
+atlas = ExtResource("sound_off")
+region = Rect2(6, 3, 82, 25)
 
 [sub_resource type="AtlasTexture" id="ResetButtonArt"]
 atlas = ExtResource("reset_image")
@@ -72,10 +82,9 @@ script = ExtResource("3_763m4")
 
 [node name="main_menu_button_container" type="Control" parent="main_menu_panel" unique_id=1601377007]
 propagate_maximum_size = true
-anchors_preset = 10
+anchors_preset = 0
 anchor_right = 1.0
 offset_top = 56.0
-offset_right = 0.0
 offset_bottom = 246.0
 mouse_filter = 1
 metadata/editable_original_container = "VBoxContainer"
@@ -87,7 +96,7 @@ anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -94.0
 offset_right = 94.0
-offset_bottom = 60.0
+offset_bottom = 45.0
 mouse_default_cursor_shape = 2
 ignore_texture_size = true
 stretch_mode = 0
@@ -116,15 +125,33 @@ texture = SubResource("PlayButtonArt")
 expand_mode = 1
 script = ExtResource("play_feedback")
 
+[node name="SoundButton" type="TextureButton" parent="main_menu_panel/main_menu_button_container" unique_id=88670056]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -94.0
+offset_top = 50.0
+offset_right = 94.0
+offset_bottom = 95.0
+grow_horizontal = 2
+mouse_default_cursor_shape = 2
+accessibility_name = "Mute all sound"
+toggle_mode = true
+texture_normal = SubResource("Sound_on")
+texture_pressed = SubResource("Sound_off")
+ignore_texture_size = true
+stretch_mode = 0
+
 [node name="Reset" type="TextureButton" parent="main_menu_panel/main_menu_button_container" unique_id=1514277673]
 visible = false
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -94.0
-offset_top = 65.0
+offset_top = 100.0
 offset_right = 94.0
-offset_bottom = 125.0
+offset_bottom = 145.0
 mouse_default_cursor_shape = 2
 ignore_texture_size = true
 stretch_mode = 0
@@ -168,9 +195,9 @@ layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -94.0
-offset_top = 65.0
+offset_top = 100.0
 offset_right = 94.0
-offset_bottom = 125.0
+offset_bottom = 145.0
 mouse_default_cursor_shape = 2
 ignore_texture_size = true
 stretch_mode = 0
@@ -204,6 +231,13 @@ initial_position = 1
 size = Vector2i(440, 140)
 ok_button_text = "Reset"
 dialog_text = "Are you sure you want to erase all saved progress?"
+
+[node name="QuitConfirmation" type="ConfirmationDialog" parent="main_menu_panel" unique_id=931065067]
+title = "Quit Game"
+size = Vector2i(340, 120)
+ok_button_text = "Yes, Quit"
+dialog_text = "Are you sure you want to quit?"
+cancel_button_text = "No, Stay"
 
 [node name="StudentResetReveal" type="Button" parent="." unique_id=2092120979]
 layout_mode = 0

@@ -34,8 +34,14 @@ var _button_spacing: float = 5.0
 
 ### _ready: Godot calls this once after this node and its children enter the scene tree; connect signals and prepare references here.
 func _ready() -> void:
+	### Pressed displays Sound_OFF. The master bus includes music, effects, and food voices.
+	var sound_button := get_node_or_null("main_menu_button_container/SoundButton") as TextureButton
+	if sound_button:
+		sound_button.set_pressed_no_signal(AudioServer.is_bus_mute(0))
+		sound_button.toggled.connect(GameAudio.set_sound_muted)
 	### Set _button_spacing to the larger value from maxf(0.0, reset_button.position.y - play_button.position.y - play_button.size.y).
-	_button_spacing = maxf(0.0, reset_button.position.y - play_button.position.y - play_button.size.y)
+	if sound_button:
+		_button_spacing = sound_button.position.y - play_button.position.y - play_button.size.y
 	### Hide this CanvasItem; it remains in the scene tree. reset_button.hide()
 	reset_button.hide()
 	### Run _update_reset_button_layout(). Arguments supply this call inputs; see the named function definition for its detailed behavior.
@@ -59,6 +65,8 @@ func _ready() -> void:
 	reset_confirmation = $ResetConfirmation
 	### Connect this signal to its callback: reset_confirmation.confirmed.connect(_on_reset_confirmed). The callback runs when the event is emitted, not at connection time.
 	reset_confirmation.confirmed.connect(_on_reset_confirmed)
+	### Only the confirmation button exits the game. Cancel closes the dialog.
+	$QuitConfirmation.confirmed.connect(_on_quit_confirmed)
 
 
 ### _on_play_pressed: Signal/event handler for play pressed. The connection (usually in _ready) decides when this runs.
@@ -134,7 +142,11 @@ func _on_reset_confirmed() -> void:
 
 ### _on_quit_pressed: Signal/event handler for quit pressed. The connection (usually in _ready) decides when this runs.
 func _on_quit_pressed() -> void:
-	### Run get_tree().quit(). Arguments supply this call inputs; see the named function definition for its detailed behavior.
+	$QuitConfirmation.popup_centered()
+	$QuitConfirmation.get_cancel_button().grab_focus()
+
+
+func _on_quit_confirmed() -> void:
 	get_tree().quit()
 
 
@@ -156,7 +168,13 @@ func _on_student_reset_reveal_pressed() -> void:
 
 ### _update_reset_button_layout: Updates reset button layout. Follow the statements below for the exact conditions and data changes.
 func _update_reset_button_layout() -> void:
-	### Local variable previous_button starts as reset_button if reset_button.visible else play_button; choose the first value when the condition is true, otherwise the second.
-	var previous_button: Control = reset_button if reset_button.visible else play_button
-	### Set quit_button.position.y to previous_button.position.y + previous_button.size.y + _button_spacing.
-	quit_button.position.y = previous_button.position.y + previous_button.size.y + _button_spacing
+	var sound := get_node_or_null("main_menu_button_container/SoundButton") as TextureButton
+	var step := play_button.size.y + _button_spacing
+	### Move the expanded stack up one row so Quit stays inside the screen.
+	play_button.position.y = -step if sound and reset_button.visible else 0.0
+	var next_y := play_button.position.y + step
+	if sound:
+		sound.position.y = next_y
+		next_y += step
+	reset_button.position.y = next_y
+	quit_button.position.y = next_y + step if reset_button.visible else next_y

@@ -3,17 +3,24 @@
 [ext_resource type="Script" uid="uid://dnccp55gr4p2c" path="res://Shared/scripts/ui/pause_menu.gd" id="1_njkqv"]
 [ext_resource type="Texture2D" uid="uid://cf2gjtojjcaab" path="res://Shared/assets/UI/Buttons/CONTINUE.png" id="continue_art"]
 [ext_resource type="Script" uid="uid://vrxkf2153fj4" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="image_feedback"]
-[ext_resource type="Texture2D" uid="uid://bvjjjnjde1x6l" path="res://Shared/assets/UI/Buttons/Back_to_Map.png" id="map_art"]
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/MAP.png" id="map_art"]
+
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/pixellab-Use-the-uploaded---Food-Heroes-1796116122439.png" id="PauseTitleArt"]
+
+[sub_resource type="AtlasTexture" id="PauseTitleCrop"]
+atlas = ExtResource("PauseTitleArt")
+region = Rect2(3, 35, 338, 107)
+filter_clip = true
 
 [sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
 
-[sub_resource type="AtlasTexture" id="ContinueArt"]
-atlas = ExtResource("continue_art")
-region = Rect2(2, 2, 197, 34)
-
 [sub_resource type="AtlasTexture" id="MapArt"]
 atlas = ExtResource("map_art")
-region = Rect2(2, 3, 106, 26)
+region = Rect2(3, 3, 129, 25)
+
+[sub_resource type="AtlasTexture" id="ContinueArt"]
+atlas = ExtResource("continue_art")
+region = Rect2(2, 0, 132, 31)
 
 [node name="Pause" type="Control" unique_id=851598615]
 layout_mode = 3
@@ -60,22 +67,21 @@ mouse_filter = 1
 metadata/editable_original_container = "VBoxContainer"
 metadata/editable_baked_size = Vector2(360, 231)
 
-[node name="Title" type="Label" parent="Background/CenterContainer/VBoxContainer" unique_id=1552660466]
+[node name="Title" type="TextureRect" parent="Background/CenterContainer/VBoxContainer" unique_id=1552660466]
 layout_mode = 0
 offset_right = 360.0
 offset_bottom = 82.0
-theme_override_colors/font_color = Color(1, 0.34117648, 0.34117648, 1)
-theme_override_colors/font_outline_color = Color(0.27058825, 0.08235294, 0.08235294, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 48
-text = "Pause"
-horizontal_alignment = 1
-vertical_alignment = 1
+mouse_filter = 2
+accessibility_name = "Pause"
+texture = SubResource("PauseTitleCrop")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="ContinueButton" type="Button" parent="Background/CenterContainer/VBoxContainer" unique_id=1242841107]
 layout_mode = 0
 offset_top = 106.0
-offset_right = 360.0
+offset_left = 71.5
+offset_right = 288.5
 offset_bottom = 157.0
 mouse_default_cursor_shape = 2
 accessibility_name = "Continue"
@@ -86,17 +92,11 @@ theme_override_styles/hover = SubResource("SmoothButtonFocus")
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
 icon_alignment = 1
 
-[node name="ButtonImage" type="TextureRect" parent="Background/CenterContainer/VBoxContainer/ContinueButton" unique_id=875556328]
+[node name="ButtonImage" type="TextureRect" parent="Background/CenterContainer/VBoxContainer/ContinueButton"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 71.5
-offset_top = -5.0
-offset_right = -71.5
-offset_bottom = 5.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("ContinueArt")
 expand_mode = 1
@@ -105,8 +105,9 @@ script = ExtResource("image_feedback")
 [node name="MainMenuButton" type="Button" parent="Background/CenterContainer/VBoxContainer" unique_id=1203541922]
 layout_mode = 0
 offset_top = 181.0
-offset_right = 360.0
-offset_bottom = 231.0
+offset_left = 71.5
+offset_right = 288.5
+offset_bottom = 232.0
 mouse_default_cursor_shape = 2
 accessibility_name = "Back to Map"
 theme_override_font_sizes/font_size = 22
@@ -121,13 +122,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 78.5
-offset_top = 0.5
-offset_right = -78.5
-offset_bottom = 1.5
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("MapArt")
 expand_mode = 1
 script = ExtResource("image_feedback")
+

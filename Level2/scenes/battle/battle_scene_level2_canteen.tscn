@@ -1,35 +1,5 @@
 [gd_scene format=3 uid="uid://3h6ekunnpang"]
 
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/tofu.tscn" id="Food_tofu"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/shrimp.tscn" id="Food_shrimp"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/mungo_bean.tscn" id="Food_mungo_bean"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/crab.tscn" id="Food_crab"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/beefstake.tscn" id="Food_beefstake"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/strawberry.tscn" id="Food_strawberry"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/pineapple.tscn" id="Food_pineapple"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/eggplant.tscn" id="Food_eggplant"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/broccoli.tscn" id="Food_broccoli"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/avocado.tscn" id="Food_avocado"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/taro_root.tscn" id="Food_taro_root"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/sweet_potato.tscn" id="Food_sweet_potato"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/pancake.tscn" id="Food_pancake"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/noodle.tscn" id="Food_noodle"]
-
-[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/biscuit.tscn" id="Food_biscuit"]
-
 [ext_resource type="Script" uid="uid://3b4lvg0ugkjw" path="res://Level2/scripts/battle/level2_guess_food.gd" id="1_game"]
 [ext_resource type="Texture2D" uid="uid://d064wfyy7u8pm" path="res://Level2/assets/backgrounds/GNCI Canteen.png" id="2_background"]
 [ext_resource type="Texture2D" uid="uid://icnb7tsv142l" path="res://Level2/assets/Input Box/go2.png" id="19_a1f3g"]
@@ -40,24 +10,41 @@
 [ext_resource type="Texture2D" uid="uid://bslthsqm0iaww" path="res://Level2/assets/Input Box/GROW.png" id="25_ogelm"]
 [ext_resource type="Texture2D" uid="uid://bnaly1uqsl2bk" path="res://Level2/assets/guess the food/new pixellab-Wide-horizontal-16-9-pixel-art-1794743188579.png" id="31_jo8kk"]
 [ext_resource type="Script" uid="uid://cl3x2oboyrisg" path="res://Level2/scripts/ui/category_drop_pop.gd" id="basket_pop"]
+[ext_resource type="Texture2D" uid="uid://cyq1aqrtpb4so" path="res://Shared/assets/UI/Buttons/PAUSE-2.png" id="BattlePauseArt"]
+[ext_resource type="Script" uid="uid://vrxkf2153fj4" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="BattlePauseFeedback"]
 [ext_resource type="Texture2D" uid="uid://cmllgnirmuhkg" path="res://Level2/assets/Input Box/glow1.png" id="card_glow"]
 [ext_resource type="Texture2D" uid="uid://mubs2qa2m7ey" path="res://Level2/assets/Input Box/go1.png" id="card_go"]
 [ext_resource type="Texture2D" uid="uid://38luj85v3h7r" path="res://Level2/assets/Input Box/grow1.png" id="card_grow"]
 [ext_resource type="PackedScene" uid="uid://ltajjbixojjy" path="res://Shared/scenes/foods/glow/apple.tscn" id="food_apple"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/avocado.tscn" id="Food_avocado"]
 [ext_resource type="PackedScene" uid="uid://il8e6bk63bvh" path="res://Shared/scenes/foods/glow/banana.tscn" id="food_banana"]
 [ext_resource type="PackedScene" uid="uid://cwk6g10d2hdm8" path="res://Shared/scenes/foods/grow/bean.tscn" id="food_bean"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/beefstake.tscn" id="Food_beefstake"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/biscuit.tscn" id="Food_biscuit"]
 [ext_resource type="PackedScene" uid="uid://daoew0t5objo8" path="res://Shared/scenes/foods/go/bread.tscn" id="food_bread"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/broccoli.tscn" id="Food_broccoli"]
 [ext_resource type="PackedScene" uid="uid://5nuryi7guh2r" path="res://Shared/scenes/foods/glow/carrot.tscn" id="food_carrot"]
 [ext_resource type="PackedScene" uid="uid://cco83kfmg8q8d" path="res://Shared/scenes/foods/grow/chicken.tscn" id="food_chicken"]
 [ext_resource type="PackedScene" uid="uid://c4gn225sfkvjr" path="res://Shared/scenes/foods/go/corn.tscn" id="food_corn"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/crab.tscn" id="Food_crab"]
 [ext_resource type="PackedScene" uid="uid://b8sxped5gaefi" path="res://Shared/scenes/foods/grow/egg.tscn" id="food_egg"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/eggplant.tscn" id="Food_eggplant"]
 [ext_resource type="PackedScene" uid="uid://bm3lqk76v7t4g" path="res://Shared/scenes/foods/grow/fish.tscn" id="food_fish"]
 [ext_resource type="PackedScene" uid="uid://1m3ty8vnn8yh" path="res://Shared/scenes/foods/glow/mango.tscn" id="food_mango"]
 [ext_resource type="PackedScene" uid="uid://1noynvkg3p2r" path="res://Shared/scenes/foods/grow/milk.tscn" id="food_milk"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/mungo_bean.tscn" id="Food_mungo_bean"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/noodle.tscn" id="Food_noodle"]
 [ext_resource type="PackedScene" uid="uid://cvcrk8qnu1wgn" path="res://Shared/scenes/foods/go/oats.tscn" id="food_oats"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/pancake.tscn" id="Food_pancake"]
 [ext_resource type="PackedScene" uid="uid://xyv7qaxg47y3" path="res://Shared/scenes/foods/glow/papaya.tscn" id="food_papaya"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/pineapple.tscn" id="Food_pineapple"]
 [ext_resource type="PackedScene" uid="uid://bv6f0mssw7358" path="res://Shared/scenes/foods/go/potato.tscn" id="food_potato"]
 [ext_resource type="PackedScene" uid="uid://bk68vb36vu0c6" path="res://Shared/scenes/foods/go/rice.tscn" id="food_rice"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/shrimp.tscn" id="Food_shrimp"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/glow/strawberry.tscn" id="Food_strawberry"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/sweet_potato.tscn" id="Food_sweet_potato"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/go/taro_root.tscn" id="Food_taro_root"]
+[ext_resource type="PackedScene" path="res://Shared/scenes/foods/grow/tofu.tscn" id="Food_tofu"]
 [ext_resource type="Script" uid="uid://dciw84ymwe7es" path="res://Level2/scripts/tutorial/level2_tutorial.gd" id="level2_tutorial"]
 [ext_resource type="Script" uid="uid://dpdcmdidu1mpy" path="res://Shared/scripts/ui/battle_pause_controls.gd" id="pause_controller"]
 [ext_resource type="Script" uid="uid://jmt73tcvh7qp" path="res://Shared/scripts/ui/codex_token_drops.gd" id="TokenDrops"]
@@ -95,33 +82,14 @@ texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
 [sub_resource type="StyleBoxEmpty" id="BasketStyle"]
 
-[sub_resource type="StyleBoxFlat" id="PauseButtonStyle"]
-bg_color = Color(0.09, 0.14, 0.13, 0.94)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.57, 0.71, 0.65, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="PauseButtonHover"]
-bg_color = Color(0.19, 0.31, 0.25, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.74, 0.88, 0.7, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+[sub_resource type="AtlasTexture" id="BattlePauseCrop"]
+atlas = ExtResource("BattlePauseArt")
+region = Rect2(3, 3, 97, 25)
+filter_clip = true
 
 [node name="Level2Canteen" type="Control" unique_id=1050001622]
 layout_mode = 3
@@ -215,10 +183,9 @@ offset_top = 75.0
 offset_right = 552.0
 offset_bottom = 118.0
 theme_override_font_sizes/font_size = 14
+text = "Easy   •   Answered 0 / 10   •   Correct 0 / 6 to pass
+Time left  03:00"
 horizontal_alignment = 1
-
-text = "Easy   •   Answered 0 / 10   •   Correct 0 / 6 to pass\nTime left  03:00"
-
 vertical_alignment = 1
 
 [node name="Question" type="Control" parent="Layout/Content" unique_id=755222227]
@@ -266,7 +233,6 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 
 [node name="Retry" type="Button" parent="Layout/Content/Question/FoodCard/Result" unique_id=1599092613]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 92.5
@@ -274,10 +240,10 @@ offset_top = 52.0
 offset_right = 212.5
 offset_bottom = 85.0
 size_flags_horizontal = 4
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 text = "  Play again  "
 
 [node name="BackToMap" type="Button" parent="Layout/Content/Question/FoodCard/Result" unique_id=1438560260]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 76.0
@@ -285,6 +251,7 @@ offset_top = 99.0
 offset_right = 229.0
 offset_bottom = 132.0
 size_flags_horizontal = 4
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 text = "  Back to Level Map  "
 
 [node name="Feedback" type="Label" parent="Layout/Content" unique_id=220060]
@@ -343,9 +310,9 @@ metadata/editable_baked_size = Vector2(148, 88)
 
 [node name="Go" type="TextureRect" parent="Layout/Content/Baskets/GO/Go2/Content" unique_id=713045576]
 layout_mode = 0
-offset_top = 7.0
+offset_top = 13.0
 offset_right = 148.0
-offset_bottom = 51.0
+offset_bottom = 57.0
 mouse_filter = 2
 texture = ExtResource("20_yaw27")
 expand_mode = 1
@@ -403,9 +370,9 @@ metadata/editable_baked_size = Vector2(148, 88)
 
 [node name="Glow" type="TextureRect" parent="Layout/Content/Baskets/GLOW/Glow2/Content" unique_id=574420238]
 layout_mode = 0
-offset_top = 7.0
+offset_top = 11.0
 offset_right = 148.0
-offset_bottom = 51.0
+offset_bottom = 55.0
 mouse_filter = 2
 texture = ExtResource("23_cnx41")
 expand_mode = 1
@@ -463,9 +430,9 @@ metadata/editable_baked_size = Vector2(148, 88)
 
 [node name="Grow" type="TextureRect" parent="Layout/Content/Baskets/GROW/Grow2/Content" unique_id=487249199]
 layout_mode = 0
-offset_top = 7.0
+offset_top = 12.0
 offset_right = 148.0
-offset_bottom = 51.0
+offset_bottom = 56.0
 mouse_filter = 2
 texture = ExtResource("25_ogelm")
 expand_mode = 1
@@ -502,14 +469,29 @@ tutorial_path = NodePath("../Level2Tutorial")
 running_property = &"running"
 
 [node name="PauseButton" type="Button" parent="PauseControls" unique_id=1895265075]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 visible = false
 offset_left = 12.0
 offset_top = 12.0
 offset_right = 100.0
 offset_bottom = 48.0
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("PauseButtonStyle")
-theme_override_styles/pressed = SubResource("PauseButtonHover")
-theme_override_styles/hover = SubResource("PauseButtonHover")
-text = "PAUSE"
+accessibility_name = "Pause"
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+
+[node name="ButtonImage" type="TextureRect" parent="PauseControls/PauseButton" unique_id=407469527]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("BattlePauseCrop")
+expand_mode = 1
+offset_top = 4.0
+offset_bottom = -4.0
+stretch_mode = 0
+script = ExtResource("BattlePauseFeedback")

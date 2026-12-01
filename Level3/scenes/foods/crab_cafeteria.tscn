@@ -46,7 +46,7 @@ height = 83.66014
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=548334532]
 position = Vector2(0, -5.9604645e-08)
-scale = Vector2(0.5976562, 0.5976562)
+scale = Vector2(0.50800777, 0.50800777)
 sprite_frames = SubResource("FoodFrames")
 animation = &"attack"
 script = ExtResource("3_yw7ac")

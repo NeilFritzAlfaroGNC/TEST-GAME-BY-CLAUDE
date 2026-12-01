@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tqetosunxxsq"
-path="res://.godot/imported/pixellab-Create-a---16-bit-pixel-art-UI-1796035886162.png-404d3ab56119925a4b87931ddce1e916.ctex"
+uid="uid://c4i3perply1lg"
+path="res://.godot/imported/Equip_Uquip - Copy.png-1088c4a1463f35ab7b39dcaa6892c7f7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Shared/assets/MapLevel/pixellab-Create-a---16-bit-pixel-art-UI-1796035886162.png"
-dest_files=["res://.godot/imported/pixellab-Create-a---16-bit-pixel-art-UI-1796035886162.png-404d3ab56119925a4b87931ddce1e916.ctex"]
+source_file="res://Shared/assets/UI/Buttons/Equip_Uquip - Copy.png"
+dest_files=["res://.godot/imported/Equip_Uquip - Copy.png-1088c4a1463f35ab7b39dcaa6892c7f7.ctex"]
 
 [params]
 

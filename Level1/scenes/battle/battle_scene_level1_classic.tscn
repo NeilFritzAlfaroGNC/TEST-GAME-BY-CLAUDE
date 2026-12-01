@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://bl355loi4x43o"]
 
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/PAUSE-2.png" id="BattlePauseArt"]
+[ext_resource type="Script" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="BattlePauseFeedback"]
 [ext_resource type="PackedScene" path="res://Level1/scenes/foods/tofu.tscn" id="SpawnFood_tofu"]
 
 [ext_resource type="PackedScene" path="res://Level1/scenes/foods/taro_root.tscn" id="SpawnFood_taro_root"]
@@ -82,6 +84,11 @@
 [ext_resource type="Resource" uid="uid://dkwf1yl6dqjoe" path="res://data/Level1/difficulty/level1_normal.tres" id="normal"]
 [ext_resource type="Script" uid="uid://dpdcmdidu1mpy" path="res://Shared/scripts/ui/battle_pause_controls.gd" id="pause_controller"]
 [ext_resource type="Script" uid="uid://b26s0goya1r08" path="res://Level1/scripts/tutorial/level1_guided_tutorial.gd" id="tutorial_guide"]
+
+[sub_resource type="AtlasTexture" id="BattlePauseCrop"]
+atlas = ExtResource("BattlePauseArt")
+region = Rect2(3, 3, 97, 25)
+filter_clip = true
 
 [sub_resource type="RectangleShape2D" id="Floor2_Platform"]
 size = Vector2(800, 12)
@@ -3077,8 +3084,22 @@ offset_left = 12.0
 offset_top = 12.0
 offset_right = 100.0
 offset_bottom = 48.0
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("PauseButtonStyle")
-theme_override_styles/pressed = SubResource("PauseButtonHover")
-theme_override_styles/hover = SubResource("PauseButtonHover")
-text = "PAUSE"
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+accessibility_name = "Pause"
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+
+[node name="ButtonImage" type="TextureRect" parent="PauseControls/PauseButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("BattlePauseCrop")
+expand_mode = 1
+offset_top = 4.0
+offset_bottom = -4.0
+stretch_mode = 0
+script = ExtResource("BattlePauseFeedback")
+
