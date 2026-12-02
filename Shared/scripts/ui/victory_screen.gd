@@ -75,6 +75,7 @@ const TANJANGCO_LEVEL_ID := "scene3_level_3"
 ### auto_layout_content: Toggle auto layout content. True enables the named option; false disables it.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
 @export var auto_layout_content: bool = true
+@export var retry_artwork: Texture2D
 ### reward_cell_scene: Scene template(s) for reward cell scene. Assign compatible .tscn resources in the Inspector rather than image files.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
 @export var reward_cell_scene: PackedScene = preload("res://Shared/scenes/victory/reward_cell.tscn")
@@ -147,7 +148,8 @@ func _show_token_rewards() -> void:
 	### Local variable reward_list starts as the scene node $ColorRect/CenterContainer/VBoxContainer/TokenRewards (% uses a scene-unique name; $ uses a node path).
 	var reward_list: Control = $ColorRect/CenterContainer/VBoxContainer/TokenRewards
 	### Local variable grid starts as reward_list.get_node("Grid").
-	var grid: Control = reward_list.get_node("Grid")
+	var scroll: Control = reward_list.get_node("RewardScroll")
+	var grid: Control = scroll.get_node("Grid")
 	### Repeat the indented block for child in grid.get_children():grid.remove_child(child);child.queue_free(). The loop variable changes on each pass.
 	for child in grid.get_children():grid.remove_child(child);child.queue_free()
 	### Set reward_list.visible to not rewards.is_empty() or coins > 0. This controls display visibility; hidden nodes are not automatically removed.
@@ -186,12 +188,23 @@ func _show_token_rewards() -> void:
 		slot.set_entry(entry)
 		### Set slot.tooltip_text to reward.
 		slot.tooltip_text = reward
-	### Run EDITABLE_LAYOUT.grid(grid,reward_columns,reward_spacing). Arguments supply this call inputs; see the named function definition for its detailed behavior.
-	EDITABLE_LAYOUT.grid(grid,reward_columns,reward_spacing)
-	### Set grid.size to grid.custom_minimum_size.
+	### Fit whole cells inside the editable rewards box. Additional rows scroll vertically.
+	var cell_width := 0.0
+	for cell: Control in grid.get_children():
+		cell_width = maxf(cell_width, maxf(cell.size.x, cell.get_combined_minimum_size().x))
+	var columns_that_fit := floori((scroll.size.x - 8.0 + reward_spacing.x) / (cell_width + reward_spacing.x))
+	var columns := clampi(columns_that_fit, 1, mini(reward_columns, grid.get_child_count()))
+	EDITABLE_LAYOUT.grid(grid, columns, reward_spacing)
 	grid.size = grid.custom_minimum_size
-	### Set reward_list.custom_minimum_size.y to the smaller value from minf(ceilf(float(grid.get_child_count())/reward_columns)*64.0,reward_maximum_height).
-	reward_list.custom_minimum_size.y = minf(ceilf(float(grid.get_child_count())/reward_columns)*64.0,reward_maximum_height)
+	grid.position.x = maxf(0.0, (scroll.size.x - grid.size.x) * 0.5)
+	grid.position.y = maxf(0.0, (scroll.size.y - grid.size.y) * 0.5)
+	### Center an incomplete final row within the same rewards box.
+	var final_row_count := grid.get_child_count() % columns
+	if final_row_count > 0:
+		var row_inset := (columns - final_row_count) * (cell_width + reward_spacing.x) * 0.5
+		for index in range(grid.get_child_count() - final_row_count, grid.get_child_count()):
+			var cell := grid.get_child(index) as Control
+			cell.position.x += row_inset
 
 ### _reward_cell: Reward cell. Follow the statements below for the exact conditions and data changes. Instantiation creates a runtime copy; edit the referenced .tscn for its template appearance.
 ### Inputs: grid: Control,count: int. Callers supply these values; a value after = is the fallback when omitted.
@@ -292,7 +305,13 @@ func _configure_next_level_button() -> void:
 	### Local variable completed_level starts as ProgressManager.last_completed_level_id.
 	var completed_level: String = ProgressManager.last_completed_level_id
 	### Set next_level_button.text to "RETRY" if completed_level == TANJANGCO_LEVEL_ID else "NEXT LEVEL"; choose the first value when the condition is true, otherwise the second.
-	next_level_button.text = "RETRY" if completed_level == TANJANGCO_LEVEL_ID else "NEXT LEVEL"
+	var retry := completed_level == TANJANGCO_LEVEL_ID
+	var image := next_level_button.get_node_or_null("ButtonImage") as TextureRect
+	next_level_button.accessibility_name = "Retry" if retry else "Next Level"
+	if retry and image and retry_artwork:
+		image.texture = retry_artwork
+	elif image == null:
+		next_level_button.text = "RETRY" if completed_level == TANJANGCO_LEVEL_ID else "NEXT LEVEL"
 	### Set next_level_button.disabled to _next_action_path().is_empty().
 	next_level_button.disabled = _next_action_path().is_empty()
 

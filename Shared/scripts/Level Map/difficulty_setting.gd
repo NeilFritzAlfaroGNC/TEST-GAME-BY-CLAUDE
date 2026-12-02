@@ -256,7 +256,13 @@ func _open_character_selection() -> void:
 ### _style_locked_buttons: Style locked buttons. Follow the statements below for the exact conditions and data changes.
 func _style_locked_buttons() -> void:
 	### Run _apply_locked_style(endless_button). Arguments supply this call inputs; see the named function definition for its detailed behavior.
-	if endless_button is Button:
+	### Endless uses its locked artwork until its button is enabled.
+	if endless_button is TextureButton:
+		$MenuPanel/DifficultyPanel/EndlessButton/EndlessImage.texture = (
+			preload("res://Shared/assets/New Update/Difficulty/endless locked.png") if endless_button.disabled
+			else preload("res://Shared/assets/New Update/Difficulty/Endless.png")
+		)
+	elif endless_button is Button:
 		_apply_locked_style(endless_button as Button)
 
 
@@ -383,7 +389,11 @@ func _refresh_hard_unlock() -> void:
 	### Set hard_button.tooltip_text to "" if unlocked or _uses_touch_input() else HARD_UNLOCK_HINT; choose the first value when the condition is true, otherwise the second.
 	hard_button.tooltip_text = "" if unlocked or _uses_touch_input() else HARD_UNLOCK_HINT
 	if hard_button is TextureButton:
-		hard_button.modulate = Color.WHITE if unlocked else Color(0.55, 0.55, 0.55)
+		### The locked image already shows the lock, so display it at full color.
+		$MenuPanel/DifficultyPanel/HardButton/HardImage.texture = (
+			preload("res://Shared/assets/New Update/Difficulty/Hard.png") if unlocked
+			else preload("res://Shared/assets/New Update/Difficulty/hard locked.png")
+		)
 		return
 	var text_button := hard_button as Button
 

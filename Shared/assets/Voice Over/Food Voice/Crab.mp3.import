@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d08qyotku471n"
+path="res://.godot/imported/Crab.mp3-b82bfb682308dcaa10b4ae96ba33e0af.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Crab.mp3"
+dest_files=["res://.godot/imported/Crab.mp3-b82bfb682308dcaa10b4ae96ba33e0af.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

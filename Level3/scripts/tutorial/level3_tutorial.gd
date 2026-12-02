@@ -59,7 +59,7 @@ enum Phase { FINISHED, WAIT_MONSTER, EXPLANATION, PRACTICE, COMPLETE }
 @export_multiline var bars_text: String = "Select a sick child to see their three nutrition bars: GO, GLOW, and GROW."
 ### depletion_text: Displayed depletion text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
-@export_multiline var depletion_text: String = "Bars that are not full slowly drain. A sick child leaves only when at least one bar reaches 0%. Keep feeding all three kinds of healthy food."
+@export_multiline var depletion_text: String = "Bars that are not full slowly drain. A sick child leaves only when at least one bar reaches 0%.\n\nKeep feeding all three kinds of healthy food."
 ### conveyor_text: Displayed conveyor text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
 @export_multiline var conveyor_text: String = "The conveyor prioritizes any missing category. Look for GO, GLOW, and GROW foods."
@@ -68,16 +68,16 @@ enum Phase { FINISHED, WAIT_MONSTER, EXPLANATION, PRACTICE, COMPLETE }
 @export_multiline var feeding_text: String = "Drag a food onto the sick child to fill the matching GO, GLOW, or GROW bar."
 ### locks_text: Displayed locks text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
-@export_multiline var locks_text: String = "A full bar stays at 100%. Fill all three to make the child healthy! They may join nearby friends to play."
+@export_multiline var locks_text: String = "A full bar stays at 100%.\n\nFill all three to make the child healthy! They may join nearby friends to play."
 ### spawn_limit_text: Displayed spawn limit text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
-@export_multiline var spawn_limit_text: String = "Only one sick child appears during practice. Afterwards, fewer can be on screen as you get closer to the cure goal."
+@export_multiline var spawn_limit_text: String = "Only one sick child appears during practice.\n\nAfterwards, fewer can be on screen as you get closer to the cure goal."
 ### practice_text: Displayed practice text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
 @export_multiline var practice_text: String = "Your turn! Feed the sick child until all three nutrition bars are full."
 ### complete_text: Displayed complete text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
-@export_multiline var complete_text: String = "You helped your first child! Click any mystery tokens that drop. Clear Level 3 to unlock what you collected."
+@export_multiline var complete_text: String = "You helped your first child! Congratulations!\n\nNow Continue helping other sick child and let's make the school lively again."
 
 ### Runtime state battle is declared here; its type constrains values assigned later. A normal var is not an Inspector setting; functions below update it during play.
 var battle: Node

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cg6utu2bwm6nr"
+path="res://.godot/imported/Mungo Bean.mp3-d95ed825285b4143bfe03b42a061b425.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Mungo Bean.mp3"
+dest_files=["res://.godot/imported/Mungo Bean.mp3-d95ed825285b4143bfe03b42a061b425.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

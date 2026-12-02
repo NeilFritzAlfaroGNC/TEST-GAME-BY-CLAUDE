@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ck88lcehcsurn"]
 
-[ext_resource type="Texture2D" uid="uid://dyaqb33ijyrcc" path="res://Shared/assets/MainMenu/Screen/MainMenu.png" id="1_763m4"]
 [ext_resource type="FontFile" uid="uid://dhqfr3da5bl43" path="res://Shared/assets/Fonts/Imported/Times New Roman/bundled_font.tres" id="2_vkb21"]
 [ext_resource type="Script" uid="uid://bouepm5t5onop" path="res://Shared/scripts/Main Menu/main_menu_panel.gd" id="3_763m4"]
+[ext_resource type="Texture2D" uid="uid://ersr422oahty" path="res://Shared/assets/New Update/MainMenu/pixellab-Create-a-high-quality-2D-anime-1793553119185 (1).png" id="3_augnc"]
 [ext_resource type="Texture2D" uid="uid://cklus5jvxe2dn" path="res://Shared/assets/MainMenu/Buttons/button_blue_normal.png" id="5_3qw56"]
 [ext_resource type="Texture2D" uid="uid://byne8yeejhjiy" path="res://Shared/assets/MainMenu/Buttons/button_blue_pressed.png" id="6_mahkx"]
 [ext_resource type="Texture2D" uid="uid://df8c27cw30y4q" path="res://Shared/assets/MainMenu/Buttons/button_blue_hover.png" id="7_oihe1"]
@@ -13,6 +13,110 @@
 [ext_resource type="Texture2D" uid="uid://bx46q0kunr87e" path="res://Shared/assets/UI/Buttons/Reset.png" id="reset_image"]
 [ext_resource type="Texture2D" uid="uid://cdpv5d75x76r5" path="res://Shared/assets/UI/Buttons/Sound_OFF.png" id="sound_off"]
 [ext_resource type="Texture2D" uid="uid://dcouc2ov10h24" path="res://Shared/assets/UI/Buttons/Sound_ON.png" id="sound_on"]
+[ext_resource type="Texture2D" uid="uid://lso62qjqi7ki" path="res://Shared/assets/New Update/Waving Student/Double/frame_000.png" id="WaveDouble0"]
+[ext_resource type="Texture2D" uid="uid://b5wokr23cvdh6" path="res://Shared/assets/New Update/Waving Student/Double/frame_001.png" id="WaveDouble1"]
+[ext_resource type="Texture2D" uid="uid://bfo42t26mmrge" path="res://Shared/assets/New Update/Waving Student/Double/frame_002.png" id="WaveDouble2"]
+[ext_resource type="Texture2D" uid="uid://bh0kpjh6c852v" path="res://Shared/assets/New Update/Waving Student/Double/frame_003.png" id="WaveDouble3"]
+[ext_resource type="Texture2D" uid="uid://b87fd3pbhu5y7" path="res://Shared/assets/New Update/Waving Student/Double/frame_004.png" id="WaveDouble4"]
+[ext_resource type="Texture2D" uid="uid://bsbna7shffuns" path="res://Shared/assets/New Update/Waving Student/Double/frame_005.png" id="WaveDouble5"]
+[ext_resource type="Texture2D" uid="uid://ppxja33pw680" path="res://Shared/assets/New Update/Waving Student/Double/frame_006.png" id="WaveDouble6"]
+[ext_resource type="Texture2D" uid="uid://cghromexgv6bc" path="res://Shared/assets/New Update/Waving Student/Double/frame_007.png" id="WaveDouble7"]
+[ext_resource type="Texture2D" uid="uid://cht46ha72r5lt" path="res://Shared/assets/New Update/Waving Student/Double/frame_008.png" id="WaveDouble8"]
+[ext_resource type="Texture2D" uid="uid://bnqgu2xlcmmhr" path="res://Shared/assets/New Update/Waving Student/Double/frame_009.png" id="WaveDouble9"]
+[ext_resource type="Texture2D" uid="uid://b8bywn57rwlqf" path="res://Shared/assets/New Update/Waving Student/Double/frame_010.png" id="WaveDouble10"]
+[ext_resource type="Texture2D" uid="uid://d1uvn25qcw0ia" path="res://Shared/assets/New Update/Waving Student/Single/frame_000.png" id="WaveSingle0"]
+[ext_resource type="Texture2D" uid="uid://bo8jnkh6fipxa" path="res://Shared/assets/New Update/Waving Student/Single/frame_001.png" id="WaveSingle1"]
+[ext_resource type="Texture2D" uid="uid://daw74gnrnd3oi" path="res://Shared/assets/New Update/Waving Student/Single/frame_002.png" id="WaveSingle2"]
+[ext_resource type="Texture2D" uid="uid://c8qiytgf8ifrv" path="res://Shared/assets/New Update/Waving Student/Single/frame_003.png" id="WaveSingle3"]
+[ext_resource type="Texture2D" uid="uid://cs52i1j8ri3h2" path="res://Shared/assets/New Update/Waving Student/Single/frame_004.png" id="WaveSingle4"]
+[ext_resource type="Texture2D" uid="uid://b3mqekyeclu7g" path="res://Shared/assets/New Update/Waving Student/Single/frame_005.png" id="WaveSingle5"]
+[ext_resource type="Texture2D" uid="uid://d3nnhvfpfo22f" path="res://Shared/assets/New Update/Waving Student/Single/frame_006.png" id="WaveSingle6"]
+[ext_resource type="Texture2D" uid="uid://djt55sku8c4ih" path="res://Shared/assets/New Update/Waving Student/Single/frame_007.png" id="WaveSingle7"]
+[ext_resource type="Texture2D" uid="uid://drwvh67nwjrp3" path="res://Shared/assets/New Update/Waving Student/Single/frame_008.png" id="WaveSingle8"]
+[ext_resource type="Texture2D" uid="uid://tj3cumwwejl1" path="res://Shared/assets/New Update/Waving Student/Single/frame_009.png" id="WaveSingle9"]
+[ext_resource type="Texture2D" uid="uid://bohn0kbhmua3o" path="res://Shared/assets/New Update/Waving Student/Single/frame_010.png" id="WaveSingle10"]
+
+[sub_resource type="SpriteFrames" id="WaveSingle"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("WaveSingle0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveSingle1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveSingle2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveSingle3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveSingle4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveSingle5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveSingle6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveSingle7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveSingle8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveSingle9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveSingle10")
+}],
+"loop": 1,
+"name": &"wave",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="WaveDouble"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("WaveDouble0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveDouble1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveDouble2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveDouble3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveDouble4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveDouble5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveDouble6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveDouble7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveDouble8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveDouble9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("WaveDouble10")
+}],
+"loop": 1,
+"name": &"wave",
+"speed": 10.0
+}]
 
 [sub_resource type="StyleBoxFlat" id="LightGreyMenuPanel"]
 bg_color = Color(0.82, 0.82, 0.82, 0)
@@ -67,25 +171,44 @@ custom_minimum_size = Vector2(956, 440)
 layout_mode = 0
 offset_right = 956.0
 offset_bottom = 440.0
-texture = ExtResource("1_763m4")
+texture = ExtResource("3_augnc")
 expand_mode = 1
+
+[node name="WavingStudentSingle" type="AnimatedSprite2D" parent="." unique_id=1864206823]
+texture_filter = 1
+position = Vector2(119, 222)
+scale = Vector2(1.2109376, 1.2109376)
+sprite_frames = SubResource("WaveSingle")
+animation = &"wave"
+autoplay = "wave"
+centered = false
+
+[node name="WavingStudentDouble" type="AnimatedSprite2D" parent="." unique_id=562377358]
+texture_filter = 1
+position = Vector2(666.9487, 226.99998)
+scale = Vector2(1.1089743, 1.1089743)
+sprite_frames = SubResource("WaveDouble")
+animation = &"wave"
+autoplay = "wave"
+centered = false
 
 [node name="main_menu_panel" type="Panel" parent="." unique_id=2005684378]
 custom_minimum_size = Vector2(280, 190)
 layout_mode = 0
 offset_left = 338.0
-offset_top = 194.0
+offset_top = 250.0
 offset_right = 618.0
-offset_bottom = 384.0
+offset_bottom = 440.0
 theme_override_styles/panel = SubResource("LightGreyMenuPanel")
 script = ExtResource("3_763m4")
 
 [node name="main_menu_button_container" type="Control" parent="main_menu_panel" unique_id=1601377007]
 propagate_maximum_size = true
-anchors_preset = 0
+layout_mode = 1
+anchors_preset = 10
 anchor_right = 1.0
-offset_top = 56.0
-offset_bottom = 246.0
+offset_bottom = 190.0
+grow_horizontal = 2
 mouse_filter = 1
 metadata/editable_original_container = "VBoxContainer"
 metadata/editable_baked_size = Vector2(280, 190)
@@ -118,6 +241,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -0.5
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -138,10 +262,25 @@ grow_horizontal = 2
 mouse_default_cursor_shape = 2
 accessibility_name = "Mute all sound"
 toggle_mode = true
-texture_normal = SubResource("Sound_on")
-texture_pressed = SubResource("Sound_off")
 ignore_texture_size = true
-stretch_mode = 0
+
+[node name="SoundOnImage" type="TextureRect" parent="main_menu_panel/main_menu_button_container/SoundButton" unique_id=1451056323]
+layout_mode = 0
+offset_right = 188.0
+offset_bottom = 45.0
+mouse_filter = 2
+texture = SubResource("Sound_on")
+expand_mode = 1
+
+[node name="SoundOffImage" type="TextureRect" parent="main_menu_panel/main_menu_button_container/SoundButton" unique_id=941448471]
+visible = false
+layout_mode = 0
+offset_left = 12.5
+offset_right = 175.5
+offset_bottom = 45.0
+mouse_filter = 2
+texture = SubResource("Sound_off")
+expand_mode = 1
 
 [node name="Reset" type="TextureButton" parent="main_menu_panel/main_menu_button_container" unique_id=1514277673]
 visible = false
@@ -218,6 +357,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 2.0
+offset_right = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -241,10 +382,10 @@ cancel_button_text = "No, Stay"
 
 [node name="StudentResetReveal" type="Button" parent="." unique_id=2092120979]
 layout_mode = 0
-offset_left = 625.0
-offset_top = 240.0
-offset_right = 880.0
-offset_bottom = 410.0
+offset_left = 633.0
+offset_top = 232.0
+offset_right = 888.0
+offset_bottom = 402.0
 focus_mode = 0
 theme_override_styles/normal = SubResource("SecretStudentArea")
 theme_override_styles/pressed = SubResource("SecretStudentArea")

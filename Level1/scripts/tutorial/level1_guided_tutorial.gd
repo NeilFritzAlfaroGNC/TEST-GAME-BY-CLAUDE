@@ -64,19 +64,19 @@ enum Phase { WAIT_STUDENT, EXPLANATION, WAIT_TRANSFORMATION, PRACTICE, FINISHED 
 @export_group("Tutorial Text")
 ### student_appears_text: Displayed student appears text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
-@export_multiline var student_appears_text: String = "These students are buying junk food from the school cafeteria. Let's see what happens when they eat too much!"
+@export_multiline var student_appears_text: String = "These students are buying junk food from the school cafeteria.\n\nLet's see what happens when they eat too much!"
 ### transformation_text: Displayed transformation text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
 @export_multiline var transformation_text: String = "Oh no! The student has turned into a monster after eating too much junk food!"
 ### objective_text: Displayed objective text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
-@export_multiline var objective_text: String = "Feed the monsters healthy food before the timer runs out! Careful drops help your accuracy, too."
+@export_multiline var objective_text: String = "Feed the monsters healthy food before the timer runs out!"
 ### conveyor_text: Displayed conveyor text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
-@export_multiline var conveyor_text: String = "Look at the conveyor belt! It carries healthy foods that you can use to rescue the students."
+@export_multiline var conveyor_text: String = "Look at the conveyor belt!\n\nIt carries healthy foods that you can use to rescue the students."
 ### dragging_text: Displayed dragging text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
-@export_multiline var dragging_text: String = "Drag a healthy food from the conveyor belt and drop it onto the monster to rescue the student!"
+@export_multiline var dragging_text: String = "Drag a healthy food from the conveyor belt\n\nand drop it onto the monster to rescue the student!"
 ### rescue_complete_text: Displayed rescue complete text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
 @export_multiline var rescue_complete_text: String = "Great job! Keep feeding healthy foods to the monsters and watch the time left!"
@@ -107,6 +107,7 @@ var ui_root: Control
 var shade: ColorRect
 ### Runtime state panel is declared here; its type constrains values assigned later. A normal var is not an Inspector setting; functions below update it during play.
 var panel: Panel
+var _pages := preload("res://Shared/scripts/ui/tutorial_text_pages.gd").new()
 ### Runtime state message_label is declared here; its type constrains values assigned later. A normal var is not an Inspector setting; functions below update it during play.
 var message_label: Label
 ### Runtime state step_label is declared here; its type constrains values assigned later. A normal var is not an Inspector setting; functions below update it during play.
@@ -281,18 +282,13 @@ func _show_step(index: int) -> void:
 	phase = Phase.PRACTICE if index == 4 else Phase.EXPLANATION
 	### Local variable texts starts as [student_appears_text,transformation_text,objective_text,conveyor_text,dragging_text,rescue_complete_text].
 	var texts := [student_appears_text,transformation_text,objective_text,conveyor_text,dragging_text,rescue_complete_text]
-	### Set message_label.text to texts[index].
-	message_label.text = texts[index]
-	### Set step_label.text to "LEVEL 1 · TUTORIAL %d / 6" % (index+1).
-	step_label.text = "LEVEL 1 · TUTORIAL    %d / 6" % (index+1)
-	### Set next_button.text to "Continue" if index in [4,5] else "Next"; choose the first value when the condition is true, otherwise the second.
-	next_button.text = "Continue" if index in [4,5] else "Next"
-	### Set next_button.visible to index != 4 or not require_first_successful_rescue. This controls display visibility; hidden nodes are not automatically removed.
-	next_button.visible = index != 4 or not require_first_successful_rescue
+	var width := minf(dialogue_width, get_viewport().get_visible_rect().size.x - 32.0)
+	_pages.start(panel, width, "LEVEL 1 · TUTORIAL    %d / 6" % (index + 1), texts[index],
+		index != 4 or not require_first_successful_rescue, "Continue" if index in [4, 5] else "Next")
 	### Set skip_button.visible to allow_skip_tutorial. This controls display visibility; hidden nodes are not automatically removed.
 	skip_button.visible = allow_skip_tutorial
 	### Set shade.mouse_filter to Control.MOUSE_FILTER_IGNORE if index == 4 else Control.MOUSE_FILTER_STOP; choose the first value when the condition is true, otherwise the second.
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE if index == 4 else Control.MOUSE_FILTER_STOP
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE if index == 4 and not _pages.has_more() else Control.MOUSE_FILTER_STOP
 	### Send a uniform value to the shader material; shader names must match exactly. _material.set_shader_parameter("dim_amount",interactive_opacity if index == 4 else explanation_opacity)
 	_material.set_shader_parameter("dim_amount",interactive_opacity if index == 4 else explanation_opacity)
 	### Only run the indented branch when index == 4. Comparisons/and/or below decide eligibility.
@@ -306,7 +302,10 @@ func _show_step(index: int) -> void:
 				### Set _previously_fed[node.get_instance_id()] to true (enabled/yes).
 				_previously_fed[node.get_instance_id()] = true
 		### Run _release_pause(). Arguments supply this call inputs; see the named function definition for its detailed behavior.
-		_release_pause()
+		if _pages.has_more():
+			_request_pause()
+		else:
+			_release_pause()
 	### Fallback branch: run this only when the preceding if/elif conditions did not match.
 	else:
 		### Run _request_pause(). Arguments supply this call inputs; see the named function definition for its detailed behavior.
@@ -328,6 +327,12 @@ func _show_step(index: int) -> void:
 
 ### _on_next: Signal/event handler for next. The connection (usually in _ready) decides when this runs.
 func _on_next() -> void:
+	if _pages.advance(panel):
+		if phase == Phase.PRACTICE and not _pages.has_more():
+			shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_release_pause()
+		_update_highlights()
+		return
 	### Only run the indented branch when phase == Phase.FINISHED. Comparisons/and/or below decide eligibility.
 	if phase == Phase.FINISHED:
 		### Stop this function now; no later statements in this call run.

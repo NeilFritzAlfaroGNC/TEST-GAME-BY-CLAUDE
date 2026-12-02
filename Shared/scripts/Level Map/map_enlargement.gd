@@ -1,4 +1,4 @@
-### SCRIPT PURPOSE: Uses one zoom/pan system for the map and Cafeteria, Mesa Hall and Tanjangco Hall locations, with unlock checks.
+### SCRIPT PURPOSE: Uses one zoom/pan system for the map and Cafeteria, Mess Hall and Tanjangco Hall locations, with unlock checks.
 ### HOW TO EDIT: Edit Map Zoom, Location Zoom, Zoom Duration and Drag Threshold on the map image. Keep button/overlay paths matched to the scene tree.
 ### USED BY: res://Shared/scenes/level_map/level_map.tscn.
 ### READING: indentation defines blocks; = assigns, == compares, := infers a type, and : Type restricts values.
@@ -84,7 +84,7 @@ enum ZoomState {
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
 @export var require_canteen_completion: bool = true
 
-# Minimum Mesa Hall stars on the currently selected difficulty.
+# Minimum Mess Hall stars on the currently selected difficulty.
 ### required_canteen_stars: Minimum Level 2 stars on the selected difficulty required by this Level 3 map-lock check.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
 @export_range(1, 3, 1)
@@ -224,11 +224,8 @@ var saved_scene_tree: SceneTree = null
 ### Animate only the enlargement button font, keeping its bounds and click target stationary.
 @export_range(0.0,1.0,0.01,"suffix:s") var lock_pop_duration: float = 0.18
 @export_range(1.0,1.5,0.01) var lock_pop_multiplier: float = 1.18
-@export var locked_location_color := Color(0, 0, 0, 0)
-@export var available_location_color := Color("#484848")
-@export var locked_location_text_color := Color("#aaaaaa")
+@export var locked_location_text_color := Color("#422916")
 @export var available_location_text_color := Color(1, 0.99, 0.92, 1)
-@export var cleared_location_color := Color(0.025, 0.45, 0.19, 1)
 ### Match the unlocked Easy/Normal green background and cream-white text from shared_menu_theme.tres.
 @export var cleared_location_text_color := Color(1, 0.99, 0.92, 1)
 ### Cache each original style/override so switching difficulty or resetting restores uncleared boxes.
@@ -518,11 +515,11 @@ func _refresh_tanjangco_lock() -> void:
 ### _show_tanjangco_locked_message: Displays tanjangco locked message. Follow the statements below for the exact conditions and data changes.
 func _show_tanjangco_locked_message() -> void:
 
-	### Run _tanjangco_log( "Tanjangco locked! Earn at least " + str(required_canteen_stars) + " Mesa Hall star(s) on " + ProgressManager.current_dif.... Arguments supply this call inputs; see the named function definition for its detailed behavior.
+	### Run _tanjangco_log( "Tanjangco locked! Earn at least " + str(required_canteen_stars) + " Mess Hall star(s) on " + ProgressManager.current_dif.... Arguments supply this call inputs; see the named function definition for its detailed behavior.
 	_tanjangco_log(
 		"Tanjangco locked! Earn at least "
 		+ str(required_canteen_stars)
-		+ " Mesa Hall star(s) on "
+		+ " Mess Hall star(s) on "
 		+ ProgressManager.current_difficulty.capitalize()
 		+ "."
 	)
@@ -1195,18 +1192,11 @@ func _refresh_cleared_locations() -> void:
 			_present_location_lock(overlays[index] as Button, button, not cleared and not available[index])
 		### Always retain the location name; the enlargement overlay positions its lock above it.
 		button.text = String(original["location_caption"])
-		### Completion has priority. Otherwise show available dark grey or transparent locked boxes.
-		var box_color := cleared_location_color if cleared else (available_location_color if available[index] else locked_location_color)
-		var text_color := cleared_location_text_color if cleared else (available_location_text_color if available[index] else locked_location_text_color)
+		### Keep the location artwork tied to progression, even when the button is temporarily disabled for zoom.
+		var unlocked := cleared or available[index]
+		var text_color := cleared_location_text_color if cleared else (available_location_text_color if unlocked else locked_location_text_color)
+		var style: StyleBox = original["normal" if unlocked else "disabled"][0]
 		for state in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
-			### Copy the saved box so its rounded corners/margins stay intact in every state.
-			var base: StyleBox = original[state][0]
-			var style := base.duplicate() as StyleBoxFlat if base is StyleBoxFlat else StyleBoxFlat.new()
-			style.bg_color = box_color
-			### Make the entire locked box transparent, including any inherited border/shadow.
-			if not cleared and not available[index]:
-				style.border_color.a = 0.0
-				style.shadow_color.a = 0.0
 			button.add_theme_stylebox_override(state, style)
 		for key in ["font_color", "font_disabled_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
 			### Keep the semantic color visible in the overview too, without enabling locked input.

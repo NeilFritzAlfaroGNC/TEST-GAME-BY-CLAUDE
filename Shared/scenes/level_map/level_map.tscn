@@ -13,70 +13,35 @@
 [ext_resource type="Script" uid="uid://dnxfdy8gn1g5c" path="res://Shared/scripts/Level Map/level_map_tutorial.gd" id="MapTutorial"]
 [ext_resource type="Theme" uid="uid://bjcg2cosadjdj" path="res://data/ui/shared_menu_theme.tres" id="SharedMenuTheme"]
 
-[sub_resource type="StyleBoxFlat" id="LocationRounded_normal"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-corner_detail = 5
+[ext_resource type="Texture2D" path="res://Shared/assets/New Update/LevelMap/pixellab-Use-the-uploaded-Food-Heroes-C-1796193105515.png" id="LocationArt"]
 
-[sub_resource type="StyleBoxFlat" id="LocationRounded_pressed"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0, 0, 0, 0.6)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-corner_detail = 5
+[sub_resource type="AtlasTexture" id="LocationArtCrop"]
+atlas = ExtResource("LocationArt")
+region = Rect2(30, 48, 284, 95)
+filter_clip = true
 
-[sub_resource type="StyleBoxFlat" id="LocationRounded_hover"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.225, 0.225, 0.225, 0.6)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-corner_detail = 5
+[sub_resource type="StyleBoxTexture" id="LocationRounded_normal"]
+texture = SubResource("LocationArtCrop")
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
 
-[sub_resource type="StyleBoxFlat" id="LocationRounded_hover_pressed"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(1, 0.365, 0.365, 1)
-draw_center = false
+[sub_resource type="StyleBoxFlat" id="LocationRounded_disabled"]
+bg_color = Color(0.82, 0.67, 0.44, 1)
+border_color = Color(0.36, 0.23, 0.11, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-corner_detail = 1
-
-[sub_resource type="StyleBoxFlat" id="LocationRounded_disabled"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.3)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-corner_detail = 5
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
 
@@ -117,15 +82,17 @@ script = ExtResource("2_pu7l8")
 tanjangco_battle_path = "res://Level3/scenes/story/story_scene_level3.tscn"
 
 [node name="Cafeteria" type="Button" parent="MapClip/Map" unique_id=630625233]
+alignment = 1
+metadata/game_font_embolden = 1.0
 layout_mode = 0
 offset_left = 143.0
 offset_top = 94.0
 offset_right = 237.0
 offset_bottom = 125.0
 theme_override_styles/normal = SubResource("LocationRounded_normal")
-theme_override_styles/pressed = SubResource("LocationRounded_pressed")
-theme_override_styles/hover = SubResource("LocationRounded_hover")
-theme_override_styles/hover_pressed = SubResource("LocationRounded_hover_pressed")
+theme_override_styles/pressed = SubResource("LocationRounded_normal")
+theme_override_styles/hover = SubResource("LocationRounded_normal")
+theme_override_styles/hover_pressed = SubResource("LocationRounded_normal")
 theme_override_styles/disabled = SubResource("LocationRounded_disabled")
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
 text = "Cafeteria"
@@ -145,18 +112,20 @@ theme_override_styles/focus = SubResource("SmoothButtonFocus")
 text = "🔒"
 
 [node name="Canteen" type="Button" parent="MapClip/Map" unique_id=953703489]
+alignment = 1
+metadata/game_font_embolden = 1.0
 layout_mode = 0
 offset_left = 278.0
 offset_top = 94.0
 offset_right = 404.0
 offset_bottom = 125.0
 theme_override_styles/normal = SubResource("LocationRounded_normal")
-theme_override_styles/pressed = SubResource("LocationRounded_pressed")
-theme_override_styles/hover = SubResource("LocationRounded_hover")
-theme_override_styles/hover_pressed = SubResource("LocationRounded_hover_pressed")
+theme_override_styles/pressed = SubResource("LocationRounded_normal")
+theme_override_styles/hover = SubResource("LocationRounded_normal")
+theme_override_styles/hover_pressed = SubResource("LocationRounded_normal")
 theme_override_styles/disabled = SubResource("LocationRounded_disabled")
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
-text = "Mesa Hall"
+text = "Mess Hall"
 icon_alignment = 1
 script = ExtResource("6_5njr8")
 canteen_scene_path = "uid://cmansebgnrvd6"
@@ -174,6 +143,8 @@ theme_override_styles/focus = SubResource("SmoothButtonFocus")
 text = "🔒"
 
 [node name="Tanjangco" type="Button" parent="MapClip/Map" unique_id=1346039214]
+alignment = 1
+metadata/game_font_embolden = 1.0
 layout_mode = 0
 offset_left = 129.0
 offset_top = 133.0
@@ -181,9 +152,9 @@ offset_right = 241.0
 offset_bottom = 177.0
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("LocationRounded_normal")
-theme_override_styles/pressed = SubResource("LocationRounded_pressed")
-theme_override_styles/hover = SubResource("LocationRounded_hover")
-theme_override_styles/hover_pressed = SubResource("LocationRounded_hover_pressed")
+theme_override_styles/pressed = SubResource("LocationRounded_normal")
+theme_override_styles/hover = SubResource("LocationRounded_normal")
+theme_override_styles/hover_pressed = SubResource("LocationRounded_normal")
 theme_override_styles/disabled = SubResource("LocationRounded_disabled")
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
 text = "Tanjangco Hall"

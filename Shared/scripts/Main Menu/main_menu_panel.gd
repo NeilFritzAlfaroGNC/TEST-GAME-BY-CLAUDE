@@ -38,7 +38,11 @@ func _ready() -> void:
 	var sound_button := get_node_or_null("main_menu_button_container/SoundButton") as TextureButton
 	if sound_button:
 		sound_button.set_pressed_no_signal(AudioServer.is_bus_mute(0))
-		sound_button.toggled.connect(GameAudio.set_sound_muted)
+		_update_sound_art(sound_button, sound_button.button_pressed)
+		sound_button.toggled.connect(func(muted: bool) -> void:
+			GameAudio.set_sound_muted(muted)
+			_update_sound_art(sound_button, muted)
+		)
 	### Set _button_spacing to the larger value from maxf(0.0, reset_button.position.y - play_button.position.y - play_button.size.y).
 	if sound_button:
 		_button_spacing = sound_button.position.y - play_button.position.y - play_button.size.y
@@ -178,3 +182,10 @@ func _update_reset_button_layout() -> void:
 		next_y += step
 	reset_button.position.y = next_y
 	quit_button.position.y = next_y + step if reset_button.visible else next_y
+
+
+### Edit SoundOnImage and SoundOffImage in the scene to customize either state.
+func _update_sound_art(button: TextureButton, muted: bool) -> void:
+	button.get_node("SoundOnImage").visible = not muted
+	button.get_node("SoundOffImage").visible = muted
+	button.accessibility_name = "Enable all sound" if muted else "Mute all sound"

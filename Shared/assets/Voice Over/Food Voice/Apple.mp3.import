@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://iaq5k76dnj54"
+path="res://.godot/imported/Apple.mp3-11036fdf165fb51e05e8d7df20ca359b.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Apple.mp3"
+dest_files=["res://.godot/imported/Apple.mp3-11036fdf165fb51e05e8d7df20ca359b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

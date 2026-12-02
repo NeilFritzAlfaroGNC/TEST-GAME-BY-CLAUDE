@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bkireqq3ghxt4"
+path="res://.godot/imported/Strawberry.mp3-1a2815ca0bbe2fb1089e3f9af0904f7e.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Strawberry.mp3"
+dest_files=["res://.godot/imported/Strawberry.mp3-1a2815ca0bbe2fb1089e3f9af0904f7e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

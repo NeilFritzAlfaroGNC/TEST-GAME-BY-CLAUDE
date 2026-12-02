@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dd61hvly608e5"
+path="res://.godot/imported/Milk.mp3-b9224a259f0834ca9785baf4774f82d0.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Milk.mp3"
+dest_files=["res://.godot/imported/Milk.mp3-b9224a259f0834ca9785baf4774f82d0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

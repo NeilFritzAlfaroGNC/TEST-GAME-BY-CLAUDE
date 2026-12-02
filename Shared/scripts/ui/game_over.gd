@@ -15,6 +15,10 @@ const LEVEL_MAP_SCENE_PATH: String = "res://Shared/scenes/level_map/level_map.ts
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
 @export_multiline var failure_message: String = ""
 
+### Choose a sitting animation from the saved Profile student.
+const SHOP_LOOK := preload("res://Shared/scripts/shop/shop_look.gd")
+@onready var sitting_student: AnimatedSprite2D = $Background/CenterContainer/VBoxContainer/SittingStudent
+
 ### Wait until this node is ready, then store retry_button = the scene node $Background/CenterContainer/VBoxContainer/RetryButton (% uses a scene-unique name; $ uses a node path). Keep the node path/name valid if you rename scene children.
 @onready var retry_button: Button = $Background/CenterContainer/VBoxContainer/RetryButton
 ### Wait until this node is ready, then store main_menu_button = the scene node $Background/CenterContainer/VBoxContainer/MainMenuButton (% uses a scene-unique name; $ uses a node path). Keep the node path/name valid if you rename scene children.
@@ -31,6 +35,7 @@ func _ready() -> void:
 		$Background/CenterContainer/VBoxContainer/Message.text = failure_message
 	### Run set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT). Arguments supply this call inputs; see the named function definition for its detailed behavior.
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_play_sitting_animation()
 
 	### Only run the indented branch when not retry_button.pressed.is_connected(_on_retry_pressed). Comparisons/and/or below decide eligibility.
 	if not retry_button.pressed.is_connected(_on_retry_pressed):
@@ -109,3 +114,15 @@ func _on_main_menu_pressed() -> void:
 	if error != OK:
 		### Write this diagnostic message to Godot Output/Debugger: push_error("[GameOver] Could not load Level Map. Error: %s" % error). This message alone does not change gameplay.
 		push_error("[GameOver] Could not load Level Map. Error: %s" % error)
+
+### Use the same default student as Profile when no look has been saved.
+func _play_sitting_animation() -> void:
+	var look := SHOP_LOOK.load_look()
+	var student := "boy" if look.get("student") == &"student_male" else "girl"
+	var direction := "south" if randi_range(0, 1) == 0 else "south-west"
+	var animation_name := StringName("%s_%s" % [student, direction])
+	var frame := sitting_student.sprite_frames.get_frame_texture(animation_name, 0)
+	### Give all four poses the same height and align their feet.
+	sitting_student.scale = Vector2.ONE * (158.0 / frame.get_height())
+	sitting_student.offset.y = -frame.get_height() * 0.5
+	sitting_student.play(animation_name)

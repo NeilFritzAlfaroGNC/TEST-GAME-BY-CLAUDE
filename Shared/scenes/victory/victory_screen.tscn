@@ -2,54 +2,33 @@
 
 [ext_resource type="Script" uid="uid://cj2f8uyjbt1vx" path="res://Shared/scripts/ui/victory_screen.gd" id="1_gmvrw"]
 [ext_resource type="Script" uid="uid://buh25roo8x0iw" path="res://Shared/scripts/ui/level_stars.gd" id="2_itc5y"]
-[ext_resource type="Texture2D" uid="uid://x3jgggi2kf0b" path="res://Shared/assets/UI/Shop/Victory.png" id="victory_art"]
+[ext_resource type="Texture2D" uid="uid://dxfep5me5ojnu" path="res://Shared/assets/New Update/Sabog/MAP.png" id="8_obesq"]
+[ext_resource type="Script" uid="uid://bk1npqp5cd5mm" path="res://Shared/scripts/ui/editable_scene_scroll.gd" id="Edit3_12_scroll"]
+[ext_resource type="Texture2D" uid="uid://bd17efnwhxptu" path="res://Shared/assets/New Update/Victory/Colorful Victory Garden Game Panel.png" id="Garden"]
+[ext_resource type="Texture2D" uid="uid://cnax7rm0aa32i" path="res://Shared/assets/New Update/Victory/NEXT LEVEL.png" id="NextArt"]
+[ext_resource type="Texture2D" uid="uid://vubpvjdofkqv" path="res://Shared/assets/New Update/Sabog2/RETRY.png" id="RetryArt"]
+[ext_resource type="Texture2D" uid="uid://dgdn7fy8h5cni" path="res://Shared/assets/New Update/Victory/pixellab-Create-a-separate--empty-horiz-1796252382013.png" id="RewardBoxArt"]
+[ext_resource type="Script" uid="uid://vrxkf2153fj4" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="VictoryFeedback"]
 
-[ext_resource type="Script" path="res://Shared/scripts/ui/editable_scene_scroll.gd" id="Edit3_12_scroll"]
+[sub_resource type="AtlasTexture" id="RetryArtCrop"]
+atlas = ExtResource("RetryArt")
+region = Rect2(1, 0, 133, 30)
+filter_clip = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ktt3"]
-bg_color = Color(0.21176471, 0.65882355, 0.32156864, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+[sub_resource type="AtlasTexture" id="RewardBoxCrop"]
+atlas = ExtResource("RewardBoxArt")
+region = Rect2(6, 51, 330, 84)
+filter_clip = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gmvrw"]
-bg_color = Color(0.14117648, 0.49019608, 0.23137255, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kr8nu"]
-bg_color = Color(0.27058825, 0.7607843, 0.40392157, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jtevl"]
-bg_color = Color(0.20392157, 0.47058824, 0.7882353, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brt1f"]
-bg_color = Color(0.14117648, 0.3529412, 0.6, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbhmu"]
-bg_color = Color(0.27450982, 0.56078434, 0.89411765, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
+[sub_resource type="StyleBoxTexture" id="RewardBoxStyle"]
+texture = SubResource("RewardBoxCrop")
 
 [sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+
+[sub_resource type="AtlasTexture" id="NextArtCrop"]
+atlas = ExtResource("NextArt")
+region = Rect2(0, 1, 134, 29)
+filter_clip = true
 
 [node name="VictoryScreen" type="Control" unique_id=419475667]
 layout_mode = 3
@@ -59,6 +38,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gmvrw")
+auto_layout_content = false
+retry_artwork = SubResource("RetryArtCrop")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1732990347]
 layout_mode = 1
@@ -82,31 +63,42 @@ mouse_filter = 1
 metadata/editable_original_container = "CenterContainer"
 metadata/editable_baked_size = Vector2(956, 440)
 
-[node name="VBoxContainer" type="Control" parent="ColorRect/CenterContainer" unique_id=717879023]
-propagate_maximum_size = true
-anchors_preset = 0
-offset_left = 348.0
-offset_top = 70.0
-offset_right = 608.0
-offset_bottom = 370.0
-mouse_filter = 1
-metadata/editable_original_container = "VBoxContainer"
-metadata/editable_baked_size = Vector2(260, 300)
-
-[node name="VictoryLabel" type="TextureRect" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1182913239]
+[node name="GardenPanel" type="TextureRect" parent="ColorRect/CenterContainer" unique_id=207965686]
 layout_mode = 0
-offset_right = 260.0
-offset_bottom = 96.0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -303.0
+offset_top = -202.0
+offset_right = 303.0
+offset_bottom = 202.0
 mouse_filter = 2
-texture = ExtResource("victory_art")
+texture = ExtResource("Garden")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="VBoxContainer" type="Control" parent="ColorRect/CenterContainer" unique_id=717879023]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -75.0
+offset_right = 220.0
+offset_bottom = 144.0
+mouse_filter = 1
+
+[node name="VictoryLabel" type="TextureRect" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1182913239]
+visible = false
+layout_mode = 0
+mouse_filter = 2
+
 [node name="LevelStars" type="Control" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=253707697]
 anchors_preset = 0
-offset_top = 124.0
-offset_right = 260.0
-offset_bottom = 124.0
+offset_right = 440.0
+offset_bottom = 42.0
 script = ExtResource("2_itc5y")
 show_current_run = true
 
@@ -132,6 +124,8 @@ metadata/editable_baked_size = Vector2(149, 54)
 layout_mode = 0
 offset_right = 47.0
 offset_bottom = 54.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 30
 text = "☆"
 horizontal_alignment = 1
@@ -142,6 +136,8 @@ layout_mode = 0
 offset_left = 51.0
 offset_right = 98.0
 offset_bottom = 54.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 30
 text = "☆"
 horizontal_alignment = 1
@@ -152,47 +148,79 @@ layout_mode = 0
 offset_left = 102.0
 offset_right = 149.0
 offset_bottom = 54.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 30
 text = "☆"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TokenRewards" type="Control" parent="ColorRect/CenterContainer/VBoxContainer"]
-visible = false
-custom_minimum_size = Vector2(440,88)
-offset_right = 440.0
-offset_bottom = 88.0
+[node name="TokenRewards" type="Panel" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1363765367]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 41.0
+offset_right = 404.0
+offset_bottom = 151.0
+theme_override_styles/panel = SubResource("RewardBoxStyle")
+
+[node name="RewardScroll" type="Control" parent="ColorRect/CenterContainer/VBoxContainer/TokenRewards" unique_id=994214443]
 clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 31.0
+offset_top = 24.0
+offset_right = -31.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("Edit3_12_scroll")
-vertical_scroll_mode = 1
-[node name="Grid" type="Control" parent="ColorRect/CenterContainer/VBoxContainer/TokenRewards"]
-offset_right = 440.0
-offset_bottom = 88.0
+
+[node name="Grid" type="Control" parent="ColorRect/CenterContainer/VBoxContainer/TokenRewards/RewardScroll" unique_id=619605526]
+anchors_preset = 0
 mouse_filter = 1
 
-[node name="NextLevelButton" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=984680284]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
+[node name="NextLevelButton" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=719830854]
 layout_mode = 0
-offset_top = 152.0
-offset_right = 260.0
-offset_bottom = 212.0
-theme_override_constants/outline_size = 0
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_3ktt3")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_gmvrw")
-theme_override_styles/hover = SubResource("StyleBoxFlat_kr8nu")
-text = "NEXT LEVEL"
-
-[node name="MapButton" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=975779417]
+offset_left = 50.0
+offset_top = 151.0
+offset_right = 210.0
+offset_bottom = 190.0
+mouse_default_cursor_shape = 2
+accessibility_name = "Next Level"
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
-layout_mode = 0
-offset_top = 240.0
-offset_right = 260.0
-offset_bottom = 300.0
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_jtevl")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_brt1f")
-theme_override_styles/hover = SubResource("StyleBoxFlat_lbhmu")
-text = "MAP"
-icon_alignment = 1
 
+[node name="ButtonImage" type="TextureRect" parent="ColorRect/CenterContainer/VBoxContainer/NextLevelButton" unique_id=1893279717]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("NextArtCrop")
+expand_mode = 1
+script = ExtResource("VictoryFeedback")
+
+[node name="MapButton" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=654452476]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 151.0
+offset_right = 390.0
+offset_bottom = 190.0
+mouse_default_cursor_shape = 2
+accessibility_name = "Map"
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+
+[node name="ButtonImage" type="TextureRect" parent="ColorRect/CenterContainer/VBoxContainer/MapButton" unique_id=458278974]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("8_obesq")
+expand_mode = 1
+script = ExtResource("VictoryFeedback")

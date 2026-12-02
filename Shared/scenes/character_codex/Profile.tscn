@@ -1,12 +1,7 @@
 [gd_scene format=3 uid="uid://ccw58dq0qxows"]
 
-[ext_resource type="Script" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="NavigationFeedback"]
-[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Back_to_Map1.png" id="NavTextureBack"]
-[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Profile.png" id="NavTextureProfile"]
-[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Codex1.png" id="NavTextureCodex"]
-[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Shop.png" id="NavTextureShop"]
-
 [ext_resource type="Texture2D" uid="uid://bx451x42im7us" path="res://Shared/assets/Token/frame_000.png" id="3_56c1j"]
+[ext_resource type="Texture2D" uid="uid://bd4h8kl3gya78" path="res://Shared/assets/New Update/Sabog/pixellab-Use-the-uploaded-Food-Heroes-F-1796195001082.png" id="4_6ap4j"]
 [ext_resource type="Texture2D" uid="uid://diycybbxypgm2" path="res://Shared/assets/Token/frame_001.png" id="4_i1hnd"]
 [ext_resource type="Texture2D" uid="uid://d1g4jxho88awq" path="res://Shared/assets/Token/frame_002.png" id="5_cq1mr"]
 [ext_resource type="Texture2D" uid="uid://1cugof5btnl5" path="res://Shared/assets/Token/frame_003.png" id="6_k7qdd"]
@@ -18,41 +13,28 @@
 [ext_resource type="Texture2D" uid="uid://cfpsbr33c6tx2" path="res://Shared/assets/Token/frame_008.png" id="11_84ir2"]
 [ext_resource type="Texture2D" uid="uid://cph6slrqkj18" path="res://Shared/assets/Codex/FRAMEC~1.PNG" id="12_j58rl"]
 [ext_resource type="Texture2D" uid="uid://by1s0f4018vdq" path="res://Shared/assets/UI/Buttons/CHARACTER_EDIT.png" id="22_dhrfv"]
+[ext_resource type="Texture2D" uid="uid://c1t353mp1yj1v" path="res://Shared/assets/New Update/Profile/Equipped.png" id="CardEquippedArt"]
 [ext_resource type="Texture2D" uid="uid://bjk2jwrmgulwq" path="res://Shared/assets/Character Background/file_00000000e78c821197725c919b20c3da.png" id="CharacterBackgroundArt"]
 [ext_resource type="Texture2D" uid="uid://bnpeyl8lcm45" path="res://Shared/assets/Shop/Girl/Red Rose Dress/pixellab-A-retro-16-bit-pixel-art-fashi-1794978994854.png" id="DressArt2"]
 [ext_resource type="Texture2D" uid="uid://dtdu1edirlr3x" path="res://Shared/assets/Shop/Boy/Smart Casual Dress/pixellab-A-stylish-smart-casual-outfit--1794979132905.png" id="DressArt3"]
 [ext_resource type="Texture2D" uid="uid://riy2oai3akol" path="res://Shared/assets/Shop/Boy/Bright Lime Dress/pixellab-A-bright-lime-green-short-slee-1794979234895.png" id="DressArt4"]
 [ext_resource type="Texture2D" uid="uid://c4xx1lv23tg0t" path="res://Shared/assets/Shop/Boy/Elegant Black Dress/pixellab-An-elegant-formal-black-three--1794979381221.png" id="DressArt5"]
 [ext_resource type="Script" uid="uid://bk1npqp5cd5mm" path="res://Shared/scripts/ui/editable_scene_scroll.gd" id="EditableScroll"]
+[ext_resource type="Script" uid="uid://vrxkf2153fj4" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="NavigationFeedback"]
+[ext_resource type="Texture2D" uid="uid://b7gd5je4jtdvm" path="res://Shared/assets/UI/Buttons/Back_to_Map1.png" id="NavTextureBack"]
+[ext_resource type="Texture2D" uid="uid://dnuyd8vuc3m6q" path="res://Shared/assets/UI/Buttons/Codex1.png" id="NavTextureCodex"]
+[ext_resource type="Texture2D" uid="uid://dfpr1ucpvy81j" path="res://Shared/assets/UI/Buttons/Profile.png" id="NavTextureProfile"]
+[ext_resource type="Texture2D" uid="uid://biifctfnpyeiu" path="res://Shared/assets/UI/Buttons/Shop.png" id="NavTextureShop"]
+[ext_resource type="Texture2D" uid="uid://rkr0kxd3hv67" path="res://Shared/assets/UI/Buttons/Owned.png" id="OwnedStatusArt"]
+[ext_resource type="Texture2D" uid="uid://colnpn3gl8svj" path="res://Shared/assets/New Update/Profile/Equip.png" id="ProfileEquipArt"]
+[ext_resource type="Texture2D" uid="uid://c4l5a3dq785cr" path="res://Shared/assets/New Update/Profile/Save_Look.png" id="SaveLookArt"]
 [ext_resource type="Texture2D" uid="uid://dxgawu3jtv711" path="res://Shared/assets/Shop/Girl/School Uniform/pixellab-Create-a-detailed---clothing-d-1795083352425.png" id="SchoolArt0"]
 [ext_resource type="Texture2D" uid="uid://cyg7ep1lcw0l0" path="res://Shared/assets/Shop/Boy/School Uniform/pixellab-Create-a-detailed---clothing-d-1795083409887.png" id="SchoolArt1"]
 [ext_resource type="Theme" uid="uid://bjcg2cosadjdj" path="res://data/ui/shared_menu_theme.tres" id="SharedMenuTheme"]
 [ext_resource type="Script" uid="uid://dvfndpslkgdm8" path="res://Shared/scripts/shop/student_shop.gd" id="shop_controller"]
-
-[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/element_4.png" id="StudentNameArt"]
-
-[sub_resource type="StyleBoxTexture" id="StudentNameBox"]
-texture = ExtResource("StudentNameArt")
-content_margin_top = 6.0
-content_margin_bottom = 4.0
-content_margin_left = 5.0
-content_margin_right = 5.0
-
-[sub_resource type="AtlasTexture" id="NavArtBack"]
-atlas = ExtResource("NavTextureBack")
-region = Rect2(3, 5, 101, 27)
-
-[sub_resource type="AtlasTexture" id="NavArtProfile"]
-atlas = ExtResource("NavTextureProfile")
-region = Rect2(3, 3, 97, 28)
-
-[sub_resource type="AtlasTexture" id="NavArtCodex"]
-atlas = ExtResource("NavTextureCodex")
-region = Rect2(3, 2, 97, 29)
-
-[sub_resource type="AtlasTexture" id="NavArtShop"]
-atlas = ExtResource("NavTextureShop")
-region = Rect2(5, 3, 93, 28)
+[ext_resource type="Texture2D" uid="uid://bltr3nqpo6h2f" path="res://Shared/assets/New Update/Left, Right/Left.png" id="StudentLeft"]
+[ext_resource type="Texture2D" uid="uid://64m60rh2cgq0" path="res://Shared/assets/New Update/Profile/student name.png" id="StudentNameArt"]
+[ext_resource type="Texture2D" uid="uid://mpq3rp8fhlkk" path="res://Shared/assets/New Update/Left, Right/Right.png" id="StudentRight"]
 
 [sub_resource type="SpriteFrames" id="CoinFrames"]
 animations = [{
@@ -104,6 +86,15 @@ texture_margin_left = 24.0
 texture_margin_top = 26.0
 texture_margin_right = 24.0
 texture_margin_bottom = 26.0
+
+[sub_resource type="StyleBoxTexture" id="StudentNameBox"]
+content_margin_left = 5.0
+content_margin_top = 6.0
+content_margin_right = 5.0
+content_margin_bottom = 4.0
+texture = ExtResource("StudentNameArt")
+
+[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
 
 [sub_resource type="SpriteFrames" id="ShopPreviewFrames"]
 
@@ -179,7 +170,21 @@ region = Rect2(96, 9, 161, 176)
 atlas = ExtResource("DressArt5")
 region = Rect2(140, 8, 96, 179)
 
-[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+[sub_resource type="AtlasTexture" id="NavArtBack"]
+atlas = ExtResource("NavTextureBack")
+region = Rect2(3, 5, 101, 27)
+
+[sub_resource type="AtlasTexture" id="NavArtProfile"]
+atlas = ExtResource("NavTextureProfile")
+region = Rect2(3, 3, 97, 28)
+
+[sub_resource type="AtlasTexture" id="NavArtCodex"]
+atlas = ExtResource("NavTextureCodex")
+region = Rect2(3, 2, 97, 29)
+
+[sub_resource type="AtlasTexture" id="NavArtShop"]
+atlas = ExtResource("NavTextureShop")
+region = Rect2(5, 3, 93, 28)
 
 [node name="Profile" type="Control" unique_id=216414081]
 layout_mode = 3
@@ -209,19 +214,19 @@ stretch_mode = 6
 [node name="Header" type="Control" parent="." unique_id=1948621282]
 anchors_preset = 0
 offset_right = 956.0
-offset_bottom = 52.0
+offset_bottom = 63.0
 mouse_filter = 2
 
-[node name="Brand" type="Label" parent="Header" unique_id=103901587]
+[node name="Brand" type="TextureRect" parent="Header" unique_id=103901587]
 layout_mode = 0
 offset_left = 68.0
-offset_top = 33.0
+offset_top = 27.0
 offset_right = 180.0
-offset_bottom = 69.0
-theme_override_colors/font_color = Color(1, 0.99, 0.92, 1)
-theme_override_font_sizes/font_size = 16
-text = "FOOD HEROES"
-vertical_alignment = 1
+offset_bottom = 63.0
+mouse_filter = 2
+texture = ExtResource("4_6ap4j")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="CharacterEdit" type="Sprite2D" parent="Header" unique_id=1312330985]
 texture_filter = 1
@@ -281,9 +286,6 @@ offset_bottom = 384.0
 theme_override_styles/panel = SubResource("StudentBoxStyle")
 
 [node name="StudentName" type="LineEdit" parent="Shop/StudentPanel" unique_id=841179748]
-theme_override_styles/normal = SubResource("StudentNameBox")
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
-theme_override_styles/read_only = SubResource("StudentNameBox")
 z_index = 1
 layout_mode = 0
 offset_left = 60.0
@@ -291,6 +293,9 @@ offset_top = 32.0
 offset_right = 164.0
 offset_bottom = 58.0
 theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StudentNameBox")
+theme_override_styles/read_only = SubResource("StudentNameBox")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 placeholder_text = "Student name"
 alignment = 1
 max_length = 32
@@ -337,43 +342,41 @@ text = "?"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Previous" type="Button" parent="Shop/StudentPanel" unique_id=448195442]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
+[node name="Previous" type="TextureButton" parent="Shop/StudentPanel" unique_id=448195442]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 126.5
 offset_right = 39.0
 offset_bottom = 158.5
-text = "‹"
+mouse_default_cursor_shape = 2
+accessibility_name = "Previous student"
+texture_normal = ExtResource("StudentLeft")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="Next" type="Button" parent="Shop/StudentPanel" unique_id=926406828]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
+[node name="Next" type="TextureButton" parent="Shop/StudentPanel" unique_id=926406828]
 layout_mode = 0
 offset_left = 185.0
 offset_top = 126.5
 offset_right = 217.0
 offset_bottom = 158.5
-text = "›"
+mouse_default_cursor_shape = 2
+accessibility_name = "Next student"
+texture_normal = ExtResource("StudentRight")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="Equip" type="Button" parent="Shop/StudentPanel" unique_id=812139830]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
+[node name="SaveLook" type="TextureButton" parent="Shop/StudentPanel" unique_id=1700054155]
 layout_mode = 0
 offset_left = 60.0
-offset_top = 233.0
+offset_top = 246.0
 offset_right = 164.0
-offset_bottom = 259.0
-theme_override_font_sizes/font_size = 16
-text = "Equipped"
-
-[node name="SaveLook" type="Button" parent="Shop/StudentPanel" unique_id=1700054155]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
-layout_mode = 0
-offset_left = 60.0
-offset_top = 268.0
-offset_right = 164.0
-offset_bottom = 294.0
-theme_override_font_sizes/font_size = 16
-text = "Save Look"
+offset_bottom = 276.0
+mouse_default_cursor_shape = 2
+accessibility_name = "Save Look"
+texture_normal = ExtResource("SaveLookArt")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="MarketPanel" type="Panel" parent="Shop" unique_id=671692104]
 layout_mode = 0
@@ -537,20 +540,32 @@ offset_left = 16.0
 offset_right = 46.666664
 offset_bottom = 22.0
 theme_override_font_sizes/font_size = 11
-text = "Equipped"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Action" type="Button" parent="Shop/MarketPanel/GridScroll/Grid/DressCard1/Margin/Content/Footer" unique_id=1002701511]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
+[node name="OwnedBadge" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard1/Margin/Content/Footer" unique_id=1928264643]
 visible = false
-layout_mode = 0
-offset_left = 51.666664
-offset_right = 85.666664
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
 offset_bottom = 22.0
-theme_override_font_sizes/font_size = 12
-disabled = true
-text = "Equipped"
+mouse_filter = 2
+texture = ExtResource("OwnedStatusArt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquippedBadge" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard1/Margin/Content/Footer" unique_id=907721811]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("CardEquippedArt")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="DressCard2" type="Panel" parent="Shop/MarketPanel/GridScroll/Grid" unique_id=362432680]
 clip_contents = true
@@ -642,15 +657,29 @@ text = "Owned"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Action" type="Button" parent="Shop/MarketPanel/GridScroll/Grid/DressCard2/Margin/Content/Footer" unique_id=419644053]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
-layout_mode = 0
-offset_left = 51.666664
-offset_right = 85.666664
+[node name="OwnedBadge" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard2/Margin/Content/Footer" unique_id=64519908]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
 offset_bottom = 22.0
-theme_override_font_sizes/font_size = 12
-disabled = true
-text = "Equip"
+mouse_filter = 2
+texture = ExtResource("OwnedStatusArt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquippedBadge" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard2/Margin/Content/Footer" unique_id=1861198044]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("CardEquippedArt")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="DressCard3" type="Panel" parent="Shop/MarketPanel/GridScroll/Grid" unique_id=621326685]
 visible = false
@@ -742,14 +771,29 @@ text = "500"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Action" type="Button" parent="Shop/MarketPanel/GridScroll/Grid/DressCard3/Margin/Content/Footer" unique_id=2048199308]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
-layout_mode = 0
-offset_left = 51.666664
-offset_right = 85.666664
+[node name="OwnedBadge" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard3/Margin/Content/Footer" unique_id=1240558938]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
 offset_bottom = 22.0
-theme_override_font_sizes/font_size = 12
-text = "Buy"
+mouse_filter = 2
+texture = ExtResource("OwnedStatusArt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquippedBadge" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard3/Margin/Content/Footer" unique_id=1037612564]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("CardEquippedArt")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="DressCard4" type="Panel" parent="Shop/MarketPanel/GridScroll/Grid" unique_id=2065220589]
 visible = false
@@ -841,14 +885,29 @@ text = "350"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Action" type="Button" parent="Shop/MarketPanel/GridScroll/Grid/DressCard4/Margin/Content/Footer" unique_id=592197187]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
-layout_mode = 0
-offset_left = 51.666664
-offset_right = 85.666664
+[node name="OwnedBadge" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard4/Margin/Content/Footer" unique_id=1031241316]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
 offset_bottom = 22.0
-theme_override_font_sizes/font_size = 12
-text = "Buy"
+mouse_filter = 2
+texture = ExtResource("OwnedStatusArt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquippedBadge" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard4/Margin/Content/Footer" unique_id=774363924]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("CardEquippedArt")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="DressCard5" type="Panel" parent="Shop/MarketPanel/GridScroll/Grid" unique_id=1112961188]
 visible = false
@@ -940,14 +999,29 @@ text = "200"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Action" type="Button" parent="Shop/MarketPanel/GridScroll/Grid/DressCard5/Margin/Content/Footer" unique_id=610489383]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
-layout_mode = 0
-offset_left = 51.666664
-offset_right = 85.666664
+[node name="OwnedBadge" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard5/Margin/Content/Footer" unique_id=230679228]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
 offset_bottom = 22.0
-theme_override_font_sizes/font_size = 12
-text = "Buy"
+mouse_filter = 2
+texture = ExtResource("OwnedStatusArt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquippedBadge" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard5/Margin/Content/Footer" unique_id=1982675655]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("CardEquippedArt")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="DressCard6" type="Panel" parent="Shop/MarketPanel/GridScroll/Grid" unique_id=1252255811]
 visible = false
@@ -1039,14 +1113,29 @@ text = "500"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Action" type="Button" parent="Shop/MarketPanel/GridScroll/Grid/DressCard6/Margin/Content/Footer" unique_id=1143645969]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
-layout_mode = 0
-offset_left = 51.666664
-offset_right = 85.666664
+[node name="OwnedBadge" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard6/Margin/Content/Footer" unique_id=1542782370]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
 offset_bottom = 22.0
-theme_override_font_sizes/font_size = 12
-text = "Buy"
+mouse_filter = 2
+texture = ExtResource("OwnedStatusArt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquippedBadge" type="TextureRect" parent="Shop/MarketPanel/GridScroll/Grid/DressCard6/Margin/Content/Footer" unique_id=1354513095]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("CardEquippedArt")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Empty" type="Label" parent="Shop/MarketPanel" unique_id=639510640]
 visible = false
@@ -1137,7 +1226,7 @@ metadata/editable_baked_size = Vector2(214, 46)
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 0
 offset_right = 214.0
-offset_bottom = 551.0
+offset_bottom = 16.0
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 12
 text = "Your free starting school uniform."
@@ -1153,6 +1242,18 @@ theme_override_font_sizes/font_size = 17
 text = "Equipped"
 horizontal_alignment = 1
 
+[node name="OwnedBadge" type="TextureRect" parent="Shop/MarketPanel/Detail/Content" unique_id=645225395]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 168.0
+offset_bottom = 202.0
+mouse_filter = 2
+texture = ExtResource("OwnedStatusArt")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Actions" type="Control" parent="Shop/MarketPanel/Detail/Content" unique_id=1823198612]
 propagate_maximum_size = true
 anchors_preset = 0
@@ -1164,22 +1265,24 @@ metadata/editable_original_container = "HBoxContainer"
 metadata/editable_baked_size = Vector2(214, 33)
 
 [node name="Buy" type="Button" parent="Shop/MarketPanel/Detail/Content/Actions" unique_id=51037826]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 visible = false
 layout_mode = 0
 offset_right = 214.0
 offset_bottom = 33.0
 size_flags_horizontal = 3
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
 text = "Buy"
 
-[node name="Equip" type="Button" parent="Shop/MarketPanel/Detail/Content/Actions" unique_id=887688511]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
+[node name="Equip" type="TextureButton" parent="Shop/MarketPanel/Detail/Content/Actions" unique_id=887688511]
 layout_mode = 0
 offset_top = -5.0
 offset_right = 214.0
 offset_bottom = 28.0
 size_flags_horizontal = 3
-text = "Equip"
+accessibility_name = "Equip"
+texture_normal = ExtResource("ProfileEquipArt")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="Status" type="Label" parent="." unique_id=1269734464]
 layout_mode = 0
@@ -1192,79 +1295,20 @@ theme_override_font_sizes/font_size = 11
 horizontal_alignment = 1
 
 [node name="Back" type="Button" parent="." unique_id=1415286748]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
 offset_left = 12.0
 offset_top = 400.0
 offset_right = 236.0
 offset_bottom = 434.0
-
-theme_override_styles/normal = SubResource("SmoothButtonFocus")
-theme_override_styles/hover = SubResource("SmoothButtonFocus")
-theme_override_styles/pressed = SubResource("SmoothButtonFocus")
-theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+mouse_default_cursor_shape = 2
 accessibility_name = "Back to Map"
-mouse_default_cursor_shape = 2
-[node name="Navigation" type="Control" parent="." unique_id=588185332]
-propagate_maximum_size = true
-anchors_preset = 0
-offset_left = 248.0
-offset_top = 400.0
-offset_right = 944.0
-offset_bottom = 436.0
-mouse_filter = 1
-metadata/editable_original_container = "HBoxContainer"
-metadata/editable_baked_size = Vector2(696, 36)
-
-[node name="Profile" type="Button" parent="Navigation" unique_id=1701006450]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
-layout_mode = 0
-offset_right = 225.0
-offset_bottom = 36.0
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 16
-toggle_mode = true
-button_pressed = true
-
 theme_override_styles/normal = SubResource("SmoothButtonFocus")
-theme_override_styles/hover = SubResource("SmoothButtonFocus")
 theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
 theme_override_styles/disabled = SubResource("SmoothButtonFocus")
-accessibility_name = "Profile"
-mouse_default_cursor_shape = 2
-[node name="Codex" type="Button" parent="Navigation" unique_id=1205042211]
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
-layout_mode = 0
-offset_left = 235.0
-offset_right = 460.0
-offset_bottom = 36.0
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 16
-toggle_mode = true
 
-theme_override_styles/normal = SubResource("SmoothButtonFocus")
-theme_override_styles/hover = SubResource("SmoothButtonFocus")
-theme_override_styles/pressed = SubResource("SmoothButtonFocus")
-theme_override_styles/disabled = SubResource("SmoothButtonFocus")
-accessibility_name = "Codex"
-mouse_default_cursor_shape = 2
-[node name="Shop" type="Button" parent="Navigation" unique_id=593699562]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
-layout_mode = 0
-offset_left = 470.0
-offset_right = 696.0
-offset_bottom = 36.0
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 16
-toggle_mode = true
-theme_override_styles/normal = SubResource("SmoothButtonFocus")
-theme_override_styles/hover = SubResource("SmoothButtonFocus")
-theme_override_styles/pressed = SubResource("SmoothButtonFocus")
-theme_override_styles/disabled = SubResource("SmoothButtonFocus")
-accessibility_name = "Shop"
-mouse_default_cursor_shape = 2
-
-[node name="ButtonImage" type="TextureRect" parent="Back"]
+[node name="ButtonImage" type="TextureRect" parent="Back" unique_id=935899199]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1277,7 +1321,34 @@ expand_mode = 1
 stretch_mode = 5
 script = ExtResource("NavigationFeedback")
 
-[node name="ButtonImage" type="TextureRect" parent="Navigation/Profile"]
+[node name="Navigation" type="Control" parent="." unique_id=588185332]
+propagate_maximum_size = true
+anchors_preset = 0
+offset_left = 248.0
+offset_top = 400.0
+offset_right = 944.0
+offset_bottom = 436.0
+mouse_filter = 1
+metadata/editable_original_container = "HBoxContainer"
+metadata/editable_baked_size = Vector2(696, 36)
+
+[node name="Profile" type="Button" parent="Navigation" unique_id=1701006450]
+layout_mode = 0
+offset_right = 225.0
+offset_bottom = 36.0
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+accessibility_name = "Profile"
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+button_pressed = true
+
+[node name="ButtonImage" type="TextureRect" parent="Navigation/Profile" unique_id=1965989941]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1290,7 +1361,23 @@ expand_mode = 1
 stretch_mode = 5
 script = ExtResource("NavigationFeedback")
 
-[node name="ButtonImage" type="TextureRect" parent="Navigation/Codex"]
+[node name="Codex" type="Button" parent="Navigation" unique_id=1205042211]
+layout_mode = 0
+offset_left = 235.0
+offset_right = 460.0
+offset_bottom = 36.0
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+accessibility_name = "Codex"
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+
+[node name="ButtonImage" type="TextureRect" parent="Navigation/Codex" unique_id=1583835504]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1303,7 +1390,23 @@ expand_mode = 1
 stretch_mode = 5
 script = ExtResource("NavigationFeedback")
 
-[node name="ButtonImage" type="TextureRect" parent="Navigation/Shop"]
+[node name="Shop" type="Button" parent="Navigation" unique_id=593699562]
+layout_mode = 0
+offset_left = 470.0
+offset_right = 696.0
+offset_bottom = 36.0
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+accessibility_name = "Shop"
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("SmoothButtonFocus")
+theme_override_styles/pressed = SubResource("SmoothButtonFocus")
+theme_override_styles/hover = SubResource("SmoothButtonFocus")
+theme_override_styles/disabled = SubResource("SmoothButtonFocus")
+theme_override_styles/focus = SubResource("SmoothButtonFocus")
+toggle_mode = true
+
+[node name="ButtonImage" type="TextureRect" parent="Navigation/Shop" unique_id=726839714]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

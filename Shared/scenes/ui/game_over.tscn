@@ -1,49 +1,564 @@
 [gd_scene format=3 uid="uid://t2lmontiwprr"]
 
 [ext_resource type="Script" uid="uid://chm86a1yk44u" path="res://Shared/scripts/ui/game_over.gd" id="1_njkqv"]
-[ext_resource type="Texture2D" uid="uid://xbyoc5hd3sb4" path="res://Shared/assets/UI/Buttons/GameOver.png" id="game_over_art"]
+[ext_resource type="Texture2D" uid="uid://bd4o7isfq1lbm" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_000.png" id="Boy_south_0"]
+[ext_resource type="Texture2D" uid="uid://cweq4gwh3avh4" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_001.png" id="Boy_south_1"]
+[ext_resource type="Texture2D" uid="uid://cfdinxeofyqmo" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_002.png" id="Boy_south_2"]
+[ext_resource type="Texture2D" uid="uid://bgkxnoykrbenn" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_003.png" id="Boy_south_3"]
+[ext_resource type="Texture2D" uid="uid://s3fmpv5y1kq4" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_004.png" id="Boy_south_4"]
+[ext_resource type="Texture2D" uid="uid://b5enlmkjwhiy5" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_005.png" id="Boy_south_5"]
+[ext_resource type="Texture2D" uid="uid://dsk4lchuseqbc" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_006.png" id="Boy_south_6"]
+[ext_resource type="Texture2D" uid="uid://1mxm4c5sl3xv" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_007.png" id="Boy_south_7"]
+[ext_resource type="Texture2D" uid="uid://c8xlqbgq5xg0" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_008.png" id="Boy_south_8"]
+[ext_resource type="Texture2D" uid="uid://3cuo5i5l4f2v" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_009.png" id="Boy_south_9"]
+[ext_resource type="Texture2D" uid="uid://cnsygxs7h6yef" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_010.png" id="Boy_south_10"]
+[ext_resource type="Texture2D" uid="uid://wnpv4svjng5m" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_011.png" id="Boy_south_11"]
+[ext_resource type="Texture2D" uid="uid://bxeti3pixgtlu" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_012.png" id="Boy_south_12"]
+[ext_resource type="Texture2D" uid="uid://jg1bugcvh6i6" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_013.png" id="Boy_south_13"]
+[ext_resource type="Texture2D" uid="uid://dxp151sl0oour" path="res://Shared/assets/New Update/Game Over/Boy/south/frame_014.png" id="Boy_south_14"]
+[ext_resource type="Texture2D" uid="uid://b8esde5jqhm6k" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_000.png" id="Boy_south_west_0"]
+[ext_resource type="Texture2D" uid="uid://bmcuki1cu6685" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_001.png" id="Boy_south_west_1"]
+[ext_resource type="Texture2D" uid="uid://dn16nfes3r761" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_002.png" id="Boy_south_west_2"]
+[ext_resource type="Texture2D" uid="uid://c4hn3avm3cddt" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_003.png" id="Boy_south_west_3"]
+[ext_resource type="Texture2D" uid="uid://bch0xr4h517x7" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_004.png" id="Boy_south_west_4"]
+[ext_resource type="Texture2D" uid="uid://bmxc178y6fe33" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_005.png" id="Boy_south_west_5"]
+[ext_resource type="Texture2D" uid="uid://c1no6he1ivqqb" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_006.png" id="Boy_south_west_6"]
+[ext_resource type="Texture2D" uid="uid://b4wggbbk3bpiq" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_007.png" id="Boy_south_west_7"]
+[ext_resource type="Texture2D" uid="uid://bfhoc62lri1h0" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_008.png" id="Boy_south_west_8"]
+[ext_resource type="Texture2D" uid="uid://baid5o84nq00w" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_009.png" id="Boy_south_west_9"]
+[ext_resource type="Texture2D" uid="uid://bqswv05b8ease" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_010.png" id="Boy_south_west_10"]
+[ext_resource type="Texture2D" uid="uid://cmijtdnoilidi" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_011.png" id="Boy_south_west_11"]
+[ext_resource type="Texture2D" uid="uid://ckw72tmchcbg2" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_012.png" id="Boy_south_west_12"]
+[ext_resource type="Texture2D" uid="uid://dxwpd8e042yya" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_013.png" id="Boy_south_west_13"]
+[ext_resource type="Texture2D" uid="uid://dpmtkibyw2kee" path="res://Shared/assets/New Update/Game Over/Boy/south-west/frame_014.png" id="Boy_south_west_14"]
+[ext_resource type="Script" uid="uid://vrxkf2153fj4" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="Feedback"]
+[ext_resource type="Texture2D" uid="uid://4dm0nlqkaoo8" path="res://Shared/assets/New Update/Game Over/UI/pixellab-Create-a-wide-horizontal-2D-pi-1796035049984.png" id="Frame"]
+[ext_resource type="Texture2D" uid="uid://d1lwpgfn8xft0" path="res://Shared/assets/New Update/Game Over/Girl/south/frame_000.png" id="Girl_south_0"]
+[ext_resource type="Texture2D" uid="uid://gcabdcgqsewu" path="res://Shared/assets/New Update/Game Over/Girl/south/frame_001.png" id="Girl_south_1"]
+[ext_resource type="Texture2D" uid="uid://lxdl67jnnbra" path="res://Shared/assets/New Update/Game Over/Girl/south/frame_002.png" id="Girl_south_2"]
+[ext_resource type="Texture2D" uid="uid://cpqm4gc3oi0eb" path="res://Shared/assets/New Update/Game Over/Girl/south/frame_003.png" id="Girl_south_3"]
+[ext_resource type="Texture2D" uid="uid://b77ruh7in3g40" path="res://Shared/assets/New Update/Game Over/Girl/south/frame_004.png" id="Girl_south_4"]
+[ext_resource type="Texture2D" uid="uid://yl6d6sp085wn" path="res://Shared/assets/New Update/Game Over/Girl/south/frame_005.png" id="Girl_south_5"]
+[ext_resource type="Texture2D" uid="uid://fboiex1rwkd6" path="res://Shared/assets/New Update/Game Over/Girl/south/frame_006.png" id="Girl_south_6"]
+[ext_resource type="Texture2D" uid="uid://dqkiuet2t2a75" path="res://Shared/assets/New Update/Game Over/Girl/south/frame_007.png" id="Girl_south_7"]
+[ext_resource type="Texture2D" uid="uid://d1kjuit54dxf4" path="res://Shared/assets/New Update/Game Over/Girl/south/frame_008.png" id="Girl_south_8"]
+[ext_resource type="Texture2D" uid="uid://btfc7wsfd6s80" path="res://Shared/assets/New Update/Game Over/Girl/south/frame_009.png" id="Girl_south_9"]
+[ext_resource type="Texture2D" uid="uid://d01we177li4g0" path="res://Shared/assets/New Update/Game Over/Girl/south/frame_010.png" id="Girl_south_10"]
+[ext_resource type="Texture2D" uid="uid://hlm3rthvh4v6" path="res://Shared/assets/New Update/Game Over/Girl/south/frame_011.png" id="Girl_south_11"]
+[ext_resource type="Texture2D" uid="uid://dqmthx4fynxvf" path="res://Shared/assets/New Update/Game Over/Girl/south/frame_012.png" id="Girl_south_12"]
+[ext_resource type="Texture2D" uid="uid://ew0uxapsqbt0" path="res://Shared/assets/New Update/Game Over/Girl/south-west/frame_000.png" id="Girl_south_west_0"]
+[ext_resource type="Texture2D" uid="uid://6hh8epkxtids" path="res://Shared/assets/New Update/Game Over/Girl/south-west/frame_001.png" id="Girl_south_west_1"]
+[ext_resource type="Texture2D" uid="uid://b7ehsraabqcpq" path="res://Shared/assets/New Update/Game Over/Girl/south-west/frame_002.png" id="Girl_south_west_2"]
+[ext_resource type="Texture2D" uid="uid://6gtcjrdecxh2" path="res://Shared/assets/New Update/Game Over/Girl/south-west/frame_003.png" id="Girl_south_west_3"]
+[ext_resource type="Texture2D" uid="uid://d3rspt6r2qkbx" path="res://Shared/assets/New Update/Game Over/Girl/south-west/frame_004.png" id="Girl_south_west_4"]
+[ext_resource type="Texture2D" uid="uid://dyhq7kkmt4xip" path="res://Shared/assets/New Update/Game Over/Girl/south-west/frame_005.png" id="Girl_south_west_5"]
+[ext_resource type="Texture2D" uid="uid://cy6628d2huq3l" path="res://Shared/assets/New Update/Game Over/Girl/south-west/frame_006.png" id="Girl_south_west_6"]
+[ext_resource type="Texture2D" uid="uid://b37l4ejim2t3s" path="res://Shared/assets/New Update/Game Over/Girl/south-west/frame_007.png" id="Girl_south_west_7"]
+[ext_resource type="Texture2D" uid="uid://dri8oaevuilkp" path="res://Shared/assets/New Update/Game Over/Girl/south-west/frame_008.png" id="Girl_south_west_8"]
+[ext_resource type="Texture2D" uid="uid://ubiicmeef47d" path="res://Shared/assets/New Update/Game Over/Girl/south-west/frame_009.png" id="Girl_south_west_9"]
+[ext_resource type="Texture2D" uid="uid://3rlc555flmbm" path="res://Shared/assets/New Update/Game Over/Girl/south-west/frame_010.png" id="Girl_south_west_10"]
+[ext_resource type="Texture2D" uid="uid://bkwhi0y607fo7" path="res://Shared/assets/New Update/Game Over/Girl/south-west/frame_011.png" id="Girl_south_west_11"]
+[ext_resource type="Texture2D" uid="uid://bf7jrcy7n1yaw" path="res://Shared/assets/New Update/Game Over/Girl/south-west/frame_012.png" id="Girl_south_west_12"]
+[ext_resource type="Texture2D" uid="uid://cole4jga28vtl" path="res://Shared/assets/New Update/Game Over/UI/MAP.png" id="Map"]
+[ext_resource type="Texture2D" uid="uid://vubpvjdofkqv" path="res://Shared/assets/New Update/Sabog2/RETRY.png" id="Retry"]
+[ext_resource type="Texture2D" uid="uid://ccawte0fqyqrj" path="res://Shared/assets/New Update/Game Over/UI/pixellab-Use-the-uploaded---Food-Heroes-1796144676696.png" id="Title"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vi72"]
-bg_color = Color(0.21176471, 0.65882355, 0.32156864, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+[sub_resource type="AtlasTexture" id="FrameCrop"]
+atlas = ExtResource("Frame")
+region = Rect2(2, 5, 338, 184)
+filter_clip = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrum0"]
-bg_color = Color(0.14117648, 0.49019608, 0.23137255, 1)
+[sub_resource type="AtlasTexture" id="TitleCrop"]
+atlas = ExtResource("Title")
+region = Rect2(1, 55, 342, 83)
+filter_clip = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_njkqv"]
-bg_color = Color(0.27058825, 0.7607843, 0.40392157, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+[sub_resource type="AtlasTexture" id="Boy_south_0Crop"]
+atlas = ExtResource("Boy_south_0")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a2ham"]
-bg_color = Color(0.20392157, 0.47058824, 0.7882353, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+[sub_resource type="AtlasTexture" id="Boy_south_1Crop"]
+atlas = ExtResource("Boy_south_1")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yv7mv"]
-bg_color = Color(0.14117648, 0.3529412, 0.6, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+[sub_resource type="AtlasTexture" id="Boy_south_2Crop"]
+atlas = ExtResource("Boy_south_2")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r5ffl"]
-bg_color = Color(0.27450982, 0.56078434, 0.89411765, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+[sub_resource type="AtlasTexture" id="Boy_south_3Crop"]
+atlas = ExtResource("Boy_south_3")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
 
-[sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
+[sub_resource type="AtlasTexture" id="Boy_south_4Crop"]
+atlas = ExtResource("Boy_south_4")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_5Crop"]
+atlas = ExtResource("Boy_south_5")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_6Crop"]
+atlas = ExtResource("Boy_south_6")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_7Crop"]
+atlas = ExtResource("Boy_south_7")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_8Crop"]
+atlas = ExtResource("Boy_south_8")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_9Crop"]
+atlas = ExtResource("Boy_south_9")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_10Crop"]
+atlas = ExtResource("Boy_south_10")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_11Crop"]
+atlas = ExtResource("Boy_south_11")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_12Crop"]
+atlas = ExtResource("Boy_south_12")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_13Crop"]
+atlas = ExtResource("Boy_south_13")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_14Crop"]
+atlas = ExtResource("Boy_south_14")
+region = Rect2(36, 24, 57, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_0Crop"]
+atlas = ExtResource("Boy_south_west_0")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_1Crop"]
+atlas = ExtResource("Boy_south_west_1")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_2Crop"]
+atlas = ExtResource("Boy_south_west_2")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_3Crop"]
+atlas = ExtResource("Boy_south_west_3")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_4Crop"]
+atlas = ExtResource("Boy_south_west_4")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_5Crop"]
+atlas = ExtResource("Boy_south_west_5")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_6Crop"]
+atlas = ExtResource("Boy_south_west_6")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_7Crop"]
+atlas = ExtResource("Boy_south_west_7")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_8Crop"]
+atlas = ExtResource("Boy_south_west_8")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_9Crop"]
+atlas = ExtResource("Boy_south_west_9")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_10Crop"]
+atlas = ExtResource("Boy_south_west_10")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_11Crop"]
+atlas = ExtResource("Boy_south_west_11")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_12Crop"]
+atlas = ExtResource("Boy_south_west_12")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_13Crop"]
+atlas = ExtResource("Boy_south_west_13")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Boy_south_west_14Crop"]
+atlas = ExtResource("Boy_south_west_14")
+region = Rect2(34, 25, 62, 113)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_0Crop"]
+atlas = ExtResource("Girl_south_0")
+region = Rect2(34, 23, 64, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_1Crop"]
+atlas = ExtResource("Girl_south_1")
+region = Rect2(34, 23, 64, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_2Crop"]
+atlas = ExtResource("Girl_south_2")
+region = Rect2(34, 23, 64, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_3Crop"]
+atlas = ExtResource("Girl_south_3")
+region = Rect2(34, 23, 64, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_4Crop"]
+atlas = ExtResource("Girl_south_4")
+region = Rect2(34, 23, 64, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_5Crop"]
+atlas = ExtResource("Girl_south_5")
+region = Rect2(34, 23, 64, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_6Crop"]
+atlas = ExtResource("Girl_south_6")
+region = Rect2(34, 23, 64, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_7Crop"]
+atlas = ExtResource("Girl_south_7")
+region = Rect2(34, 23, 64, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_8Crop"]
+atlas = ExtResource("Girl_south_8")
+region = Rect2(34, 23, 64, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_9Crop"]
+atlas = ExtResource("Girl_south_9")
+region = Rect2(34, 23, 64, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_10Crop"]
+atlas = ExtResource("Girl_south_10")
+region = Rect2(34, 23, 64, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_11Crop"]
+atlas = ExtResource("Girl_south_11")
+region = Rect2(34, 23, 64, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_12Crop"]
+atlas = ExtResource("Girl_south_12")
+region = Rect2(34, 23, 64, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_west_0Crop"]
+atlas = ExtResource("Girl_south_west_0")
+region = Rect2(30, 20, 66, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_west_1Crop"]
+atlas = ExtResource("Girl_south_west_1")
+region = Rect2(30, 20, 66, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_west_2Crop"]
+atlas = ExtResource("Girl_south_west_2")
+region = Rect2(30, 20, 66, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_west_3Crop"]
+atlas = ExtResource("Girl_south_west_3")
+region = Rect2(30, 20, 66, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_west_4Crop"]
+atlas = ExtResource("Girl_south_west_4")
+region = Rect2(30, 20, 66, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_west_5Crop"]
+atlas = ExtResource("Girl_south_west_5")
+region = Rect2(30, 20, 66, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_west_6Crop"]
+atlas = ExtResource("Girl_south_west_6")
+region = Rect2(30, 20, 66, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_west_7Crop"]
+atlas = ExtResource("Girl_south_west_7")
+region = Rect2(30, 20, 66, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_west_8Crop"]
+atlas = ExtResource("Girl_south_west_8")
+region = Rect2(30, 20, 66, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_west_9Crop"]
+atlas = ExtResource("Girl_south_west_9")
+region = Rect2(30, 20, 66, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_west_10Crop"]
+atlas = ExtResource("Girl_south_west_10")
+region = Rect2(30, 20, 66, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_west_11Crop"]
+atlas = ExtResource("Girl_south_west_11")
+region = Rect2(30, 20, 66, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Girl_south_west_12Crop"]
+atlas = ExtResource("Girl_south_west_12")
+region = Rect2(30, 20, 66, 100)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="SittingAnimations"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Boy_south_0Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_1Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_2Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_3Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_4Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_5Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_6Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_7Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_8Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_9Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_10Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_11Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_12Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_13Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_14Crop")
+}],
+"loop": 1,
+"name": &"boy_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_0Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_1Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_2Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_3Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_4Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_5Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_6Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_7Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_8Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_9Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_10Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_11Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_12Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_13Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Boy_south_west_14Crop")
+}],
+"loop": 1,
+"name": &"boy_south-west",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Girl_south_0Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_1Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_2Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_3Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_4Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_5Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_6Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_7Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_8Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_9Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_10Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_11Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_12Crop")
+}],
+"loop": 1,
+"name": &"girl_south",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Girl_south_west_0Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_west_1Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_west_2Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_west_3Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_west_4Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_west_5Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_west_6Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_west_7Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_west_8Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_west_9Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_west_10Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_west_11Crop")
+}, {
+"duration": 1.0,
+"texture": SubResource("Girl_south_west_12Crop")
+}],
+"loop": 1,
+"name": &"girl_south-west",
+"speed": 10.0
+}]
+
+[sub_resource type="StyleBoxEmpty" id="ButtonBackground"]
+
+[sub_resource type="AtlasTexture" id="RetryCrop"]
+atlas = ExtResource("Retry")
+region = Rect2(1, 0, 133, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MapCrop"]
+atlas = ExtResource("Map")
+region = Rect2(3, 3, 129, 25)
+filter_clip = true
 
 [node name="GameOver" type="Control" unique_id=851598615]
+process_mode = 3
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -52,81 +567,119 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_njkqv")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1155814311]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0.29411766)
-
-[node name="CenterContainer" type="Control" parent="Background" unique_id=1108637149]
-propagate_maximum_size = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-metadata/editable_original_container = "CenterContainer"
-metadata/editable_baked_size = Vector2(956, 440)
-
-[node name="VBoxContainer" type="Control" parent="Background/CenterContainer" unique_id=750981329]
-propagate_maximum_size = true
-anchors_preset = 0
-offset_left = 298.0
-offset_top = 60.0
-offset_right = 658.0
-offset_bottom = 379.0
-mouse_filter = 1
-metadata/editable_original_container = "VBoxContainer"
-metadata/editable_baked_size = Vector2(360, 319)
-
-[node name="Title" type="TextureRect" parent="Background/CenterContainer/VBoxContainer" unique_id=1552660466]
+[node name="Background" type="ColorRect" parent="." unique_id=857089100]
 layout_mode = 0
-offset_right = 360.0
-offset_bottom = 96.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.21, 0.12, 0.08, 0.47)
+
+[node name="CenterContainer" type="Control" parent="Background" unique_id=132767862]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
-texture = ExtResource("game_over_art")
+
+[node name="VBoxContainer" type="Control" parent="Background/CenterContainer" unique_id=519719189]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -329.0
+offset_top = -160.0
+offset_right = 329.0
+offset_bottom = 160.0
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="Background/CenterContainer/VBoxContainer" unique_id=1538303989]
+layout_mode = 0
+offset_right = 658.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("FrameCrop")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Message" type="Label" parent="Background/CenterContainer/VBoxContainer" unique_id=1788377160]
-custom_minimum_size = Vector2(1, 0)
+[node name="Title" type="TextureRect" parent="Background/CenterContainer/VBoxContainer" unique_id=217245302]
 layout_mode = 0
-offset_top = 120.0
-offset_right = 360.0
-offset_bottom = 170.0
-theme_override_font_sizes/font_size = 22
-text = "You ran out of Time!"
+offset_left = 111.0
+offset_top = -8.0
+offset_right = 547.0
+offset_bottom = 98.0
+mouse_filter = 2
+texture = SubResource("TitleCrop")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SittingStudent" type="AnimatedSprite2D" parent="Background/CenterContainer/VBoxContainer" unique_id=417097325]
+position = Vector2(149, 232)
+sprite_frames = SubResource("SittingAnimations")
+animation = &"girl_south"
+
+[node name="Message" type="Label" parent="Background/CenterContainer/VBoxContainer" unique_id=290248145]
+custom_minimum_size = Vector2(356, 0)
+layout_mode = 0
+offset_left = 217.0
+offset_top = 100.0
+offset_right = 573.0
+offset_bottom = 157.0
+theme_override_colors/font_color = Color(0.34, 0.16, 0.06, 1)
+theme_override_font_sizes/font_size = 25
+text = "Better luck next time!"
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 2
+autowrap_mode = 3
 
-[node name="RetryButton" type="Button" parent="Background/CenterContainer/VBoxContainer" unique_id=1242841107]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
+[node name="RetryButton" type="Button" parent="Background/CenterContainer/VBoxContainer" unique_id=69101105]
 layout_mode = 0
-offset_top = 194.0
-offset_right = 360.0
-offset_bottom = 245.0
-theme_override_font_sizes/font_size = 26
-theme_override_styles/normal = SubResource("StyleBoxFlat_7vi72")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_lrum0")
-theme_override_styles/hover = SubResource("StyleBoxFlat_njkqv")
-text = "RETRY"
-icon_alignment = 1
+offset_left = 219.0
+offset_top = 172.0
+offset_right = 381.0
+offset_bottom = 221.0
+mouse_default_cursor_shape = 2
+accessibility_name = "Retry"
+theme_override_styles/normal = SubResource("ButtonBackground")
+theme_override_styles/pressed = SubResource("ButtonBackground")
+theme_override_styles/hover = SubResource("ButtonBackground")
+theme_override_styles/focus = SubResource("ButtonBackground")
 
-[node name="MainMenuButton" type="Button" parent="Background/CenterContainer/VBoxContainer" unique_id=1203541922]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
+[node name="ButtonImage" type="TextureRect" parent="Background/CenterContainer/VBoxContainer/RetryButton" unique_id=1563881556]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("RetryCrop")
+expand_mode = 1
+script = ExtResource("Feedback")
+
+[node name="MainMenuButton" type="Button" parent="Background/CenterContainer/VBoxContainer" unique_id=1683046311]
 layout_mode = 0
-offset_top = 269.0
-offset_right = 360.0
-offset_bottom = 319.0
-theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = SubResource("StyleBoxFlat_a2ham")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_yv7mv")
-theme_override_styles/hover = SubResource("StyleBoxFlat_r5ffl")
-text = "MAP"
-icon_alignment = 1
+offset_left = 418.0
+offset_top = 172.0
+offset_right = 580.0
+offset_bottom = 221.0
+mouse_default_cursor_shape = 2
+accessibility_name = "Map"
+theme_override_styles/normal = SubResource("ButtonBackground")
+theme_override_styles/pressed = SubResource("ButtonBackground")
+theme_override_styles/hover = SubResource("ButtonBackground")
+theme_override_styles/focus = SubResource("ButtonBackground")
+
+[node name="ButtonImage" type="TextureRect" parent="Background/CenterContainer/VBoxContainer/MainMenuButton" unique_id=486984025]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("MapCrop")
+expand_mode = 1
+script = ExtResource("Feedback")

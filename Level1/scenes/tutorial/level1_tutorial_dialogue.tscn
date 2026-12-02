@@ -2,6 +2,12 @@
 
 [ext_resource type="FontFile" path="res://Shared/assets/Fonts/PixelifySans/PixelifySans.ttf" id="PixelifySans_Global"]
 
+[ext_resource type="Texture2D" path="res://Shared/assets/New Update/Sabog/pixellab-Use-the-uploaded-Food-Heroes-t-1796190348218.png" id="TutorialFrame"]
+[ext_resource type="Texture2D" path="res://Shared/assets/New Update/Sabog/Next.png" id="TutorialNext"]
+[ext_resource type="Texture2D" path="res://Shared/assets/New Update/Sabog/Skip_Tutorial.png" id="TutorialSkip"]
+[ext_resource type="Texture2D" path="res://Shared/assets/New Update/Sabog/CONTINUE.png" id="TutorialContinue"]
+[ext_resource type="Script" path="res://Shared/scripts/ui/tutorial_art_button.gd" id="TutorialButton"]
+
 [sub_resource type="Shader" id="Shader_8nljm"]
 code = "shader_type canvas_item;
 uniform vec4 spot_one = vec4(-2.0,-2.0,0.0,0.0);
@@ -2609,6 +2615,15 @@ corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
 
+[sub_resource type="StyleBoxTexture" id="TutorialFrameStyle"]
+texture = ExtResource("TutorialFrame")
+
+[sub_resource type="StyleBoxTexture" id="TutorialNextEditorStyle"]
+texture = ExtResource("TutorialNext")
+
+[sub_resource type="StyleBoxTexture" id="TutorialSkipEditorStyle"]
+texture = ExtResource("TutorialSkip")
+
 [node name="TutorialOverlay" type="Control" unique_id=334911852]
 layout_mode = 3
 anchors_preset = 15
@@ -2628,55 +2643,78 @@ layout_mode = 0
 offset_right = 440.0
 offset_bottom = 200.0
 theme = SubResource("Theme_oumni")
-theme_override_styles/panel = SubResource("StyleBoxFlat_mw7u6")
+theme_override_styles/panel = SubResource("TutorialFrameStyle")
+texture_filter = 1
 
 [node name="VBox" type="Control" parent="TutorialDialogue" unique_id=1001517836]
 propagate_maximum_size = true
 anchors_preset = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 424.0
 offset_bottom = 188.0
 mouse_filter = 1
+offset_left = 38.0
+offset_top = 14.0
+offset_right = 402.0
 
 [node name="Label" type="Label" parent="TutorialDialogue/VBox" unique_id=2067251532]
+clip_text = true
 layout_mode = 0
-offset_right = 408.0
-offset_bottom = 18.0
-theme_override_colors/font_color = Color(0.9607843, 0.7921569, 0.39215687, 1)
-theme_override_font_sizes/font_size = 13
+offset_right = 364.0
+offset_bottom = 37.0
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.98, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.19, 0.04, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Label2" type="Label" parent="TutorialDialogue/VBox" unique_id=1148657308]
+clip_text = true
 layout_mode = 0
-offset_top = 26.0
-offset_right = 408.0
-offset_bottom = 82.0
-theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
-theme_override_font_sizes/font_size = 17
 autowrap_mode = 3
 
 custom_minimum_size = Vector2(1, 0)
+offset_top = 45.0
+offset_right = 364.0
+offset_bottom = 107.0
+theme_override_colors/font_color = Color(0.23, 0.11, 0.04, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="HBox" type="Control" parent="TutorialDialogue/VBox" unique_id=1861105849]
 propagate_maximum_size = true
 anchors_preset = 0
-offset_top = 90.0
-offset_right = 408.0
-offset_bottom = 122.0
 mouse_filter = 1
+offset_top = 114.0
+offset_right = 364.0
+offset_bottom = 146.0
 
 [node name="SkipTutorial" type="Button" parent="TutorialDialogue/VBox/HBox" unique_id=409973932]
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
-offset_left = 201.0
-offset_right = 306.0
+theme_override_styles/normal = SubResource("TutorialSkipEditorStyle")
+theme_override_styles/hover = SubResource("TutorialSkipEditorStyle")
+theme_override_styles/pressed = SubResource("TutorialSkipEditorStyle")
+theme_override_styles/disabled = SubResource("TutorialSkipEditorStyle")
+accessibility_name = "Skip Tutorial"
+offset_left = 50.0
+offset_right = 176.0
 offset_bottom = 32.0
-text = "Skip Tutorial"
+script = ExtResource("TutorialButton")
+artwork = ExtResource("TutorialSkip")
 
 [node name="Next" type="Button" parent="TutorialDialogue/VBox/HBox" unique_id=890803494]
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
 layout_mode = 0
-offset_left = 316.0
-offset_right = 408.0
+theme_override_styles/normal = SubResource("TutorialNextEditorStyle")
+theme_override_styles/hover = SubResource("TutorialNextEditorStyle")
+theme_override_styles/pressed = SubResource("TutorialNextEditorStyle")
+theme_override_styles/disabled = SubResource("TutorialNextEditorStyle")
+accessibility_name = "Next"
+offset_left = 188.0
+offset_right = 314.0
 offset_bottom = 32.0
-text = "Next"
+script = ExtResource("TutorialButton")
+artwork = ExtResource("TutorialNext")
+continue_artwork = ExtResource("TutorialContinue")
+

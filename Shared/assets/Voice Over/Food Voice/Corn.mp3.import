@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cfkk1y4i6nn2h"
+path="res://.godot/imported/Corn.mp3-17db335428d9da44105324974bf49c55.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Corn.mp3"
+dest_files=["res://.godot/imported/Corn.mp3-17db335428d9da44105324974bf49c55.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

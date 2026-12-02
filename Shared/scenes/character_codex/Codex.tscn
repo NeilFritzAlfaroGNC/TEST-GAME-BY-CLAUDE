@@ -32,6 +32,8 @@
 [ext_resource type="Texture2D" uid="uid://biifctfnpyeiu" path="res://Shared/assets/UI/Buttons/Shop.png" id="NavTextureShop"]
 [ext_resource type="Theme" uid="uid://bjcg2cosadjdj" path="res://data/ui/shared_menu_theme.tres" id="SharedMenuTheme"]
 
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Food_Heroes.png" id="FoodHeroesBrandArt"]
+
 [sub_resource type="SpriteFrames" id="CoinFrames"]
 animations = [{
 "frames": [{
@@ -718,16 +720,16 @@ offset_right = 956.0
 offset_bottom = 52.0
 mouse_filter = 2
 
-[node name="Brand" type="Label" parent="Header" unique_id=103901587]
+[node name="Brand" type="TextureRect" parent="Header" unique_id=103901587]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 10.0
 offset_right = 146.0
 offset_bottom = 46.0
-theme_override_colors/font_color = Color(1, 0.99, 0.92, 1)
-theme_override_font_sizes/font_size = 16
-text = "FOOD HEROES"
-vertical_alignment = 1
+mouse_filter = 2
+texture = ExtResource("FoodHeroesBrandArt")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="CodexTitle" type="Sprite2D" parent="Header" unique_id=591579975]
 texture_filter = 1

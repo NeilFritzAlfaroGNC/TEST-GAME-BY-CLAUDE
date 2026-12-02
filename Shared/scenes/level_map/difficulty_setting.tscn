@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://csjajco3ej070"]
 
 [ext_resource type="Script" uid="uid://dxpjbly3xiouh" path="res://Shared/scripts/Level Map/difficulty_setting.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://d2k5fvb8r0qum" path="res://Shared/assets/New Update/Difficulty/Easy.png" id="18_vsdv7"]
+[ext_resource type="Texture2D" uid="uid://1hxou7w5k4uf" path="res://Shared/assets/New Update/Difficulty/Normal.png" id="20_5k7j7"]
 [ext_resource type="Texture2D" uid="uid://b76ojux821r6g" path="res://Shared/assets/UI/Buttons/Character.png" id="22_vddqq"]
 [ext_resource type="Texture2D" uid="uid://dluayndt6yjam" path="res://Shared/assets/UI/Buttons/Description.png" id="23_ah2ae"]
 [ext_resource type="Texture2D" uid="uid://tpl2ashpb04g" path="res://Shared/assets/UI/Buttons/Difficulty.png" id="24_vsdv7"]
 [ext_resource type="Texture2D" uid="uid://3pqunsiot7cx" path="res://Shared/assets/UI/Buttons/MAIN_MENU.png" id="25_ah2ae"]
 [ext_resource type="Texture2D" uid="uid://ciirpj3kgeyyq" path="res://Shared/assets/MapLevel/Sunny Pixel Forest Clearing.png" id="26_vsdv7"]
 [ext_resource type="Texture2D" uid="uid://bjk2jwrmgulwq" path="res://Shared/assets/Character Background/file_00000000e78c821197725c919b20c3da.png" id="CharacterBackgroundArt"]
-[ext_resource type="Texture2D" uid="uid://y4h5jmban0dh" path="res://Shared/assets/UI/Buttons/Easy.png" id="DifficultyArt_13_t0jkw"]
-[ext_resource type="Texture2D" uid="uid://dikwvnfha5mko" path="res://Shared/assets/UI/Buttons/Hard.png" id="DifficultyArt_14_1k3jh"]
-[ext_resource type="Texture2D" uid="uid://dernof3gydm74" path="res://Shared/assets/UI/Buttons/Normal.png" id="DifficultyArt_15_pwgpw"]
-[ext_resource type="Texture2D" uid="uid://cb52f3s0tsomh" path="res://Shared/assets/UI/Buttons/Endless_Locked.png" id="DifficultyArt_17_ij556"]
+[ext_resource type="Texture2D" uid="uid://270qejg81hjr" path="res://Shared/assets/New Update/Difficulty/hard locked.png" id="DifficultyArt_14_1k3jh"]
+[ext_resource type="Texture2D" uid="uid://k2pljhqxx8c1" path="res://Shared/assets/New Update/Difficulty/endless locked.png" id="DifficultyArt_17_ij556"]
 [ext_resource type="Script" uid="uid://vrxkf2153fj4" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="DifficultyArt_DifficultyFeedback"]
 [ext_resource type="Texture2D" uid="uid://btnm17lxxi2j4" path="res://Shared/assets/MainChar/Idle/frame_000.png" id="Idle0"]
 [ext_resource type="Texture2D" uid="uid://ct7ypmeg3vgcm" path="res://Shared/assets/MainChar/Idle/frame_001.png" id="Idle1"]
@@ -26,6 +26,11 @@
 [ext_resource type="Texture2D" uid="uid://cn2dq63r4tju" path="res://Shared/assets/MapLevel/middle.png" id="PanelArt_DifficultyPanel"]
 [ext_resource type="Shader" uid="uid://b00e1ei32k2gn" path="res://Shared/assets/UI/rounded_character_background.gdshader" id="RoundedCharacterBackground"]
 [ext_resource type="Theme" uid="uid://bjcg2cosadjdj" path="res://data/ui/shared_menu_theme.tres" id="SharedMenuTheme"]
+
+[sub_resource type="ShaderMaterial" id="RoundedForestBackground"]
+shader = ExtResource("RoundedCharacterBackground")
+shader_parameter/box_size = Vector2(474, 436)
+shader_parameter/corner_radius = 10.0
 
 [sub_resource type="AtlasTexture" id="PanelSkin_CharacterPanel"]
 atlas = ExtResource("PanelArt_CharacterPanel")
@@ -43,11 +48,6 @@ corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
-
-[sub_resource type="ShaderMaterial" id="RoundedForestBackground"]
-shader = ExtResource("RoundedCharacterBackground")
-shader_parameter/box_size = Vector2(474, 436)
-shader_parameter/corner_radius = 10.0
 
 [sub_resource type="ShaderMaterial" id="RoundedCharacterMaterial"]
 shader = ExtResource("RoundedCharacterBackground")
@@ -187,6 +187,8 @@ offset_left = 2.0
 offset_top = 2.0
 offset_right = -2.0
 offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("26_vsdv7")
 expand_mode = 1
@@ -352,7 +354,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("DifficultyArt_13_t0jkw")
+texture = ExtResource("18_vsdv7")
 expand_mode = 1
 script = ExtResource("DifficultyArt_DifficultyFeedback")
 
@@ -372,12 +374,12 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -4.0
-offset_bottom = -4.0
+offset_top = -5.0
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("DifficultyArt_15_pwgpw")
+texture = ExtResource("20_5k7j7")
 expand_mode = 1
 script = ExtResource("DifficultyArt_DifficultyFeedback")
 
@@ -398,8 +400,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -9.0
-offset_bottom = -9.0
+offset_top = -11.0
+offset_bottom = -11.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -423,8 +425,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -13.0
-offset_bottom = -13.0
+offset_top = -12.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -566,4 +568,3 @@ offset_bottom = 177.0
 theme_override_font_sizes/font_size = 15
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
 text = "Close"
-

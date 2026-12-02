@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cleylon7g1k0y"
+path="res://.godot/imported/Banana.mp3-1e6b7855631f6bb736eeeea381f3bf55.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Banana.mp3"
+dest_files=["res://.godot/imported/Banana.mp3-1e6b7855631f6bb736eeeea381f3bf55.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bkflc3ifejka6"
+path="res://.godot/imported/Bread.mp3-a5f079b9cdb1b509015365f2c69957db.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Bread.mp3"
+dest_files=["res://.godot/imported/Bread.mp3-a5f079b9cdb1b509015365f2c69957db.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

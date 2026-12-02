@@ -36,6 +36,8 @@ var root_control: Control
 var shade: ColorRect
 ### Runtime state panel is declared here; its type constrains values assigned later. A normal var is not an Inspector setting; functions below update it during play.
 var panel: Panel
+var _pages := preload("res://Shared/scripts/ui/tutorial_text_pages.gd").new()
+var _interactive := false
 ### Runtime state heading is declared here; its type constrains values assigned later. A normal var is not an Inspector setting; functions below update it during play.
 var heading: Label
 ### Runtime state message is declared here; its type constrains values assigned later. A normal var is not an Inspector setting; functions below update it during play.
@@ -61,18 +63,13 @@ func _ready() -> void:
 ### show_message: Displays message. Follow the statements below for the exact conditions and data changes.
 ### Inputs: title: String, body: String, show_next: bool, show_skip: bool, interactive: bool, next_caption: String = "Next". Callers supply these values; a value after = is the fallback when omitted.
 func show_message(title: String, body: String, show_next: bool, show_skip: bool, interactive: bool, next_caption: String = "Next") -> void:
-	### Set heading.text to title.
-	heading.text = title
-	### Set message.text to body.
-	message.text = body
-	### Set next_button.text to next_caption.
-	next_button.text = next_caption
-	### Set next_button.visible to show_next. This controls display visibility; hidden nodes are not automatically removed.
-	next_button.visible = show_next
+	_interactive = interactive
+	var width := minf(dialogue_width, maxf(1.0, get_viewport().get_visible_rect().size.x - 32.0))
+	_pages.start(panel, width, title, body, show_next, next_caption)
 	### Set skip_button.visible to show_skip. This controls display visibility; hidden nodes are not automatically removed.
 	skip_button.visible = show_skip
 	### Set shade.mouse_filter to Control.MOUSE_FILTER_IGNORE if interactive else Control.MOUSE_FILTER_STOP; choose the first value when the condition is true, otherwise the second.
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE if interactive else Control.MOUSE_FILTER_STOP
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE if interactive and not _pages.has_more() else Control.MOUSE_FILTER_STOP
 	### Send a uniform value to the shader material; shader names must match exactly. _material.set_shader_parameter("dim_amount",interactive_opacity if interactive else explanation_opacity)
 	_material.set_shader_parameter("dim_amount",interactive_opacity if interactive else explanation_opacity)
 	### Show this CanvasItem again. root_control.show()
@@ -80,7 +77,7 @@ func show_message(title: String, body: String, show_next: bool, show_skip: bool,
 	### Run _fit_layout(). Arguments supply this call inputs; see the named function definition for its detailed behavior.
 	_fit_layout()
 	### Only run the indented branch when show_next. Comparisons/and/or below decide eligibility.
-	if show_next:
+	if next_button.visible:
 		### Run next_button.grab_focus(). Arguments supply this call inputs; see the named function definition for its detailed behavior.
 		next_button.grab_focus()
 	### Fallback branch: run this only when the preceding if/elif conditions did not match.
@@ -169,5 +166,12 @@ func _build() -> void:
 	### Connect this signal to its callback: skip_button.pressed.connect(func():skip_requested.emit()). The callback runs when the event is emitted, not at connection time.
 	skip_button.pressed.connect(func():skip_requested.emit())
 	### Connect this signal to its callback: next_button.pressed.connect(func():next_requested.emit()). The callback runs when the event is emitted, not at connection time.
-	next_button.pressed.connect(func():next_requested.emit())
+	next_button.pressed.connect(_on_next_page_pressed)
+
+func _on_next_page_pressed() -> void:
+	if _pages.advance(panel):
+		shade.mouse_filter = Control.MOUSE_FILTER_IGNORE if _interactive and not _pages.has_more() else Control.MOUSE_FILTER_STOP
+		_fit_layout()
+		return
+	next_requested.emit()
 

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://clr8w0w46krd5"
+path="res://.godot/imported/Chicken.mp3-dbbd030195a4b8f20276afe24f1586c8.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Chicken.mp3"
+dest_files=["res://.godot/imported/Chicken.mp3-dbbd030195a4b8f20276afe24f1586c8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

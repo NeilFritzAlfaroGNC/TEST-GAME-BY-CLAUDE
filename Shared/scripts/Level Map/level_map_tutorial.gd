@@ -31,22 +31,22 @@ const SAVE_KEY := "level_map_v1"
 @export_group("Tutorial Text")
 ### welcome_text: Displayed welcome text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
-@export_multiline var welcome_text: String = "Welcome, Food Hero! This map is where you choose your next adventure. Let's look around!"
+@export_multiline var welcome_text: String = "Welcome, Food Hero! This map is where you choose your next adventure.\n\nLet's look around!"
 ### level_one_text: Displayed level one text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
 @export_multiline var level_one_text: String = "Start here! Cafeteria is Level 1. Select Cafeteria to enter your first mission."
 ### difficulty_text: Displayed difficulty text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
-@export_multiline var difficulty_text: String = "Choose Easy or Normal before starting. The arrow shows your choice. Complete Level 1 to unlock Level 2, then Level 2 to unlock Level 3 on the same difficulty. Earn at least 1 star in Level 3 on both Easy and Normal to unlock Hard. Locked choices cannot be played yet."
+@export_multiline var difficulty_text: String = "Choose Easy or Normal before starting. The arrow shows your choice.\n\nComplete Level 1 to unlock Level 2, then Level 2 to unlock Level 3 on the same difficulty.\n\nEarn at least 1 star in Level 3 on both Easy and Normal to unlock Hard.\n\nLocked choices cannot be played yet."
 ### description_text: Displayed description text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
 @export_multiline var description_text: String = "Not sure which difficulty to choose? Read this box! It explains the difficulty you selected."
 ### character_text: Displayed character text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
-@export_multiline var character_text: String = "Select your character here to open Profile, Wardrobe, Codex, and Shop. Choose a look, then Save Look to bring it back to the map!"
+@export_multiline var character_text: String = "Select your character here to open Profile, Wardrobe, Codex, and Shop.\n\nChoose a look, then Save Look to bring it back to the map!"
 ### finish_text: Displayed finish text. Edit the Inspector field for the attached scene/resource; keep formatting placeholders if present.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
-@export_multiline var finish_text: String = "You're ready! Start at Cafeteria and earn stars to unlock more adventures. Select Help any time to see this tour again."
+@export_multiline var finish_text: String = "You're ready! Start at Cafeteria and earn stars to unlock more adventures.\n\nSelect Help any time to see this tour again."
 
 ### Runtime state overlay is declared here; its type constrains values assigned later. A normal var is not an Inspector setting; functions below update it during play.
 var overlay: GuidedTutorialOverlay

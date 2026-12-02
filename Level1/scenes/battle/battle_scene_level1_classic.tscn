@@ -85,6 +85,9 @@
 [ext_resource type="Script" uid="uid://dpdcmdidu1mpy" path="res://Shared/scripts/ui/battle_pause_controls.gd" id="pause_controller"]
 [ext_resource type="Script" uid="uid://b26s0goya1r08" path="res://Level1/scripts/tutorial/level1_guided_tutorial.gd" id="tutorial_guide"]
 
+
+[ext_resource type="PackedScene" path="res://Shared/scenes/ui/tutorial_dialogue.tscn" id="TutorialDialogueScene"]
+
 [sub_resource type="AtlasTexture" id="BattlePauseCrop"]
 atlas = ExtResource("BattlePauseArt")
 region = Rect2(3, 3, 97, 25)
@@ -2994,79 +2997,16 @@ process_mode = 3
 layer = 1000
 script = ExtResource("tutorial_guide")
 
-[node name="TutorialOverlay" type="Control" parent="Level1Tutorial" unique_id=1247647930]
+[node name="TutorialOverlay" parent="Level1Tutorial" unique_id=1247647930 instance=ExtResource("TutorialDialogueScene")]
 visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
-[node name="Spotlight" type="ColorRect" parent="Level1Tutorial/TutorialOverlay" unique_id=1364855275]
-material = SubResource("Edit32_39_ShaderMaterial_m4yd4")
+[node name="Spotlight" parent="Level1Tutorial/TutorialOverlay" index="0"]
 layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-
-[node name="TutorialDialogue" type="Panel" parent="Level1Tutorial/TutorialOverlay" unique_id=1565154013]
-propagate_maximum_size = true
-layout_mode = 0
-offset_right = 440.0
-offset_bottom = 200.0
-theme = SubResource("Edit32_39_Theme_oumni")
-theme_override_styles/panel = SubResource("Edit32_39_StyleBoxFlat_mw7u6")
-
-[node name="VBox" type="Control" parent="Level1Tutorial/TutorialOverlay/TutorialDialogue" unique_id=689774583]
-propagate_maximum_size = true
 anchors_preset = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 424.0
-offset_bottom = 188.0
-mouse_filter = 1
-
-[node name="Label" type="Label" parent="Level1Tutorial/TutorialOverlay/TutorialDialogue/VBox" unique_id=452560084]
-layout_mode = 0
-offset_right = 408.0
-offset_bottom = 18.0
-theme_override_colors/font_color = Color(0.9607843, 0.7921569, 0.39215687, 1)
-theme_override_font_sizes/font_size = 13
-
-[node name="Label2" type="Label" parent="Level1Tutorial/TutorialOverlay/TutorialDialogue/VBox" unique_id=1756715229]
-custom_minimum_size = Vector2(1, 0)
-layout_mode = 0
-offset_top = 26.0
-offset_right = 408.0
-offset_bottom = 82.0
-theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
-theme_override_font_sizes/font_size = 17
-autowrap_mode = 3
-
-[node name="HBox" type="Control" parent="Level1Tutorial/TutorialOverlay/TutorialDialogue/VBox" unique_id=106303246]
-propagate_maximum_size = true
-anchors_preset = 0
-offset_top = 90.0
-offset_right = 408.0
-offset_bottom = 122.0
-mouse_filter = 1
-
-[node name="SkipTutorial" type="Button" parent="Level1Tutorial/TutorialOverlay/TutorialDialogue/VBox/HBox" unique_id=1501868187]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
-layout_mode = 0
-offset_left = 201.0
-offset_right = 306.0
-offset_bottom = 32.0
-text = "Skip Tutorial"
-
-[node name="Next" type="Button" parent="Level1Tutorial/TutorialOverlay/TutorialDialogue/VBox/HBox" unique_id=1626294767]
-theme_override_styles/focus = SubResource("SmoothButtonFocus")
-layout_mode = 0
-offset_left = 316.0
-offset_right = 408.0
-offset_bottom = 32.0
-text = "Next"
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
 
 [node name="PauseControls" type="CanvasLayer" parent="." unique_id=906774802]
 process_mode = 1

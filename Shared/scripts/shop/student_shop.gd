@@ -146,7 +146,9 @@ func _ready() -> void:
 	### Connect this signal to its callback: $Shop/StudentPanel/Next.pressed.connect(_cycle_student.bind(1)). The callback runs when the event is emitted, not at connection time.
 	$Shop/StudentPanel/Next.pressed.connect(_cycle_student.bind(1))
 	### Connect this signal to its callback: $Shop/StudentPanel/Equip.pressed.connect(_primary_action). The callback runs when the event is emitted, not at connection time.
-	$Shop/StudentPanel/Equip.pressed.connect(_primary_action)
+	var primary := get_node_or_null("Shop/StudentPanel/Equip") as BaseButton
+	if primary:
+		primary.pressed.connect(_primary_action)
 	### Connect this signal to its callback: $Shop/StudentPanel/SaveLook.pressed.connect(_save_look). The callback runs when the event is emitted, not at connection time.
 	$Shop/StudentPanel/SaveLook.pressed.connect(_save_look)
 	### Connect this signal to its callback: $Back.pressed.connect(_back). The callback runs when the event is emitted, not at connection time.
@@ -483,6 +485,10 @@ func _build_cards() -> void:
 		extra_card.position = first_card.position + Vector2((index % 3) * (second_card.position.x - first_card.position.x), floori(float(index) / 3.0) * (fourth_card.position.y - first_card.position.y))
 		### Set extra_card.size to first_card.size.
 		extra_card.size = first_card.size
+		if not first_card.has_node("Margin/Content/Footer/Action"):
+			var extra_action := extra_card.get_node_or_null("Margin/Content/Footer/Action")
+			if extra_action:
+				extra_action.free()
 	### Repeat the indented block for index in grid.get_child_count(). The loop variable changes on each pass.
 	for index in grid.get_child_count():
 		### Local variable card starts as grid.get_child(index).
@@ -490,11 +496,12 @@ func _build_cards() -> void:
 		### Set card.visible to index < entries.size(). This controls display visibility; hidden nodes are not automatically removed.
 		card.visible = index < entries.size()
 		### Local variable action_button starts as card.get_node("Margin/Content/Footer/Action").
-		var action_button: Button = card.get_node("Margin/Content/Footer/Action")
+		var action := card.get_node_or_null("Margin/Content/Footer/Action") as BaseButton
 		### Only run the indented branch when card.has_meta("shop_action"). Comparisons/and/or below decide eligibility.
 		if card.has_meta("shop_action"):
 			### Run action_button.pressed.disconnect(card.get_meta("shop_action")). Arguments supply this call inputs; see the named function definition for its detailed behavior.
-			action_button.pressed.disconnect(card.get_meta("shop_action"))
+			if action:
+				action.pressed.disconnect(card.get_meta("shop_action"))
 			### Run card.gui_input.disconnect(card.get_meta("shop_input")). Arguments supply this call inputs; see the named function definition for its detailed behavior.
 			card.gui_input.disconnect(card.get_meta("shop_input"))
 			### Clear this runtime metadata key. card.remove_meta("shop_action")
@@ -521,8 +528,6 @@ func _build_cards() -> void:
 		var owned := _is_owned(entry)
 		### Local variable equipped starts as _is_equipped(entry).
 		var equipped := _is_equipped(entry)
-		### Local variable action starts as content.get_node("Footer/Action").
-		var action: Button = content.get_node("Footer/Action")
 		### Local variable price_coin starts as content.get_node_or_null("Footer/PriceCoin") as Control.
 		var price_coin := content.get_node_or_null("Footer/PriceCoin") as Control
 		### Only run the indented branch when price_coin != null. Comparisons/and/or below decide eligibility.
@@ -532,35 +537,48 @@ func _build_cards() -> void:
 			### Local variable price_label starts as content.get_node("Footer/Price").
 			var price_label: Label = content.get_node("Footer/Price")
 			### Set price_label.offset_left to price_coin.position.x + price_coin.size.x * price_coin.scale.x + 2.0 if price_coin.visible else 0.0; choose the first value when the condition is true, otherwise the second.
-			price_label.offset_left = price_coin.position.x + price_coin.size.x * price_coin.scale.x + 2.0 if price_coin.visible else 0.0
+			if _page != Page.SHOP:
+				price_label.offset_left = price_coin.position.x + price_coin.size.x * price_coin.scale.x + 2.0 if price_coin.visible else 0.0
 		### Only run the indented branch when _page == Page.SHOP. Comparisons/and/or below decide eligibility.
 		if _page == Page.SHOP:
 			### Local variable item starts as entry as StudentShopItem.
 			var item := entry as StudentShopItem
 			### Set content.get_node("Footer/Price").text to "Owned" if owned else str(item.price); choose the first value when the condition is true, otherwise the second.
 			content.get_node("Footer/Price").text = "Owned" if owned else str(item.price)
-			### Set action.text to "Buy".
-			action.text = "Buy"
-			### Set action.visible to not owned. This controls display visibility; hidden nodes are not automatically removed.
-			action.visible = not owned
-			### Set action.disabled to owned or STATE.balance(catalog) < item.price.
-			action.disabled = owned or STATE.balance(catalog) < item.price
+			if action:
+				### Set action.text to "Buy".
+				if action is Button:
+					action.text = "Buy"
+				### Set action.visible to not owned. This controls display visibility; hidden nodes are not automatically removed.
+				action.visible = not owned
+				### Set action.disabled to owned or STATE.balance(catalog) < item.price.
+				action.disabled = owned or STATE.balance(catalog) < item.price
+				if action is TextureButton:
+					action.self_modulate.a = 0.5 if action.disabled else 1.0
 		### Fallback branch: run this only when the preceding if/elif conditions did not match.
 		else:
 			### Set content.get_node("Footer/Price").text to "Equipped" if equipped else "Owned"; choose the first value when the condition is true, otherwise the second.
 			content.get_node("Footer/Price").text = "Equipped" if equipped else "Owned"
-			### Set action.text to "Equip".
-			action.text = "Equip"
-			### Set action.visible to not equipped. This controls display visibility; hidden nodes are not automatically removed.
-			action.visible = not equipped
-			### Set action.disabled to not _can_equip(entry).
-			action.disabled = not _can_equip(entry)
+			var equipped_badge := content.get_node_or_null("Footer/EquippedBadge") as TextureRect
+			if equipped_badge:
+				equipped_badge.visible = equipped
+				content.get_node("Footer/Price").visible = not equipped
+			if action:
+				### Set action.text to "Equip".
+				if action is Button:
+					action.text = "Equip"
+				### Set action.visible to not equipped. This controls display visibility; hidden nodes are not automatically removed.
+				action.visible = not equipped
+				### Set action.disabled to not _can_equip(entry).
+				action.disabled = not _can_equip(entry)
+		_update_owned_badge(content.get_node("Footer"))
 		### Local variable action_callback starts as _item_action.bind(entry).
 		var action_callback := _item_action.bind(entry)
 		### Local variable input_callback starts as _card_input.bind(entry).
 		var input_callback := _card_input.bind(entry)
 		### Connect this signal to its callback: action.pressed.connect(action_callback). The callback runs when the event is emitted, not at connection time.
-		action.pressed.connect(action_callback)
+		if action:
+			action.pressed.connect(action_callback)
 		### Connect this signal to its callback: card.gui_input.connect(input_callback). The callback runs when the event is emitted, not at connection time.
 		card.gui_input.connect(input_callback)
 		### Store runtime metadata on this object for another callback/system to read. card.set_meta("shop_action", action_callback)
@@ -656,21 +674,29 @@ func _refresh_detail() -> void:
 	### Set content.get_node("DescriptionScroll/Description").text to str(_selected.get("description")) if has_item else "Choose an item to see its details."; choose the first value when the condition is true, otherwise the second.
 	content.get_node("DescriptionScroll/Description").text = str(_selected.get("description")) if has_item else "Choose an item to see its details."
 	### Local variable buy starts as content.get_node("Actions/Buy").
-	var buy: Button = content.get_node("Actions/Buy")
+	var buy: BaseButton = content.get_node("Actions/Buy")
 	### Local variable equip starts as content.get_node("Actions/Equip").
-	var equip: Button = content.get_node("Actions/Equip")
+	var equip: BaseButton = content.get_node("Actions/Equip")
 	### Local variable actions starts as content.get_node("Actions").
 	var actions: Control = content.get_node("Actions")
 	### Set buy.visible to _page == Page.SHOP and has_item and not owned. This controls display visibility; hidden nodes are not automatically removed.
 	buy.visible = _page == Page.SHOP and has_item and not owned
 	### Set buy.disabled to shop_item == null or owned or STATE.balance(catalog) < shop_item.price.
 	buy.disabled = shop_item == null or owned or STATE.balance(catalog) < shop_item.price
+	var buy_image := buy.get_node_or_null("BuyImage") as CanvasItem
+	if buy_image:
+		buy_image.modulate.a = 0.5 if buy.disabled else 1.0
 	### Set equip.visible to _is_wardrobe() and has_item. This controls display visibility; hidden nodes are not automatically removed.
 	equip.visible = _is_wardrobe() and has_item
 	### Set equip.disabled to not _can_equip(_selected).
 	equip.disabled = not _can_equip(_selected)
 	### Set equip.text to "Equipped" if equipped and _is_starting_uniform(_selected) else ("Unequip" if equipped else "Equip"); choose the first value when the condition is true, otherwise the second.
-	equip.text = "Equipped" if equipped and _is_starting_uniform(_selected) else ("Unequip" if equipped else "Equip")
+	if equip is TextureButton:
+		equip.texture_normal = preload("res://Shared/assets/New Update/Profile/Equipped.png") if equipped else preload("res://Shared/assets/New Update/Profile/Equip.png")
+		equip.accessibility_name = "Equip" if not equipped else ("Equipped" if equip.disabled else "Unequip")
+		equip.self_modulate.a = 0.5 if equip.disabled and not equipped else 1.0
+	elif equip is Button:
+		equip.text = "Equipped" if equipped and _is_starting_uniform(_selected) else ("Unequip" if equipped else "Equip")
 	### Set actions.visible to buy.visible or equip.visible. This controls display visibility; hidden nodes are not automatically removed.
 	actions.visible = buy.visible or equip.visible
 	### Only run the indented branch when _page == Page.SHOP. Comparisons/and/or below decide eligibility.
@@ -681,14 +707,38 @@ func _refresh_detail() -> void:
 	else:
 		### Set content.get_node("Price").text to ("Equipped" if equipped else "Owned") if has_item else ""; choose the first value when the condition is true, otherwise the second.
 		content.get_node("Price").text = ("Equipped" if equipped else "Owned") if has_item else ""
+	_update_owned_badge(content)
 	### Local variable primary starts as the scene node $Shop/StudentPanel/Equip (% uses a scene-unique name; $ uses a node path).
-	var primary: Button = $Shop/StudentPanel/Equip
+	var primary := get_node_or_null("Shop/StudentPanel/Equip") as BaseButton
+	if primary == null:
+		return
 	### Set primary.visible to _page == Page.SHOP or _is_wardrobe(). This controls display visibility; hidden nodes are not automatically removed.
 	primary.visible = _page == Page.SHOP or _is_wardrobe()
 	### Set primary.text to "Preview" if _page == Page.SHOP else ("Equipped" if equipped and _is_starting_uniform(_selected) else ("Unequip" if equipped else "Equip")); choose the first value when the condition is true, otherwise the second.
-	primary.text = "Preview" if _page == Page.SHOP else ("Equipped" if equipped and _is_starting_uniform(_selected) else ("Unequip" if equipped else "Equip"))
+	if primary is Button:
+		primary.text = "Preview" if _page == Page.SHOP else ("Equipped" if equipped and _is_starting_uniform(_selected) else ("Unequip" if equipped else "Equip"))
 	### Set primary.disabled to (shop_item == null or _student() == null or not shop_item.fits_student(_student().id)) if _page == Page.SHOP else not _can_equip(_selected); choose the first value when the condition is true, otherwise the second.
 	primary.disabled = (shop_item == null or _student() == null or not shop_item.fits_student(_student().id)) if _page == Page.SHOP else not _can_equip(_selected)
+	if primary is TextureButton:
+		primary.self_modulate.a = 0.5 if primary.disabled else 1.0
+		if _is_wardrobe():
+			primary.texture_normal = (
+				preload("res://Shared/assets/New Update/Profile/Equipped.png") if equipped
+				else preload("res://Shared/assets/New Update/Profile/Equip.png")
+			)
+			primary.accessibility_name = "Equip" if not equipped else ("Equipped" if primary.disabled else "Unequip")
+			primary.self_modulate.a = 1.0 if equipped or not primary.disabled else 0.5
+
+
+### Keep numeric prices and other statuses as text. Only Owned uses this badge.
+func _update_owned_badge(container: Control) -> void:
+	var badge := container.get_node_or_null("OwnedBadge") as TextureRect
+	if badge == null:
+		return
+	var label: Label = container.get_node("Price")
+	badge.visible = label.text == "Owned"
+	var equipped_badge := container.get_node_or_null("EquippedBadge") as TextureRect
+	label.visible = not badge.visible and (equipped_badge == null or not equipped_badge.visible)
 
 
 ### _primary_action: Primary action. Follow the statements below for the exact conditions and data changes.
@@ -912,7 +962,11 @@ func _refresh_page() -> void:
 	### Run $Navigation/Shop.set_pressed_no_signal(_page == Page.SHOP). Arguments supply this call inputs; see the named function definition for its detailed behavior.
 	$Navigation/Shop.set_pressed_no_signal(_page == Page.SHOP)
 	### Set $Shop/MarketPanel/ShopTitle.visible to _page == Page.SHOP. This controls display visibility; hidden nodes are not automatically removed.
-	$Shop/MarketPanel/ShopTitle.visible = _page == Page.SHOP
+	var shop_title := get_node_or_null("Shop/MarketPanel/StudentShop") as CanvasItem
+	if shop_title == null:
+		shop_title = get_node_or_null("Shop/MarketPanel/ShopTitle") as CanvasItem
+	if shop_title:
+		shop_title.visible = _page == Page.SHOP
 	### Set profile_tabs.visible to _page == Page.PROFILE. This controls display visibility; hidden nodes are not automatically removed.
 	profile_tabs.visible = _page == Page.PROFILE
 	### Run profile_tabs.get_node("Wardrobe").set_pressed_no_signal(_page == Page.PROFILE). Arguments supply this call inputs; see the named function definition for its detailed behavior.

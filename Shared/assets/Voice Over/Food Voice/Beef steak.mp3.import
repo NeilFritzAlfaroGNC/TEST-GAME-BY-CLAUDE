@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cojekn2pcdumy"
+path="res://.godot/imported/Beef steak.mp3-5918322a7d4d571a3f789c41791b9f04.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Beef steak.mp3"
+dest_files=["res://.godot/imported/Beef steak.mp3-5918322a7d4d571a3f789c41791b9f04.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

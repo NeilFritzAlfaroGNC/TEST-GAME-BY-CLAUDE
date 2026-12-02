@@ -38,6 +38,8 @@
 
 [ext_resource type="Script" uid="uid://btedhtm44u2qe" path="res://Shared/scripts/codex/CodexEntrySlot.gd" id="Edit19_70_1_slot"]
 
+[ext_resource type="Texture2D" path="res://Shared/assets/UI/Buttons/Entry_Details.png" id="EntryDetailsHeadingArt"]
+
 [sub_resource type="StyleBoxFlat" id="Panel"]
 bg_color = Color(0.22, 0.14, 0.13, 1)
 border_width_left = 2
@@ -874,15 +876,16 @@ offset_right = 916.0
 offset_bottom = 298.0
 theme_override_styles/panel = SubResource("Panel")
 
-[node name="Title" type="Label" parent="Details" unique_id=1245306444]
+[node name="Title" type="TextureRect" parent="Details" unique_id=1245306444]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 12.0
-offset_right = 450.0
+offset_right = 165.0
 offset_bottom = 41.0
-theme_override_colors/font_color = Color(1, 0.9, 0.73, 1)
-theme_override_font_sizes/font_size = 19
-text = "Entry Details"
+mouse_filter = 2
+texture = ExtResource("EntryDetailsHeadingArt")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="Scroll" type="Control" parent="Details" unique_id=1192946275]
 clip_contents = true

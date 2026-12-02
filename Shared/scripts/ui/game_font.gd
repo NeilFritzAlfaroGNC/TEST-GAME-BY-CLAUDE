@@ -55,6 +55,11 @@ func _apply_font(node: Node) -> void:
 	if node is Control:
 		for key in [&"font", &"normal_font", &"bold_font", &"italics_font", &"bold_italics_font", &"mono_font", &"title_font", &"font_separator"]:
 			node.add_theme_font_override(key, active_font)
+		if node.has_meta("game_font_embolden"):
+			var bold_font := FontVariation.new()
+			bold_font.base_font = active_font
+			bold_font.variation_embolden = float(node.get_meta("game_font_embolden"))
+			node.add_theme_font_override(&"font", bold_font)
 		### LabelSettings takes precedence over Control themes; duplicate it to avoid editing the saved/shared resource.
 		if node is Label and node.label_settings != null:
 			if not node.has_meta("game_font_local_settings"):

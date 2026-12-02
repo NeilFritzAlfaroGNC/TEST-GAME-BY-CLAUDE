@@ -20,21 +20,36 @@ signal food_voice_started(food_id: StringName)
 ### voices: Food ID to AudioStream map; assign the corresponding recording for each food, including separate Rice/Bean keys.
 ### Edit the owning scene/resource Inspector for this exported value. A saved override takes priority over the script default.
 @export var voices: Dictionary[StringName, AudioStream] = {
-	&"apple": preload("res://Shared/assets/Voice Over/Food Voice/Apple k-output.mp3"),
-	&"banana": preload("res://Shared/assets/Voice Over/Food Voice/Banana k-output.mp3"),
-	&"bread": preload("res://Shared/assets/Voice Over/Food Voice/Bread-output.mp3"),
-	&"carrot": preload("res://Shared/assets/Voice Over/Food Voice/Carrot-output.mp3"),
-	&"chicken": preload("res://Shared/assets/Voice Over/Food Voice/Chicken k-output.mp3"),
-	&"corn": preload("res://Shared/assets/Voice Over/Food Voice/Corn k-output.mp3"),
-	&"egg": preload("res://Shared/assets/Voice Over/Food Voice/Egg-output.mp3"),
-	&"fish": preload("res://Shared/assets/Voice Over/Food Voice/Fish k-output.mp3"),
-	&"mango": preload("res://Shared/assets/Voice Over/Food Voice/Mango k-output.mp3"),
-	&"milk": preload("res://Shared/assets/Voice Over/Food Voice/Milk k-output.mp3"),
-	&"oats": preload("res://Shared/assets/Voice Over/Food Voice/Oats k-output.mp3"),
-	&"papaya": preload("res://Shared/assets/Voice Over/Food Voice/Papaya k-output.mp3"),
-	&"potato": preload("res://Shared/assets/Voice Over/Food Voice/Potato k-output.mp3"),
-	&"rice": preload("res://Shared/assets/Voice Over/Food Voice/Rice-output.mp3"),
-	&"bean": preload("res://Shared/assets/Voice Over/Food Voice/Bean-output.mp3")
+	&"apple": preload("res://Shared/assets/Voice Over/Food Voice/Apple.mp3"),
+	&"avocado": preload("res://Shared/assets/Voice Over/Food Voice/Avocado.mp3"),
+	&"banana": preload("res://Shared/assets/Voice Over/Food Voice/Banana.mp3"),
+	&"bean": preload("res://Shared/assets/Voice Over/Food Voice/Bean.mp3"),
+	&"beefstake": preload("res://Shared/assets/Voice Over/Food Voice/Beef steak.mp3"),
+	&"biscuit": preload("res://Shared/assets/Voice Over/Food Voice/Biscuit.mp3"),
+	&"bread": preload("res://Shared/assets/Voice Over/Food Voice/Bread.mp3"),
+	&"broccoli": preload("res://Shared/assets/Voice Over/Food Voice/Broccoli.mp3"),
+	&"carrot": preload("res://Shared/assets/Voice Over/Food Voice/Carrot.mp3"),
+	&"chicken": preload("res://Shared/assets/Voice Over/Food Voice/Chicken.mp3"),
+	&"corn": preload("res://Shared/assets/Voice Over/Food Voice/Corn.mp3"),
+	&"crab": preload("res://Shared/assets/Voice Over/Food Voice/Crab.mp3"),
+	&"egg": preload("res://Shared/assets/Voice Over/Food Voice/Hard Boiled Egg.mp3"),
+	&"eggplant": preload("res://Shared/assets/Voice Over/Food Voice/Eggplant.mp3"),
+	&"fish": preload("res://Shared/assets/Voice Over/Food Voice/Fish.mp3"),
+	&"mango": preload("res://Shared/assets/Voice Over/Food Voice/Mango.mp3"),
+	&"milk": preload("res://Shared/assets/Voice Over/Food Voice/Milk.mp3"),
+	&"mungo_bean": preload("res://Shared/assets/Voice Over/Food Voice/Mungo Bean.mp3"),
+	&"noodle": preload("res://Shared/assets/Voice Over/Food Voice/Noodles.mp3"),
+	&"oats": preload("res://Shared/assets/Voice Over/Food Voice/Oats.mp3"),
+	&"pancake": preload("res://Shared/assets/Voice Over/Food Voice/Pancake.mp3"),
+	&"papaya": preload("res://Shared/assets/Voice Over/Food Voice/Papaya.mp3"),
+	&"pineapple": preload("res://Shared/assets/Voice Over/Food Voice/Pineapple.mp3"),
+	&"potato": preload("res://Shared/assets/Voice Over/Food Voice/Potato.mp3"),
+	&"rice": preload("res://Shared/assets/Voice Over/Food Voice/Rice.mp3"),
+	&"shrimp": preload("res://Shared/assets/Voice Over/Food Voice/Shrimp.mp3"),
+	&"strawberry": preload("res://Shared/assets/Voice Over/Food Voice/Strawberry.mp3"),
+	&"sweet_potato": preload("res://Shared/assets/Voice Over/Food Voice/Sweet Potato.mp3"),
+	&"taro_root": preload("res://Shared/assets/Voice Over/Food Voice/Taro Root.mp3"),
+	&"tofu": preload("res://Shared/assets/Voice Over/Food Voice/Tofu.mp3")
 }
 
 ### Runtime state _last_food is declared here; its type constrains values assigned later. A normal var is not an Inspector setting; functions below update it during play.
@@ -46,10 +61,10 @@ var _last_started_ms: int = -10000
 ### _food_id: Food id. Follow the statements below for the exact conditions and data changes.
 ### Inputs: value: String. Callers supply these values; a value after = is the fallback when omitted.
 func _food_id(value: String) -> StringName:
-	### Local variable id starts as value.strip_edges().to_lower().replace(" ", "_").
-	var id := value.strip_edges().to_lower().replace(" ", "_")
-	### Local variable aliases starts as {"beans": "bean", "oat": "oats", "checken": "chicken"}.
-	var aliases := {"beans": "bean", "oat": "oats", "checken": "chicken"}
+	### Local variable id starts as value.strip_edges().to_lower().replace(" ", "_").replace("-", "_").trim_suffix("_cafeteria").
+	var id := value.strip_edges().to_lower().replace(" ", "_").replace("-", "_").trim_suffix("_cafeteria")
+	### Local variable aliases starts as {"beans": "bean", "oat": "oats", "checken": "chicken", "hard_boiled_egg": "egg", "noodles": "noodle", "beefsteak": "beefstake", "beef_steak": "beefstake", "mung_bean": "mungo_bean"}.
+	var aliases := {"beans": "bean", "oat": "oats", "checken": "chicken", "hard_boiled_egg": "egg", "noodles": "noodle", "beefsteak": "beefstake", "beef_steak": "beefstake", "mung_bean": "mungo_bean"}
 	### Return StringName(aliases.get(id, id)) to the caller and stop this function.
 	return StringName(aliases.get(id, id))
 

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dox8sbff12mme"
+path="res://.godot/imported/Shrimp.mp3-735f28f714807ef023aefaddf4122763.mp3str"
+
+[deps]
+
+source_file="res://Shared/assets/Voice Over/Food Voice/Shrimp.mp3"
+dest_files=["res://.godot/imported/Shrimp.mp3-735f28f714807ef023aefaddf4122763.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
