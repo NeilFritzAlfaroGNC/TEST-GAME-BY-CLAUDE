@@ -88,7 +88,21 @@ var transition_started: bool = false
 # ==================================================
 
 ### _ready: Godot calls this once after this node and its children enter the scene tree; connect signals and prepare references here.
+### Capture the final gameplay frame before the battle scene closes.
+static func capture_battle_backdrop(viewport: Viewport) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var frame := viewport.get_texture().get_image()
+	if frame == null or frame.is_empty():
+		return
+	### Downsample once, then let the backdrop's linear filtering softly upscale it.
+	frame.resize(maxi(1, roundi(frame.get_width() / 3.0)), maxi(1, roundi(frame.get_height() / 3.0)), Image.INTERPOLATE_BILINEAR)
+	ProgressManager.set_meta(&"victory_battle_backdrop", ImageTexture.create_from_image(frame))
+
 func _ready() -> void:
+	if ProgressManager.has_meta(&"victory_battle_backdrop"):
+		$ColorRect/BattleBackdrop.texture = ProgressManager.get_meta(&"victory_battle_backdrop")
+		ProgressManager.remove_meta(&"victory_battle_backdrop")
 	### Only run the indented branch when not map_button.pressed.is_connected( _on_map_pressed ). Comparisons/and/or below decide eligibility.
 	if not map_button.pressed.is_connected(
 		_on_map_pressed

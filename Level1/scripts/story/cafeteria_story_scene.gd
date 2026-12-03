@@ -325,7 +325,7 @@ func _begin_pointer_hold() -> void:
 func _end_pointer_hold() -> void:
 	### Releasing returns to normal speed without skipping another dialogue after a long hold.
 	if continue_label != null:
-		continue_label.text = "TAP TO CONTINUE\nHOLD TO FAST-FORWARD"
+		continue_label.text = "TAP TO CONTINUE\nHOLD TO FORWARD"
 	### Only run the indented branch when not is_pointer_held. Comparisons/and/or below decide eligibility.
 	if not is_pointer_held:
 		### Stop this function now; no later statements in this call run.
@@ -361,7 +361,7 @@ func _activate_fast_forward() -> void:
 	### Only run the indented branch when continue_label != null. Comparisons/and/or below decide eligibility.
 	if continue_label != null:
 		### Set continue_label.visible to false (disabled/no). This controls display visibility; hidden nodes are not automatically removed.
-		continue_label.text = "FAST-FORWARDING..."
+		continue_label.text = "FORWARDING..."
 		continue_label.show()
 
 	### Write this diagnostic message to Godot Output/Debugger: print("STORY FAST-FORWARD ACTIVATED"). This message alone does not change gameplay.
@@ -524,7 +524,7 @@ func _set_dialogue_content() -> void:
 func _start_dialogue() -> void:
 	### ContinueIndicator is an editable label in this story's DialoguePanel.
 	if continue_label != null:
-		continue_label.text = "FAST-FORWARDING..." if is_fast_forwarding else "TAP TO CONTINUE\nHOLD TO FAST-FORWARD"
+		continue_label.text = "FORWARDING..." if is_fast_forwarding else "TAP TO CONTINUE\nHOLD TO FORWARD"
 		continue_label.show()
 	### Set is_typing to true (enabled/yes).
 	is_typing = true
@@ -680,4 +680,4 @@ func _notification(what: int) -> void:
 		is_fast_forwarding = false
 		hold_timer = 0.0
 		if is_instance_valid(continue_label):
-			continue_label.text = "TAP TO CONTINUE\nHOLD TO FAST-FORWARD"
+			continue_label.text = "TAP TO CONTINUE\nHOLD TO FORWARD"

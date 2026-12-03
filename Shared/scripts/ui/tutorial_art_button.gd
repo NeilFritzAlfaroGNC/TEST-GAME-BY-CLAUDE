@@ -18,6 +18,16 @@ func set_caption(caption: String) -> void:
 			image = lets_play_artwork
 	accessibility_name = caption
 	text = "" if image else caption
+	### Animate the artwork independently so the button's clickable area stays steady.
+	var button_image := get_node_or_null("ButtonImage") as TextureRect
+	if button_image:
+		button_image.texture = image
+		button_image.visible = image != null
+		if image:
+			var empty := StyleBoxEmpty.new()
+			for state in ["normal", "hover", "pressed", "disabled"]:
+				add_theme_stylebox_override(state, empty)
+			return
 	var style := StyleBoxTexture.new()
 	style.texture = image
 	for state in ["normal", "hover", "pressed", "disabled"]:

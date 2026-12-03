@@ -625,6 +625,7 @@ func _finish(timed_out: bool) -> void:
 			### Store runtime metadata on this object for another callback/system to read. progress.set_meta(TOKEN_UNLOCKS.REWARD_META, rewards)
 			progress.set_meta(TOKEN_UNLOCKS.REWARD_META, rewards)
 		### Schedule get_tree().call_deferred("change_scene_to_file", VICTORY_SCENE) for a safe deferred call after the current work, rather than mutating the scene tree immediately.
+		preload("res://Shared/scripts/ui/victory_screen.gd").capture_battle_backdrop(get_viewport())
 		get_tree().call_deferred("change_scene_to_file", VICTORY_SCENE)
 	### Fallback branch: run this only when the preceding if/elif conditions did not match.
 	else:

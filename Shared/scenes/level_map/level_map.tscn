@@ -1,19 +1,16 @@
 [gd_scene format=3 uid="uid://cx4etmtwsi5h0"]
 
-[ext_resource type="Script" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="HelpImageFeedback"]
 [ext_resource type="Texture2D" uid="uid://cf2h6pkw3l5l3" path="res://Shared/assets/MapLevel/MapLevel.png" id="1_jggh4"]
 [ext_resource type="Script" uid="uid://cxgol1yjhqddi" path="res://Shared/scripts/Level Map/map_enlargement.gd" id="2_pu7l8"]
-[ext_resource type="Script" uid="uid://t1sfpbbxh5fy" path="res://Shared/scripts/Level Map/cafeteria.gd" id="4_m7776"]
-[ext_resource type="Script" uid="uid://6i68ltmlpmk3" path="res://Shared/scripts/Level Map/canteen.gd" id="6_5njr8"]
 [ext_resource type="Texture2D" uid="uid://ddh28blp1ewf7" path="res://Shared/assets/UI/Buttons/Help.png" id="11_ijw6x"]
 [ext_resource type="Script" uid="uid://dww613tpgip3l" path="res://Shared/scripts/ui/map_level_stars.gd" id="15_lx7vt"]
 [ext_resource type="Texture2D" uid="uid://xb7v1q32w0qs" path="res://Shared/assets/UI/Shop/map_star_filled.svg" id="16_t6e85"]
 [ext_resource type="Texture2D" uid="uid://djfs2vi3nk18l" path="res://Shared/assets/UI/Shop/map_star_empty.svg" id="17_snrkw"]
 [ext_resource type="PackedScene" uid="uid://csjajco3ej070" path="res://Shared/scenes/level_map/difficulty_setting.tscn" id="DifficultySettingsScene"]
+[ext_resource type="Script" uid="uid://vrxkf2153fj4" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="HelpImageFeedback"]
+[ext_resource type="Texture2D" uid="uid://6txih3ivpwb" path="res://Shared/assets/New Update/LevelMap/pixellab-Use-the-uploaded-Food-Heroes-C-1796193105515.png" id="LocationArt"]
 [ext_resource type="Script" uid="uid://dnxfdy8gn1g5c" path="res://Shared/scripts/Level Map/level_map_tutorial.gd" id="MapTutorial"]
 [ext_resource type="Theme" uid="uid://bjcg2cosadjdj" path="res://data/ui/shared_menu_theme.tres" id="SharedMenuTheme"]
-
-[ext_resource type="Texture2D" path="res://Shared/assets/New Update/LevelMap/pixellab-Use-the-uploaded-Food-Heroes-C-1796193105515.png" id="LocationArt"]
 
 [sub_resource type="AtlasTexture" id="LocationArtCrop"]
 atlas = ExtResource("LocationArt")
@@ -21,27 +18,17 @@ region = Rect2(30, 48, 284, 95)
 filter_clip = true
 
 [sub_resource type="StyleBoxTexture" id="LocationRounded_normal"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
 texture = SubResource("LocationArtCrop")
-content_margin_left = 6.0
-content_margin_right = 6.0
-content_margin_top = 2.0
-content_margin_bottom = 2.0
 
-[sub_resource type="StyleBoxFlat" id="LocationRounded_disabled"]
-bg_color = Color(0.82, 0.67, 0.44, 1)
-border_color = Color(0.36, 0.23, 0.11, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_left = 5
-corner_radius_bottom_right = 5
-content_margin_left = 6.0
-content_margin_right = 6.0
-content_margin_top = 2.0
-content_margin_bottom = 2.0
+[sub_resource type="StyleBoxEmpty" id="LocationRounded_disabled"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
 
@@ -75,31 +62,29 @@ layout_mode = 0
 offset_top = 1.0
 offset_right = 478.0
 offset_bottom = 441.0
-mouse_filter = 0
+mouse_filter = 2
 texture = ExtResource("1_jggh4")
 expand_mode = 1
 script = ExtResource("2_pu7l8")
 tanjangco_battle_path = "res://Level3/scenes/story/story_scene_level3.tscn"
 
 [node name="Cafeteria" type="Button" parent="MapClip/Map" unique_id=630625233]
-alignment = 1
-metadata/game_font_embolden = 1.0
 layout_mode = 0
-offset_left = 143.0
-offset_top = 94.0
-offset_right = 237.0
-offset_bottom = 125.0
+mouse_filter = 2
+focus_mode = 0
+offset_left = 125.0
+offset_top = 89.0
+offset_right = 250.0
+offset_bottom = 127.0
 theme_override_styles/normal = SubResource("LocationRounded_normal")
 theme_override_styles/pressed = SubResource("LocationRounded_normal")
 theme_override_styles/hover = SubResource("LocationRounded_normal")
 theme_override_styles/hover_pressed = SubResource("LocationRounded_normal")
 theme_override_styles/disabled = SubResource("LocationRounded_disabled")
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
-text = "Cafeteria"
 icon_alignment = 1
-script = ExtResource("4_m7776")
 
-[node name="enlarging_cafeteria" type="Button" parent="MapClip/Map" unique_id=622689834]
+[node name="cafeteria_detection" type="Button" parent="MapClip/Map" unique_id=622689834]
 layout_mode = 0
 offset_left = 143.0
 offset_top = 94.0
@@ -109,28 +94,44 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_7vi72")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_uknuq")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_m7776")
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
+
+[node name="LocationName" type="Label" parent="MapClip/Map/cafeteria_detection"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+text = "Cafeteria"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/game_font_embolden = 1.0
+
+[node name="Lock" type="Label" parent="MapClip/Map/cafeteria_detection"]
+visible = false
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 text = "🔒"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Canteen" type="Button" parent="MapClip/Map" unique_id=953703489]
-alignment = 1
-metadata/game_font_embolden = 1.0
 layout_mode = 0
-offset_left = 278.0
-offset_top = 94.0
-offset_right = 404.0
-offset_bottom = 125.0
+mouse_filter = 2
+focus_mode = 0
+offset_left = 260.0
+offset_top = 89.0
+offset_right = 420.0
+offset_bottom = 128.0
 theme_override_styles/normal = SubResource("LocationRounded_normal")
 theme_override_styles/pressed = SubResource("LocationRounded_normal")
 theme_override_styles/hover = SubResource("LocationRounded_normal")
 theme_override_styles/hover_pressed = SubResource("LocationRounded_normal")
 theme_override_styles/disabled = SubResource("LocationRounded_disabled")
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
-text = "Mess Hall"
 icon_alignment = 1
-script = ExtResource("6_5njr8")
-canteen_scene_path = "uid://cmansebgnrvd6"
 
-[node name="enlarging_canteen" type="Button" parent="MapClip/Map" unique_id=356759794]
+[node name="mess_detection" type="Button" parent="MapClip/Map" unique_id=356759794]
 layout_mode = 0
 offset_left = 279.0
 offset_top = 94.0
@@ -140,26 +141,43 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_7vi72")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_uknuq")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_m7776")
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
+
+[node name="LocationName" type="Label" parent="MapClip/Map/mess_detection"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+text = "Mess Hall"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/game_font_embolden = 1.0
+
+[node name="Lock" type="Label" parent="MapClip/Map/mess_detection"]
+visible = false
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 text = "🔒"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Tanjangco" type="Button" parent="MapClip/Map" unique_id=1346039214]
-alignment = 1
-metadata/game_font_embolden = 1.0
 layout_mode = 0
-offset_left = 129.0
-offset_top = 133.0
-offset_right = 241.0
-offset_bottom = 177.0
-theme_override_font_sizes/font_size = 14
+mouse_filter = 2
+focus_mode = 0
+offset_left = 112.0
+offset_top = 125.0
+offset_right = 256.0
+offset_bottom = 180.0
 theme_override_styles/normal = SubResource("LocationRounded_normal")
 theme_override_styles/pressed = SubResource("LocationRounded_normal")
 theme_override_styles/hover = SubResource("LocationRounded_normal")
 theme_override_styles/hover_pressed = SubResource("LocationRounded_normal")
 theme_override_styles/disabled = SubResource("LocationRounded_disabled")
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
-text = "Tanjangco Hall"
 
-[node name="enlarging_tanjangco" type="Button" parent="MapClip/Map" unique_id=1518144631]
+[node name="tanjangco detection" type="Button" parent="MapClip/Map" unique_id=1518144631]
 layout_mode = 0
 offset_left = 129.0
 offset_top = 133.0
@@ -169,7 +187,27 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_7vi72")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_uknuq")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_m7776")
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
+
+[node name="LocationName" type="Label" parent="MapClip/Map/tanjangco detection"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+text = "Tanjangco Hall"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/game_font_embolden = 1.0
+
+[node name="Lock" type="Label" parent="MapClip/Map/tanjangco detection"]
+visible = false
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 text = "🔒"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CafeteriaStars" type="Control" parent="MapClip/Map" unique_id=253707697]
 anchors_preset = 0

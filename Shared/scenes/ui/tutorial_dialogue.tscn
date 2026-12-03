@@ -9,6 +9,8 @@
 
 [ext_resource type="Texture2D" path="res://Shared/assets/New Update/Sabog/Let's Play.png" id="TutorialLetsPlay"]
 
+[ext_resource type="Script" path="res://Shared/scripts/Main Menu/play_image_feedback.gd" id="TutorialImageFeedback"]
+
 [sub_resource type="Shader" id="Shader_fbpsi"]
 code = "shader_type canvas_item;
 uniform vec4 spot_one=vec4(-2.0,-2.0,0.0,0.0);
@@ -2429,13 +2431,7 @@ Window/styles/embedded_unfocused_border = SubResource("StyleBoxFlat_cg6db")
 [sub_resource type="StyleBoxTexture" id="TutorialFrameStyle"]
 texture = ExtResource("TutorialFrame")
 
-[sub_resource type="StyleBoxTexture" id="TutorialSkipEditorStyle"]
-texture = ExtResource("TutorialSkip")
-
 [sub_resource type="StyleBoxEmpty" id="SmoothButtonFocus"]
-
-[sub_resource type="StyleBoxTexture" id="TutorialNextEditorStyle"]
-texture = ExtResource("TutorialNext")
 
 [node name="TutorialOverlay" type="Control" unique_id=1510147628]
 layout_mode = 3
@@ -2512,32 +2508,43 @@ mouse_filter = 1
 
 [node name="SkipTutorial" type="Button" parent="TutorialDialogue/VBox/HBox" unique_id=1905788047]
 layout_mode = 0
-offset_left = 83.0
+offset_left = 86.0
 offset_top = -10.0
-offset_right = 173.0
+offset_right = 170.0
 offset_bottom = 25.0
 accessibility_name = "Skip Tutorial"
-theme_override_styles/normal = SubResource("TutorialSkipEditorStyle")
-theme_override_styles/pressed = SubResource("TutorialSkipEditorStyle")
-theme_override_styles/hover = SubResource("TutorialSkipEditorStyle")
-theme_override_styles/disabled = SubResource("TutorialSkipEditorStyle")
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
 script = ExtResource("TutorialButton")
 artwork = ExtResource("TutorialSkip")
 
+[node name="ButtonImage" type="TextureRect" parent="TutorialDialogue/VBox/HBox/SkipTutorial"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("TutorialSkip")
+expand_mode = 1
+script = ExtResource("TutorialImageFeedback")
+
 [node name="Next" type="Button" parent="TutorialDialogue/VBox/HBox" unique_id=320845727]
 layout_mode = 0
-offset_left = 191.0
+offset_left = 194.0
 offset_top = -10.0
-offset_right = 281.0
+offset_right = 278.0
 offset_bottom = 25.0
 accessibility_name = "Next"
-theme_override_styles/normal = SubResource("TutorialNextEditorStyle")
-theme_override_styles/pressed = SubResource("TutorialNextEditorStyle")
-theme_override_styles/hover = SubResource("TutorialNextEditorStyle")
-theme_override_styles/disabled = SubResource("TutorialNextEditorStyle")
 theme_override_styles/focus = SubResource("SmoothButtonFocus")
 script = ExtResource("TutorialButton")
 artwork = ExtResource("TutorialNext")
 continue_artwork = ExtResource("TutorialContinue")
 lets_play_artwork = ExtResource("TutorialLetsPlay")
+
+[node name="ButtonImage" type="TextureRect" parent="TutorialDialogue/VBox/HBox/Next"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("TutorialNext")
+expand_mode = 1
+script = ExtResource("TutorialImageFeedback")
+

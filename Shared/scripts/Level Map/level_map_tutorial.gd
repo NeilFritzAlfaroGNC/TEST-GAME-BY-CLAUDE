@@ -132,14 +132,14 @@ func start_tutorial() -> void:
 
 ### _target: Target. Follow the statements below for the exact conditions and data changes.
 func _target() -> Control:
-	### Local variable paths starts as [ "MapClip", "MapClip/Map/enlarging_cafeteria", "DifficultySetting/MenuPanel/DifficultyPanel", "DifficultySetting/MenuPanel/DescriptionPa....
+	### Local variable paths starts as [ "MapClip", "MapClip/Map/cafeteria_detection", "DifficultySetting/MenuPanel/DifficultyPanel", "DifficultySetting/MenuPanel/DescriptionPa....
 	var paths := [
 		"MapClip",
-		"MapClip/Map/enlarging_cafeteria",
+		"MapClip/Map/cafeteria_detection",
 		"DifficultySetting/MenuPanel/DifficultyPanel",
 		"DifficultySetting/MenuPanel/DescriptionPanel",
 		"DifficultySetting/MenuPanel/CharacterPanel/CharacterPreview",
-		"MapClip/Map/enlarging_cafeteria"
+		"MapClip/Map/cafeteria_detection"
 	]
 	### Return get_parent().get_node_or_null(paths[current_step]) as Control to the caller and stop this function.
 	return get_parent().get_node_or_null(paths[current_step]) as Control

@@ -1349,6 +1349,7 @@ func _finish_victory() -> void:
 	### Store runtime metadata on this object for another callback/system to read. ProgressManager.set_meta(TOKEN_UNLOCKS.REWARD_META, rewards)
 	ProgressManager.set_meta(TOKEN_UNLOCKS.REWARD_META, rewards)
 	### Schedule get_tree().call_deferred( "change_scene_to_file", VICTORY_SCENE ) for a safe deferred call after the current work, rather than mutating the scene tree immediately.
+	preload("res://Shared/scripts/ui/victory_screen.gd").capture_battle_backdrop(get_viewport())
 	get_tree().call_deferred(
 		"change_scene_to_file",
 		VICTORY_SCENE

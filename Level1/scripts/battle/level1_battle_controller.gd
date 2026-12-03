@@ -1514,6 +1514,7 @@ func _open_victory_screen() -> void:
 		return
 
 	### Local variable error starts as ( get_tree().change_scene_to_file( VICTORY_SCREEN_PATH ) ).
+	preload("res://Shared/scripts/ui/victory_screen.gd").capture_battle_backdrop(get_viewport())
 	var error: Error = (
 		get_tree().change_scene_to_file(
 			VICTORY_SCREEN_PATH
